@@ -1,0 +1,69 @@
+{
+ "chosen_group_size": {
+  "shipped": 4,
+  "rerun": 4
+ },
+ "calibration_headline_counts_identical": true,
+ "calibration_sampling_seconds": {
+  "shipped": {
+   "4x2": 37.80707164853811,
+   "8x1": 35.6722206287086
+  },
+  "rerun": {
+   "4x2": 37.90182134322822,
+   "8x1": 35.81050386838615
+  }
+ },
+ "training": {
+  "steps": [
+   200,
+   200
+  ],
+  "case_order_identical": true,
+  "per_step_mean_reward_identical_steps": 200,
+  "per_step_mixed_groups_identical_steps": 200,
+  "wall_seconds": {
+   "shipped": 763.8369571492076,
+   "rerun": 690.9579295441508
+  },
+  "peak_allocated_GB": {
+   "shipped": 4.600008192,
+   "rerun": 4.600008192
+  }
+ },
+ "heldout": {
+  "base": [
+   [
+    167,
+    99
+   ],
+   [
+    167,
+    99
+   ]
+  ],
+  "adapter": [
+   [
+    240,
+    132
+   ],
+   [
+    240,
+    132
+   ]
+  ],
+  "improved_regressed": [
+   [
+    35,
+    2
+   ],
+   [
+    35,
+    2
+   ]
+  ],
+  "adapter_replies_identical": 240,
+  "base_replies_identical": 240,
+  "cases": 240
+ }
+}

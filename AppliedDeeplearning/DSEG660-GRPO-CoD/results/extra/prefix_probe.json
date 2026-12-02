@@ -1,0 +1,108 @@
+{
+ "criterion": "highest mean probability mass on ' A'/' B'/' C' (pretrained model, 30 training cases)",
+ "prefixes": {
+  "The most likely diagnosis is option": {
+   "letter_mass": 7.478837505914271e-05,
+   "top_next_tokens": [
+    [
+     " **",
+     1.0
+    ],
+    [
+     " A",
+     0.0
+    ],
+    [
+     " C",
+     0.0
+    ]
+   ]
+  },
+  "The most likely diagnosis is": {
+   "letter_mass": 4.190087921074337e-08,
+   "top_next_tokens": [
+    [
+     " **",
+     0.999
+    ],
+    [
+     ":\n\n",
+     0.0
+    ],
+    [
+     ":",
+     0.0
+    ]
+   ]
+  },
+  "Answer:": {
+   "letter_mass": 0.5785956382751465,
+   "top_next_tokens": [
+    [
+     " **",
+     0.421
+    ],
+    [
+     " A",
+     0.288
+    ],
+    [
+     " C",
+     0.174
+    ]
+   ]
+  },
+  "The answer is": {
+   "letter_mass": 2.4215902158175595e-05,
+   "top_next_tokens": [
+    [
+     " **",
+     0.997
+    ],
+    [
+     ":",
+     0.003
+    ],
+    [
+     " A",
+     0.0
+    ]
+   ]
+  },
+  "The correct option is": {
+   "letter_mass": 1.5517699125666695e-07,
+   "top_next_tokens": [
+    [
+     " **",
+     0.986
+    ],
+    [
+     ":",
+     0.012
+    ],
+    [
+     ":\n\n",
+     0.002
+    ]
+   ]
+  },
+  "Option": {
+   "letter_mass": 0.96039879322052,
+   "top_next_tokens": [
+    [
+     " B",
+     0.371
+    ],
+    [
+     " A",
+     0.295
+    ],
+    [
+     " C",
+     0.294
+    ]
+   ]
+  }
+ },
+ "chosen": "Option"
+}

@@ -1,0 +1,13 @@
+{
+ "steps": 40,
+ "trl_pipeline_lr0_from_saved_adapter": {
+  "scorable": 0.95546875,
+  "mixed_pct": 0.165625,
+  "mean_reward": 0.57578125
+ },
+ "original_run_same_steps": {
+  "scorable": 0.99296875,
+  "mixed_pct": 0.071875,
+  "mean_reward": 0.63125
+ }
+}

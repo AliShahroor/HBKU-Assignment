@@ -1,0 +1,27 @@
+{
+ "purpose": "pipeline check of the float16 path used on a GPU without bf16 (for example a T4); not a result",
+ "how": "COD_DTYPE=float16 python scripts/03_train_grpo.py --smoke --steps 6, then COD_DTYPE=float16 python scripts/04_evaluate.py --skip-extras",
+ "training": {
+  "precision": "bitsandbytes NF4 4-bit base, LoRA adapter trained in fp16",
+  "steps": 6,
+  "peak_allocated_GB": 4.4805632,
+  "mean_reward_per_step": [
+   0.375,
+   0.156,
+   0.219,
+   0.469,
+   0.844,
+   0.75
+  ]
+ },
+ "heldout_base": {
+  "scorable": 167,
+  "correct": 99
+ },
+ "heldout_6step_adapter": {
+  "scorable": 195,
+  "correct": 109,
+  "improved": 10,
+  "regressed": 0
+ }
+}

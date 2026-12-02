@@ -1,0 +1,240 @@
+{"case_id": "en_8793_5", "reference": "C", "completion": "C. Adam", "parsed_choice": "C", "status": "ok", "reward": 1.0}
+{"case_id": "en_12272_1", "reference": "C", "completion": "C. Sin", "parsed_choice": "C", "status": "ok", "reward": 1.0}
+{"case_id": "en_6748_1", "reference": "C", "completion": "B. L", "parsed_choice": "B", "status": "ok", "reward": 0.0}
+{"case_id": "en_14863_3", "reference": "A", "completion": "The most likely", "parsed_choice": null, "status": "malformed", "reward": 0.0}
+{"case_id": "en_6010_5", "reference": "A", "completion": "The most likely", "parsed_choice": null, "status": "malformed", "reward": 0.0}
+{"case_id": "en_16656_5", "reference": "B", "completion": "The most likely", "parsed_choice": null, "status": "malformed", "reward": 0.0}
+{"case_id": "en_16910_4", "reference": "A", "completion": "B", "parsed_choice": "B", "status": "ok", "reward": 0.0}
+{"case_id": "en_12279_4", "reference": "A", "completion": "C. Mayer", "parsed_choice": "C", "status": "ok", "reward": 0.0}
+{"case_id": "en_23823_2", "reference": "C", "completion": "C. Median", "parsed_choice": "C", "status": "ok", "reward": 1.0}
+{"case_id": "en_11925_3", "reference": "B", "completion": "A", "parsed_choice": "A", "status": "ok", "reward": 0.0}
+{"case_id": "en_10545_1", "reference": "B", "completion": "The most likely", "parsed_choice": null, "status": "malformed", "reward": 0.0}
+{"case_id": "en_1448_2", "reference": "C", "completion": "C", "parsed_choice": "C", "status": "ok", "reward": 1.0}
+{"case_id": "en_21576_1", "reference": "C", "completion": "C. Candid", "parsed_choice": "C", "status": "ok", "reward": 1.0}
+{"case_id": "en_1255_2", "reference": "A", "completion": "A", "parsed_choice": "A", "status": "ok", "reward": 1.0}
+{"case_id": "en_20331_2", "reference": "A", "completion": "A", "parsed_choice": "A", "status": "ok", "reward": 1.0}
+{"case_id": "en_4159_3", "reference": "A", "completion": "The most likely", "parsed_choice": null, "status": "malformed", "reward": 0.0}
+{"case_id": "en_7147_4", "reference": "B", "completion": "The most likely", "parsed_choice": null, "status": "malformed", "reward": 0.0}
+{"case_id": "en_549_1", "reference": "B", "completion": "The most likely", "parsed_choice": null, "status": "malformed", "reward": 0.0}
+{"case_id": "en_3714_5", "reference": "B", "completion": "B", "parsed_choice": "B", "status": "ok", "reward": 1.0}
+{"case_id": "en_22694_3", "reference": "C", "completion": "C", "parsed_choice": "C", "status": "ok", "reward": 1.0}
+{"case_id": "en_13533_2", "reference": "A", "completion": "A. Rect", "parsed_choice": "A", "status": "ok", "reward": 1.0}
+{"case_id": "en_20103_5", "reference": "A", "completion": "A. L", "parsed_choice": "A", "status": "ok", "reward": 1.0}
+{"case_id": "en_5558_3", "reference": "A", "completion": "B. Prem", "parsed_choice": "B", "status": "ok", "reward": 0.0}
+{"case_id": "en_18079_1", "reference": "B", "completion": "B. Vul", "parsed_choice": "B", "status": "ok", "reward": 1.0}
+{"case_id": "en_13707_2", "reference": "C", "completion": "C. On", "parsed_choice": "C", "status": "ok", "reward": 1.0}
+{"case_id": "en_113_5", "reference": "A", "completion": "A", "parsed_choice": "A", "status": "ok", "reward": 1.0}
+{"case_id": "en_2250_1", "reference": "B", "completion": "The most likely", "parsed_choice": null, "status": "malformed", "reward": 0.0}
+{"case_id": "en_15997_5", "reference": "A", "completion": "A. Di", "parsed_choice": "A", "status": "ok", "reward": 1.0}
+{"case_id": "en_11850_3", "reference": "A", "completion": "The most likely", "parsed_choice": null, "status": "malformed", "reward": 0.0}
+{"case_id": "en_2896_3", "reference": "C", "completion": "C. Col", "parsed_choice": "C", "status": "ok", "reward": 1.0}
+{"case_id": "en_6394_2", "reference": "B", "completion": "A. Neon", "parsed_choice": "A", "status": "ok", "reward": 0.0}
+{"case_id": "en_9648_5", "reference": "A", "completion": "The most likely", "parsed_choice": null, "status": "malformed", "reward": 0.0}
+{"case_id": "en_12009_1", "reference": "A", "completion": "B. Chronic", "parsed_choice": "B", "status": "ok", "reward": 0.0}
+{"case_id": "en_13548_5", "reference": "B", "completion": "C. Diff", "parsed_choice": "C", "status": "ok", "reward": 0.0}
+{"case_id": "en_7603_5", "reference": "B", "completion": "The most likely", "parsed_choice": null, "status": "malformed", "reward": 0.0}
+{"case_id": "en_20003_1", "reference": "B", "completion": "C. Decom", "parsed_choice": "C", "status": "ok", "reward": 0.0}
+{"case_id": "en_10809_4", "reference": "B", "completion": "The most likely", "parsed_choice": null, "status": "malformed", "reward": 0.0}
+{"case_id": "en_20276_1", "reference": "C", "completion": "The most likely", "parsed_choice": null, "status": "malformed", "reward": 0.0}
+{"case_id": "en_10591_3", "reference": "B", "completion": "B. Spider", "parsed_choice": "B", "status": "ok", "reward": 1.0}
+{"case_id": "en_22456_1", "reference": "C", "completion": "C. Men", "parsed_choice": "C", "status": "ok", "reward": 1.0}
+{"case_id": "en_12012_2", "reference": "A", "completion": "C. Bul", "parsed_choice": "C", "status": "ok", "reward": 0.0}
+{"case_id": "en_19712_4", "reference": "C", "completion": "The most likely", "parsed_choice": null, "status": "malformed", "reward": 0.0}
+{"case_id": "en_5331_3", "reference": "B", "completion": "A", "parsed_choice": "A", "status": "ok", "reward": 0.0}
+{"case_id": "en_5073_4", "reference": "B", "completion": "C. Hay", "parsed_choice": "C", "status": "ok", "reward": 0.0}
+{"case_id": "en_17688_5", "reference": "C", "completion": "A. Cong", "parsed_choice": "A", "status": "ok", "reward": 0.0}
+{"case_id": "en_14788_2", "reference": "A", "completion": "A", "parsed_choice": "A", "status": "ok", "reward": 1.0}
+{"case_id": "en_22381_5", "reference": "A", "completion": "B. Dy", "parsed_choice": "B", "status": "ok", "reward": 0.0}
+{"case_id": "en_14979_1", "reference": "B", "completion": "The most likely", "parsed_choice": null, "status": "malformed", "reward": 0.0}
+{"case_id": "en_12418_1", "reference": "C", "completion": "B. Scal", "parsed_choice": "B", "status": "ok", "reward": 0.0}
+{"case_id": "en_6237_1", "reference": "C", "completion": "The most likely", "parsed_choice": null, "status": "malformed", "reward": 0.0}
+{"case_id": "en_10090_3", "reference": "A", "completion": "A", "parsed_choice": "A", "status": "ok", "reward": 1.0}
+{"case_id": "en_1052_1", "reference": "A", "completion": "A", "parsed_choice": "A", "status": "ok", "reward": 1.0}
+{"case_id": "en_17632_1", "reference": "B", "completion": "The most likely", "parsed_choice": null, "status": "malformed", "reward": 0.0}
+{"case_id": "en_11709_2", "reference": "A", "completion": "A", "parsed_choice": "A", "status": "ok", "reward": 1.0}
+{"case_id": "en_14641_3", "reference": "A", "completion": "A", "parsed_choice": "A", "status": "ok", "reward": 1.0}
+{"case_id": "en_9519_2", "reference": "B", "completion": "A", "parsed_choice": "A", "status": "ok", "reward": 0.0}
+{"case_id": "en_4411_4", "reference": "C", "completion": "The most likely", "parsed_choice": null, "status": "malformed", "reward": 0.0}
+{"case_id": "en_21949_1", "reference": "A", "completion": "A", "parsed_choice": "A", "status": "ok", "reward": 1.0}
+{"case_id": "en_3019_1", "reference": "B", "completion": "B. Candid", "parsed_choice": "B", "status": "ok", "reward": 1.0}
+{"case_id": "en_1620_2", "reference": "C", "completion": "C. Upper", "parsed_choice": "C", "status": "ok", "reward": 1.0}
+{"case_id": "en_4143_5", "reference": "B", "completion": "A. Pediatric", "parsed_choice": "A", "status": "ok", "reward": 0.0}
+{"case_id": "en_14288_1", "reference": "C", "completion": "A", "parsed_choice": "A", "status": "ok", "reward": 0.0}
+{"case_id": "en_13572_3", "reference": "A", "completion": "The most likely", "parsed_choice": null, "status": "malformed", "reward": 0.0}
+{"case_id": "en_20399_5", "reference": "A", "completion": "The most likely", "parsed_choice": null, "status": "malformed", "reward": 0.0}
+{"case_id": "en_15451_4", "reference": "A", "completion": "C. Pan", "parsed_choice": "C", "status": "ok", "reward": 0.0}
+{"case_id": "en_20509_1", "reference": "C", "completion": "C. Iron", "parsed_choice": "C", "status": "ok", "reward": 1.0}
+{"case_id": "en_5653_5", "reference": "A", "completion": "A", "parsed_choice": "A", "status": "ok", "reward": 1.0}
+{"case_id": "en_15582_2", "reference": "B", "completion": "B. Chronic", "parsed_choice": "B", "status": "ok", "reward": 1.0}
+{"case_id": "en_10479_4", "reference": "A", "completion": "The most likely", "parsed_choice": null, "status": "malformed", "reward": 0.0}
+{"case_id": "en_8801_2", "reference": "A", "completion": "C", "parsed_choice": "C", "status": "ok", "reward": 0.0}
+{"case_id": "en_6488_4", "reference": "A", "completion": "C", "parsed_choice": "C", "status": "ok", "reward": 0.0}
+{"case_id": "en_8245_4", "reference": "C", "completion": "C. Food", "parsed_choice": "C", "status": "ok", "reward": 1.0}
+{"case_id": "en_12211_2", "reference": "A", "completion": "C. X", "parsed_choice": "C", "status": "ok", "reward": 0.0}
+{"case_id": "en_6121_3", "reference": "C", "completion": "B. Ant", "parsed_choice": "B", "status": "ok", "reward": 0.0}
+{"case_id": "en_5362_4", "reference": "B", "completion": "B. Rel", "parsed_choice": "B", "status": "ok", "reward": 1.0}
+{"case_id": "en_13393_1", "reference": "A", "completion": "A", "parsed_choice": "A", "status": "ok", "reward": 1.0}
+{"case_id": "en_7670_4", "reference": "B", "completion": "C. Card", "parsed_choice": "C", "status": "ok", "reward": 0.0}
+{"case_id": "en_11470_5", "reference": "B", "completion": "The most likely", "parsed_choice": null, "status": "malformed", "reward": 0.0}
+{"case_id": "en_10553_5", "reference": "A", "completion": "C. Functional", "parsed_choice": "C", "status": "ok", "reward": 0.0}
+{"case_id": "en_20824_1", "reference": "C", "completion": "The most likely", "parsed_choice": null, "status": "malformed", "reward": 0.0}
+{"case_id": "en_19837_3", "reference": "B", "completion": "The most likely", "parsed_choice": null, "status": "malformed", "reward": 0.0}
+{"case_id": "en_19258_4", "reference": "B", "completion": "B. Chronic", "parsed_choice": "B", "status": "ok", "reward": 1.0}
+{"case_id": "en_11533_2", "reference": "B", "completion": "The most likely", "parsed_choice": null, "status": "malformed", "reward": 0.0}
+{"case_id": "en_2781_3", "reference": "A", "completion": "A. Sp", "parsed_choice": "A", "status": "ok", "reward": 1.0}
+{"case_id": "en_1402_2", "reference": "C", "completion": "The most likely", "parsed_choice": null, "status": "malformed", "reward": 0.0}
+{"case_id": "en_19226_3", "reference": "C", "completion": "C\n\n**", "parsed_choice": "C", "status": "ok", "reward": 1.0}
+{"case_id": "en_7581_2", "reference": "C", "completion": "C. Sch", "parsed_choice": "C", "status": "ok", "reward": 1.0}
+{"case_id": "en_1424_2", "reference": "C", "completion": "C. Feng", "parsed_choice": "C", "status": "ok", "reward": 1.0}
+{"case_id": "en_13290_3", "reference": "C", "completion": "B. Poor", "parsed_choice": "B", "status": "ok", "reward": 0.0}
+{"case_id": "en_16474_1", "reference": "B", "completion": "The most likely", "parsed_choice": null, "status": "malformed", "reward": 0.0}
+{"case_id": "en_15588_4", "reference": "C", "completion": "A", "parsed_choice": "A", "status": "ok", "reward": 0.0}
+{"case_id": "en_2232_2", "reference": "B", "completion": "The most likely", "parsed_choice": null, "status": "malformed", "reward": 0.0}
+{"case_id": "en_12795_5", "reference": "B", "completion": "The most likely", "parsed_choice": null, "status": "malformed", "reward": 0.0}
+{"case_id": "en_770_2", "reference": "A", "completion": "The most likely", "parsed_choice": null, "status": "malformed", "reward": 0.0}
+{"case_id": "en_12856_4", "reference": "C", "completion": "A", "parsed_choice": "A", "status": "ok", "reward": 0.0}
+{"case_id": "en_3846_3", "reference": "B", "completion": "C. Conduct", "parsed_choice": "C", "status": "ok", "reward": 0.0}
+{"case_id": "en_14291_3", "reference": "C", "completion": "C. Deng", "parsed_choice": "C", "status": "ok", "reward": 1.0}
+{"case_id": "en_13940_1", "reference": "C", "completion": "The most likely", "parsed_choice": null, "status": "malformed", "reward": 0.0}
+{"case_id": "en_339_2", "reference": "A", "completion": "A. Breast", "parsed_choice": "A", "status": "ok", "reward": 1.0}
+{"case_id": "en_11566_3", "reference": "C", "completion": "B. Fact", "parsed_choice": "B", "status": "ok", "reward": 0.0}
+{"case_id": "en_2110_4", "reference": "B", "completion": "C. U", "parsed_choice": "C", "status": "ok", "reward": 0.0}
+{"case_id": "en_5155_4", "reference": "B", "completion": "B. Late", "parsed_choice": "B", "status": "ok", "reward": 1.0}
+{"case_id": "en_20864_1", "reference": "A", "completion": "A", "parsed_choice": "A", "status": "ok", "reward": 1.0}
+{"case_id": "en_1793_5", "reference": "B", "completion": "B. Ac", "parsed_choice": "B", "status": "ok", "reward": 1.0}
+{"case_id": "en_273_5", "reference": "B", "completion": "B. Lac", "parsed_choice": "B", "status": "ok", "reward": 1.0}
+{"case_id": "en_8386_5", "reference": "B", "completion": "B. Ster", "parsed_choice": "B", "status": "ok", "reward": 1.0}
+{"case_id": "en_1755_5", "reference": "C", "completion": "C. Upper", "parsed_choice": "C", "status": "ok", "reward": 1.0}
+{"case_id": "en_21269_2", "reference": "B", "completion": "A", "parsed_choice": "A", "status": "ok", "reward": 0.0}
+{"case_id": "en_378_4", "reference": "A", "completion": "A", "parsed_choice": "A", "status": "ok", "reward": 1.0}
+{"case_id": "en_9707_4", "reference": "C", "completion": "C\n\n**", "parsed_choice": "C", "status": "ok", "reward": 1.0}
+{"case_id": "en_15470_5", "reference": "C", "completion": "C", "parsed_choice": "C", "status": "ok", "reward": 1.0}
+{"case_id": "en_13662_3", "reference": "C", "completion": "The most likely", "parsed_choice": null, "status": "malformed", "reward": 0.0}
+{"case_id": "en_13426_4", "reference": "C", "completion": "C. Age", "parsed_choice": "C", "status": "ok", "reward": 1.0}
+{"case_id": "en_7445_3", "reference": "C", "completion": "A. Neon", "parsed_choice": "A", "status": "ok", "reward": 0.0}
+{"case_id": "en_9715_1", "reference": "C", "completion": "C. Conv", "parsed_choice": "C", "status": "ok", "reward": 1.0}
+{"case_id": "en_9255_5", "reference": "B", "completion": "The most likely", "parsed_choice": null, "status": "malformed", "reward": 0.0}
+{"case_id": "en_6412_5", "reference": "C", "completion": "B. Ph", "parsed_choice": "B", "status": "ok", "reward": 0.0}
+{"case_id": "en_12854_1", "reference": "B", "completion": "The most likely", "parsed_choice": null, "status": "malformed", "reward": 0.0}
+{"case_id": "en_4369_4", "reference": "C", "completion": "C. Ga", "parsed_choice": "C", "status": "ok", "reward": 1.0}
+{"case_id": "en_3007_1", "reference": "A", "completion": "C. Access", "parsed_choice": "C", "status": "ok", "reward": 0.0}
+{"case_id": "en_8384_3", "reference": "B", "completion": "C", "parsed_choice": "C", "status": "ok", "reward": 0.0}
+{"case_id": "en_23272_4", "reference": "C", "completion": "A", "parsed_choice": "A", "status": "ok", "reward": 0.0}
+{"case_id": "en_3760_3", "reference": "C", "completion": "The most likely", "parsed_choice": null, "status": "malformed", "reward": 0.0}
+{"case_id": "en_16309_1", "reference": "B", "completion": "C", "parsed_choice": "C", "status": "ok", "reward": 0.0}
+{"case_id": "en_4728_3", "reference": "B", "completion": "C. P", "parsed_choice": "C", "status": "ok", "reward": 0.0}
+{"case_id": "en_635_5", "reference": "A", "completion": "A. Rect", "parsed_choice": "A", "status": "ok", "reward": 1.0}
+{"case_id": "en_13489_1", "reference": "C", "completion": "C", "parsed_choice": "C", "status": "ok", "reward": 1.0}
+{"case_id": "en_15827_5", "reference": "B", "completion": "B. Elder", "parsed_choice": "B", "status": "ok", "reward": 1.0}
+{"case_id": "en_20303_4", "reference": "B", "completion": "A. F", "parsed_choice": "A", "status": "ok", "reward": 0.0}
+{"case_id": "en_9786_4", "reference": "B", "completion": "A. Lum", "parsed_choice": "A", "status": "ok", "reward": 0.0}
+{"case_id": "en_6473_3", "reference": "B", "completion": "B. Pregnancy", "parsed_choice": "B", "status": "ok", "reward": 1.0}
+{"case_id": "en_12016_2", "reference": "A", "completion": "C. Fifth", "parsed_choice": "C", "status": "ok", "reward": 0.0}
+{"case_id": "en_14529_2", "reference": "C", "completion": "The most likely", "parsed_choice": null, "status": "malformed", "reward": 0.0}
+{"case_id": "en_8112_3", "reference": "A", "completion": "A", "parsed_choice": "A", "status": "ok", "reward": 1.0}
+{"case_id": "en_21004_3", "reference": "C", "completion": "C. Temp", "parsed_choice": "C", "status": "ok", "reward": 1.0}
+{"case_id": "en_5881_5", "reference": "A", "completion": "A. Vest", "parsed_choice": "A", "status": "ok", "reward": 1.0}
+{"case_id": "en_5525_2", "reference": "A", "completion": "C. Fifth", "parsed_choice": "C", "status": "ok", "reward": 0.0}
+{"case_id": "en_10535_4", "reference": "A", "completion": "The most likely", "parsed_choice": null, "status": "malformed", "reward": 0.0}
+{"case_id": "en_11442_2", "reference": "A", "completion": "The most likely", "parsed_choice": null, "status": "malformed", "reward": 0.0}
+{"case_id": "en_18485_4", "reference": "A", "completion": "C", "parsed_choice": "C", "status": "ok", "reward": 0.0}
+{"case_id": "en_5099_2", "reference": "B", "completion": "The most likely", "parsed_choice": null, "status": "malformed", "reward": 0.0}
+{"case_id": "en_14300_1", "reference": "B", "completion": "The most likely", "parsed_choice": null, "status": "malformed", "reward": 0.0}
+{"case_id": "en_1386_1", "reference": "B", "completion": "B. Ac", "parsed_choice": "B", "status": "ok", "reward": 1.0}
+{"case_id": "en_13452_3", "reference": "C", "completion": "C. All", "parsed_choice": "C", "status": "ok", "reward": 1.0}
+{"case_id": "en_11900_5", "reference": "C", "completion": "C. Ble", "parsed_choice": "C", "status": "ok", "reward": 1.0}
+{"case_id": "en_6531_5", "reference": "A", "completion": "A. Infant", "parsed_choice": "A", "status": "ok", "reward": 1.0}
+{"case_id": "en_4999_2", "reference": "C", "completion": "C. Hem", "parsed_choice": "C", "status": "ok", "reward": 1.0}
+{"case_id": "en_8086_4", "reference": "B", "completion": "The most likely", "parsed_choice": null, "status": "malformed", "reward": 0.0}
+{"case_id": "en_3281_1", "reference": "C", "completion": "C. Vir", "parsed_choice": "C", "status": "ok", "reward": 1.0}
+{"case_id": "en_3016_2", "reference": "A", "completion": "A. Vul", "parsed_choice": "A", "status": "ok", "reward": 1.0}
+{"case_id": "en_17401_4", "reference": "C", "completion": "B. An", "parsed_choice": "B", "status": "ok", "reward": 0.0}
+{"case_id": "en_12787_3", "reference": "A", "completion": "The most likely", "parsed_choice": null, "status": "malformed", "reward": 0.0}
+{"case_id": "en_10376_1", "reference": "C", "completion": "C. Int", "parsed_choice": "C", "status": "ok", "reward": 1.0}
+{"case_id": "en_22663_3", "reference": "A", "completion": "A\n\n**", "parsed_choice": "A", "status": "ok", "reward": 1.0}
+{"case_id": "en_8925_5", "reference": "B", "completion": "The most likely", "parsed_choice": null, "status": "malformed", "reward": 0.0}
+{"case_id": "en_1243_4", "reference": "A", "completion": "A", "parsed_choice": "A", "status": "ok", "reward": 1.0}
+{"case_id": "en_6402_1", "reference": "A", "completion": "A. Nas", "parsed_choice": "A", "status": "ok", "reward": 1.0}
+{"case_id": "en_3531_3", "reference": "A", "completion": "The most likely", "parsed_choice": null, "status": "malformed", "reward": 0.0}
+{"case_id": "en_8003_1", "reference": "C", "completion": "C. Pediatric", "parsed_choice": "C", "status": "ok", "reward": 1.0}
+{"case_id": "en_6035_5", "reference": "A", "completion": "The most likely", "parsed_choice": null, "status": "malformed", "reward": 0.0}
+{"case_id": "en_12413_3", "reference": "A", "completion": "The most likely", "parsed_choice": null, "status": "malformed", "reward": 0.0}
+{"case_id": "en_11708_1", "reference": "B", "completion": "The most likely", "parsed_choice": null, "status": "malformed", "reward": 0.0}
+{"case_id": "en_7467_3", "reference": "C", "completion": "A", "parsed_choice": "A", "status": "ok", "reward": 0.0}
+{"case_id": "en_19361_3", "reference": "A", "completion": "The most likely", "parsed_choice": null, "status": "malformed", "reward": 0.0}
+{"case_id": "en_16802_2", "reference": "C", "completion": "C. Ac", "parsed_choice": "C", "status": "ok", "reward": 1.0}
+{"case_id": "en_5767_1", "reference": "C", "completion": "C. Ps", "parsed_choice": "C", "status": "ok", "reward": 1.0}
+{"case_id": "en_9514_5", "reference": "C", "completion": "C. Ant", "parsed_choice": "C", "status": "ok", "reward": 1.0}
+{"case_id": "en_8088_3", "reference": "B", "completion": "A", "parsed_choice": "A", "status": "ok", "reward": 0.0}
+{"case_id": "en_11803_2", "reference": "B", "completion": "C. Is", "parsed_choice": "C", "status": "ok", "reward": 0.0}
+{"case_id": "en_8079_4", "reference": "A", "completion": "The most likely", "parsed_choice": null, "status": "malformed", "reward": 0.0}
+{"case_id": "en_2738_3", "reference": "A", "completion": "The most likely", "parsed_choice": null, "status": "malformed", "reward": 0.0}
+{"case_id": "en_5000_2", "reference": "B", "completion": "The most likely", "parsed_choice": null, "status": "malformed", "reward": 0.0}
+{"case_id": "en_2000_3", "reference": "B", "completion": "A", "parsed_choice": "A", "status": "ok", "reward": 0.0}
+{"case_id": "en_19009_5", "reference": "B", "completion": "A. Dys", "parsed_choice": "A", "status": "ok", "reward": 0.0}
+{"case_id": "en_22823_5", "reference": "C", "completion": "C\n\n**", "parsed_choice": "C", "status": "ok", "reward": 1.0}
+{"case_id": "en_4693_1", "reference": "A", "completion": "A", "parsed_choice": "A", "status": "ok", "reward": 1.0}
+{"case_id": "en_12557_2", "reference": "C", "completion": "C. Ga", "parsed_choice": "C", "status": "ok", "reward": 1.0}
+{"case_id": "en_22805_3", "reference": "A", "completion": "A. Hyp", "parsed_choice": "A", "status": "ok", "reward": 1.0}
+{"case_id": "en_9024_1", "reference": "C", "completion": "The most likely", "parsed_choice": null, "status": "malformed", "reward": 0.0}
+{"case_id": "en_15927_4", "reference": "C", "completion": "C. Neuro", "parsed_choice": "C", "status": "ok", "reward": 1.0}
+{"case_id": "en_2465_4", "reference": "A", "completion": "A", "parsed_choice": "A", "status": "ok", "reward": 1.0}
+{"case_id": "en_3833_1", "reference": "C", "completion": "C. U", "parsed_choice": "C", "status": "ok", "reward": 1.0}
+{"case_id": "en_13528_2", "reference": "A", "completion": "A\n\n**", "parsed_choice": "A", "status": "ok", "reward": 1.0}
+{"case_id": "en_14578_1", "reference": "C", "completion": "C. M", "parsed_choice": "C", "status": "ok", "reward": 1.0}
+{"case_id": "en_447_5", "reference": "A", "completion": "The most likely", "parsed_choice": null, "status": "malformed", "reward": 0.0}
+{"case_id": "en_293_4", "reference": "A", "completion": "The most likely", "parsed_choice": null, "status": "malformed", "reward": 0.0}
+{"case_id": "en_18095_4", "reference": "B", "completion": "B. Lyme", "parsed_choice": "B", "status": "ok", "reward": 1.0}
+{"case_id": "en_22574_3", "reference": "C", "completion": "B. Pediatric", "parsed_choice": "B", "status": "ok", "reward": 0.0}
+{"case_id": "en_9768_3", "reference": "A", "completion": "A", "parsed_choice": "A", "status": "ok", "reward": 1.0}
+{"case_id": "en_20531_2", "reference": "A", "completion": "A", "parsed_choice": "A", "status": "ok", "reward": 1.0}
+{"case_id": "en_2788_2", "reference": "B", "completion": "C. Post", "parsed_choice": "C", "status": "ok", "reward": 0.0}
+{"case_id": "en_10656_4", "reference": "B", "completion": "C. Par", "parsed_choice": "C", "status": "ok", "reward": 0.0}
+{"case_id": "en_4154_2", "reference": "B", "completion": "B. Post", "parsed_choice": "B", "status": "ok", "reward": 1.0}
+{"case_id": "en_174_3", "reference": "A", "completion": "The most likely", "parsed_choice": null, "status": "malformed", "reward": 0.0}
+{"case_id": "en_18130_5", "reference": "C", "completion": "A. Oral", "parsed_choice": "A", "status": "ok", "reward": 0.0}
+{"case_id": "en_770_4", "reference": "B", "completion": "B. Pure", "parsed_choice": "B", "status": "ok", "reward": 1.0}
+{"case_id": "en_13655_1", "reference": "C", "completion": "The most likely", "parsed_choice": null, "status": "malformed", "reward": 0.0}
+{"case_id": "en_8570_2", "reference": "C", "completion": "The most likely", "parsed_choice": null, "status": "malformed", "reward": 0.0}
+{"case_id": "en_1353_3", "reference": "A", "completion": "The most likely", "parsed_choice": null, "status": "malformed", "reward": 0.0}
+{"case_id": "en_915_3", "reference": "A", "completion": "C. E", "parsed_choice": "C", "status": "ok", "reward": 0.0}
+{"case_id": "en_12723_3", "reference": "B", "completion": "B. Men", "parsed_choice": "B", "status": "ok", "reward": 1.0}
+{"case_id": "en_965_5", "reference": "B", "completion": "C. Sh", "parsed_choice": "C", "status": "ok", "reward": 0.0}
+{"case_id": "en_12042_4", "reference": "C", "completion": "C. Chest", "parsed_choice": "C", "status": "ok", "reward": 1.0}
+{"case_id": "en_13032_3", "reference": "C", "completion": "The most likely", "parsed_choice": null, "status": "malformed", "reward": 0.0}
+{"case_id": "en_7534_3", "reference": "C", "completion": "The most likely", "parsed_choice": null, "status": "malformed", "reward": 0.0}
+{"case_id": "en_14006_2", "reference": "B", "completion": "A. Food", "parsed_choice": "A", "status": "ok", "reward": 0.0}
+{"case_id": "en_8523_1", "reference": "C", "completion": "B. Ph", "parsed_choice": "B", "status": "ok", "reward": 0.0}
+{"case_id": "en_15509_1", "reference": "B", "completion": "B. Connect", "parsed_choice": "B", "status": "ok", "reward": 1.0}
+{"case_id": "en_10146_3", "reference": "A", "completion": "A", "parsed_choice": "A", "status": "ok", "reward": 1.0}
+{"case_id": "en_6620_3", "reference": "B", "completion": "A", "parsed_choice": "A", "status": "ok", "reward": 0.0}
+{"case_id": "en_1672_5", "reference": "A", "completion": "The most likely", "parsed_choice": null, "status": "malformed", "reward": 0.0}
+{"case_id": "en_1233_5", "reference": "C", "completion": "The most likely", "parsed_choice": null, "status": "malformed", "reward": 0.0}
+{"case_id": "en_8517_1", "reference": "B", "completion": "A", "parsed_choice": "A", "status": "ok", "reward": 0.0}
+{"case_id": "en_9757_5", "reference": "A", "completion": "The most likely", "parsed_choice": null, "status": "malformed", "reward": 0.0}
+{"case_id": "en_11275_3", "reference": "A", "completion": "C. Pur", "parsed_choice": "C", "status": "ok", "reward": 0.0}
+{"case_id": "en_9322_2", "reference": "C", "completion": "The most likely", "parsed_choice": null, "status": "malformed", "reward": 0.0}
+{"case_id": "en_2659_2", "reference": "C", "completion": "C. Diff", "parsed_choice": "C", "status": "ok", "reward": 1.0}
+{"case_id": "en_11924_2", "reference": "C", "completion": "A", "parsed_choice": "A", "status": "ok", "reward": 0.0}
+{"case_id": "en_17448_4", "reference": "C", "completion": "The most likely", "parsed_choice": null, "status": "malformed", "reward": 0.0}
+{"case_id": "en_4185_2", "reference": "B", "completion": "B. Pregnancy", "parsed_choice": "B", "status": "ok", "reward": 1.0}
+{"case_id": "en_21706_2", "reference": "A", "completion": "The most likely", "parsed_choice": null, "status": "malformed", "reward": 0.0}
+{"case_id": "en_14637_5", "reference": "B", "completion": "Given the clinical", "parsed_choice": null, "status": "malformed", "reward": 0.0}
+{"case_id": "en_6744_1", "reference": "B", "completion": "The most likely", "parsed_choice": null, "status": "malformed", "reward": 0.0}
+{"case_id": "en_8134_3", "reference": "C", "completion": "A", "parsed_choice": "A", "status": "ok", "reward": 0.0}
+{"case_id": "en_3368_4", "reference": "A", "completion": "The most likely", "parsed_choice": null, "status": "malformed", "reward": 0.0}
+{"case_id": "en_10113_3", "reference": "C", "completion": "The most likely", "parsed_choice": null, "status": "malformed", "reward": 0.0}
+{"case_id": "en_3289_5", "reference": "A", "completion": "B. Irr", "parsed_choice": "B", "status": "ok", "reward": 0.0}
+{"case_id": "en_1840_3", "reference": "B", "completion": "The most likely", "parsed_choice": null, "status": "malformed", "reward": 0.0}
+{"case_id": "en_3841_2", "reference": "C", "completion": "C\n\n**", "parsed_choice": "C", "status": "ok", "reward": 1.0}
+{"case_id": "en_4886_2", "reference": "C", "completion": "C. Mac", "parsed_choice": "C", "status": "ok", "reward": 1.0}
+{"case_id": "en_15253_4", "reference": "A", "completion": "C. An", "parsed_choice": "C", "status": "ok", "reward": 0.0}
+{"case_id": "en_7885_5", "reference": "B", "completion": "The most likely", "parsed_choice": null, "status": "malformed", "reward": 0.0}
+{"case_id": "en_11052_1", "reference": "A", "completion": "A. Hyper", "parsed_choice": "A", "status": "ok", "reward": 1.0}
+{"case_id": "en_18057_5", "reference": "B", "completion": "A", "parsed_choice": "A", "status": "ok", "reward": 0.0}
+{"case_id": "en_2977_4", "reference": "A", "completion": "A", "parsed_choice": "A", "status": "ok", "reward": 1.0}
+{"case_id": "en_16232_1", "reference": "C", "completion": "B. U", "parsed_choice": "B", "status": "ok", "reward": 0.0}
+{"case_id": "en_7604_2", "reference": "A", "completion": "A. Fib", "parsed_choice": "A", "status": "ok", "reward": 1.0}
+{"case_id": "en_3292_2", "reference": "C", "completion": "The most likely", "parsed_choice": null, "status": "malformed", "reward": 0.0}
+{"case_id": "en_13281_4", "reference": "A", "completion": "A", "parsed_choice": "A", "status": "ok", "reward": 1.0}
+{"case_id": "en_6953_2", "reference": "B", "completion": "C. Pro", "parsed_choice": "C", "status": "ok", "reward": 0.0}

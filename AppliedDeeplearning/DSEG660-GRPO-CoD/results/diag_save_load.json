@@ -1,0 +1,19 @@
+{
+ "lora_param_dtypes_in_memory": [
+  "torch.float32"
+ ],
+ "saved_tensor_dtype": "torch.float32",
+ "n_saved_tensors": 392,
+ "max_abs_prob_diff": {
+  "in_memory_eval_vs_saved_loaded": 0.8549546748399734,
+  "in_memory_eval_vs_train_mode_autocast": 0.3583572804927826,
+  "in_memory_eval_vs_base_only": 0.9997650768636959
+ },
+ "mean_letter_mass": {
+  "in_memory_eval": 0.9999999681674885,
+  "train_mode_autocast": 0.9999999665018904,
+  "saved_loaded": 0.9999987482119119,
+  "base_only": 0.7092371831670348
+ },
+ "greedy_first_letter_agreement_eval_vs_loaded": 0.9453125
+}

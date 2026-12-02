@@ -1,0 +1,8 @@
+.venv/
+unsloth_compiled_cache/
+__pycache__/
+*.pyc
+extra_adapters/
+results/grpo_output/
+adapter/*.safetensors
+*.zip

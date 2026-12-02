@@ -1,0 +1,28 @@
+{
+  "source_dataset": "FreedomIntelligence/CoD-PatientSymDisease",
+  "source_revision": "d67ab84b10345217015ec6b4e8df456ce99cb74d",
+  "train": {
+    "file": "train.jsonl",
+    "cases": 480,
+    "gold_positions": {
+      "A": 150,
+      "B": 171,
+      "C": 159
+    },
+    "sha256": "483d2928790cabf843129ecf189f624a41ccbd9901dc0403ea6bd0c38d48a44e"
+  },
+  "calibration": {
+    "file": "calibration-case-ids.json",
+    "cases": 128
+  },
+  "held_out": {
+    "file": "held-out.jsonl",
+    "cases": 240,
+    "gold_positions": {
+      "A": 82,
+      "B": 76,
+      "C": 82
+    },
+    "sha256": "34f5601873901b914fe3e3ee2318893ec986a1365550f0e7f6ec68b9d4eafffa"
+  }
+}

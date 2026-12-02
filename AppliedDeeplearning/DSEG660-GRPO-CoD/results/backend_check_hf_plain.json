@@ -1,0 +1,24 @@
+{
+ "backend": "hf_plain",
+ "heldout_greedy": {
+  "base": {
+   "scorable": 166,
+   "correct": 99
+  },
+  "adapter": {
+   "scorable": 240,
+   "correct": 132
+  },
+  "incorrect_to_correct": 35,
+  "correct_to_incorrect": 2
+ },
+ "adapter_rollouts_480_cases_4_samples_T1": {
+  "scorable_rate": 0.95625,
+  "mixed_pct": 0.16666666666666666,
+  "mean_reward": 0.56875
+ },
+ "versions": {
+  "torch": "2.11.0+cu128",
+  "transformers": "5.17.0"
+ }
+}

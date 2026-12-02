@@ -1,0 +1,345 @@
+{
+ "settings_description": {
+  "4x2": "two independent groups of 4 per case",
+  "8x1": "one group of 8 per case"
+ },
+ "fixed": {
+  "cases": 128,
+  "answers_per_setting": 1024,
+  "max_new_tokens": 3,
+  "temperature": 1.0,
+  "top_p": 1.0,
+  "top_k": 0,
+  "case_batch_size": 16,
+  "timing": "tokenise + generate + decode, after 2 warm-up rounds, torch.cuda.synchronize() before and after",
+  "model": "Qwen/Qwen3-1.7B",
+  "revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+  "quantisation": "bitsandbytes NF4 4-bit",
+  "dtype": "torch.bfloat16"
+ },
+ "decision_rule": "higher mixed groups per sampling minute in the headline run (seed 660); if the replicate mean disagrees, the replicate mean decides",
+ "headline_seed": 660,
+ "headline": {
+  "4x2": {
+   "answers": 1024,
+   "groups": 256,
+   "scorable": 656,
+   "scorable_rate": 0.640625,
+   "malformed": 357,
+   "ambiguous": 11,
+   "mean_reward": 0.3935546875,
+   "mixed_groups": 40,
+   "mixed_pct": 0.15625,
+   "all_correct_groups": 80,
+   "all_zero_groups": 136,
+   "cases_with_a_mixed_group": 31,
+   "sampling_seconds": 37.80707164853811,
+   "mixed_per_minute": 63.48018757736294,
+   "answers_per_second": 27.08488003300819
+  },
+  "8x1": {
+   "answers": 1024,
+   "groups": 128,
+   "scorable": 667,
+   "scorable_rate": 0.6513671875,
+   "malformed": 348,
+   "ambiguous": 9,
+   "mean_reward": 0.3916015625,
+   "mixed_groups": 36,
+   "mixed_pct": 0.28125,
+   "all_correct_groups": 37,
+   "all_zero_groups": 55,
+   "cases_with_a_mixed_group": 36,
+   "sampling_seconds": 35.6722206287086,
+   "mixed_per_minute": 60.551318699280976,
+   "answers_per_second": 28.7058103463258
+  }
+ },
+ "replicates": [
+  {
+   "replicate": 0,
+   "seed": 660,
+   "order": [
+    "4x2",
+    "8x1"
+   ],
+   "settings": {
+    "4x2": {
+     "answers": 1024,
+     "groups": 256,
+     "scorable": 656,
+     "scorable_rate": 0.640625,
+     "malformed": 357,
+     "ambiguous": 11,
+     "mean_reward": 0.3935546875,
+     "mixed_groups": 40,
+     "mixed_pct": 0.15625,
+     "all_correct_groups": 80,
+     "all_zero_groups": 136,
+     "cases_with_a_mixed_group": 31,
+     "sampling_seconds": 37.80707164853811,
+     "mixed_per_minute": 63.48018757736294,
+     "answers_per_second": 27.08488003300819
+    },
+    "8x1": {
+     "answers": 1024,
+     "groups": 128,
+     "scorable": 667,
+     "scorable_rate": 0.6513671875,
+     "malformed": 348,
+     "ambiguous": 9,
+     "mean_reward": 0.3916015625,
+     "mixed_groups": 36,
+     "mixed_pct": 0.28125,
+     "all_correct_groups": 37,
+     "all_zero_groups": 55,
+     "cases_with_a_mixed_group": 36,
+     "sampling_seconds": 35.6722206287086,
+     "mixed_per_minute": 60.551318699280976,
+     "answers_per_second": 28.7058103463258
+    }
+   }
+  },
+  {
+   "replicate": 1,
+   "seed": 661,
+   "order": [
+    "8x1",
+    "4x2"
+   ],
+   "settings": {
+    "8x1": {
+     "answers": 1024,
+     "groups": 128,
+     "scorable": 655,
+     "scorable_rate": 0.6396484375,
+     "malformed": 359,
+     "ambiguous": 10,
+     "mean_reward": 0.390625,
+     "mixed_groups": 33,
+     "mixed_pct": 0.2578125,
+     "all_correct_groups": 35,
+     "all_zero_groups": 60,
+     "cases_with_a_mixed_group": 33,
+     "sampling_seconds": 35.671765968203545,
+     "mixed_per_minute": 55.50608292745856,
+     "answers_per_second": 28.706176221069477
+    },
+    "4x2": {
+     "answers": 1024,
+     "groups": 256,
+     "scorable": 679,
+     "scorable_rate": 0.6630859375,
+     "malformed": 333,
+     "ambiguous": 12,
+     "mean_reward": 0.396484375,
+     "mixed_groups": 44,
+     "mixed_pct": 0.171875,
+     "all_correct_groups": 82,
+     "all_zero_groups": 130,
+     "cases_with_a_mixed_group": 30,
+     "sampling_seconds": 37.86442564241588,
+     "mixed_per_minute": 69.72243617087014,
+     "answers_per_second": 27.043854029913266
+    }
+   }
+  },
+  {
+   "replicate": 2,
+   "seed": 662,
+   "order": [
+    "4x2",
+    "8x1"
+   ],
+   "settings": {
+    "4x2": {
+     "answers": 1024,
+     "groups": 256,
+     "scorable": 681,
+     "scorable_rate": 0.6650390625,
+     "malformed": 334,
+     "ambiguous": 9,
+     "mean_reward": 0.3916015625,
+     "mixed_groups": 47,
+     "mixed_pct": 0.18359375,
+     "all_correct_groups": 78,
+     "all_zero_groups": 131,
+     "cases_with_a_mixed_group": 33,
+     "sampling_seconds": 37.81304711103439,
+     "mixed_per_minute": 74.57743333192218,
+     "answers_per_second": 27.080599904924934
+    },
+    "8x1": {
+     "answers": 1024,
+     "groups": 128,
+     "scorable": 659,
+     "scorable_rate": 0.6435546875,
+     "malformed": 357,
+     "ambiguous": 8,
+     "mean_reward": 0.388671875,
+     "mixed_groups": 26,
+     "mixed_pct": 0.203125,
+     "all_correct_groups": 39,
+     "all_zero_groups": 63,
+     "cases_with_a_mixed_group": 26,
+     "sampling_seconds": 35.55222823470831,
+     "mixed_per_minute": 43.879106246202326,
+     "answers_per_second": 28.80269538212255
+    }
+   }
+  },
+  {
+   "replicate": 3,
+   "seed": 663,
+   "order": [
+    "8x1",
+    "4x2"
+   ],
+   "settings": {
+    "8x1": {
+     "answers": 1024,
+     "groups": 128,
+     "scorable": 677,
+     "scorable_rate": 0.6611328125,
+     "malformed": 334,
+     "ambiguous": 13,
+     "mean_reward": 0.3994140625,
+     "mixed_groups": 27,
+     "mixed_pct": 0.2109375,
+     "all_correct_groups": 39,
+     "all_zero_groups": 62,
+     "cases_with_a_mixed_group": 27,
+     "sampling_seconds": 35.54082348942757,
+     "mixed_per_minute": 45.58138616236358,
+     "answers_per_second": 28.811937919913767
+    },
+    "4x2": {
+     "answers": 1024,
+     "groups": 256,
+     "scorable": 670,
+     "scorable_rate": 0.654296875,
+     "malformed": 345,
+     "ambiguous": 9,
+     "mean_reward": 0.380859375,
+     "mixed_groups": 44,
+     "mixed_pct": 0.171875,
+     "all_correct_groups": 77,
+     "all_zero_groups": 135,
+     "cases_with_a_mixed_group": 33,
+     "sampling_seconds": 37.76582760363817,
+     "mixed_per_minute": 69.90446569071547,
+     "answers_per_second": 27.114459419429032
+    }
+   }
+  },
+  {
+   "replicate": 4,
+   "seed": 664,
+   "order": [
+    "4x2",
+    "8x1"
+   ],
+   "settings": {
+    "4x2": {
+     "answers": 1024,
+     "groups": 256,
+     "scorable": 664,
+     "scorable_rate": 0.6484375,
+     "malformed": 351,
+     "ambiguous": 9,
+     "mean_reward": 0.3896484375,
+     "mixed_groups": 39,
+     "mixed_pct": 0.15234375,
+     "all_correct_groups": 82,
+     "all_zero_groups": 135,
+     "cases_with_a_mixed_group": 27,
+     "sampling_seconds": 37.73546625673771,
+     "mixed_per_minute": 62.010629048003096,
+     "answers_per_second": 27.136275275707337
+    },
+    "8x1": {
+     "answers": 1024,
+     "groups": 128,
+     "scorable": 656,
+     "scorable_rate": 0.640625,
+     "malformed": 356,
+     "ambiguous": 12,
+     "mean_reward": 0.3828125,
+     "mixed_groups": 27,
+     "mixed_pct": 0.2109375,
+     "all_correct_groups": 36,
+     "all_zero_groups": 65,
+     "cases_with_a_mixed_group": 27,
+     "sampling_seconds": 35.49436521716416,
+     "mixed_per_minute": 45.64104725041286,
+     "answers_per_second": 28.849649620014052
+    }
+   }
+  }
+ ],
+ "replicate_summary": {
+  "4x2": {
+   "scorable_rate": {
+    "mean": 0.654296875,
+    "sd": 0.010172200515624834
+   },
+   "mixed_groups": {
+    "mean": 42.8,
+    "sd": 3.2710854467592254
+   },
+   "mixed_pct": {
+    "mean": 0.1671875,
+    "sd": 0.012777677526403224
+   },
+   "sampling_seconds": {
+    "mean": 37.79716765247285,
+    "sd": 0.04915064712206201
+   },
+   "mixed_per_minute": {
+    "mean": 67.93903036377476,
+    "sd": 5.1511913044328015
+   },
+   "mean_reward": {
+    "mean": 0.3904296875,
+    "sd": 0.005916066887055062
+   }
+  },
+  "8x1": {
+   "scorable_rate": {
+    "mean": 0.647265625,
+    "sd": 0.009014047468136192
+   },
+   "mixed_groups": {
+    "mean": 29.8,
+    "sd": 4.43846820423443
+   },
+   "mixed_pct": {
+    "mean": 0.2328125,
+    "sd": 0.03467553284558148
+   },
+   "sampling_seconds": {
+    "mean": 35.58628070764244,
+    "sd": 0.08119080427715517
+   },
+   "mixed_per_minute": {
+    "mean": 50.23178825714366,
+    "sd": 7.371712897652472
+   },
+   "mean_reward": {
+    "mean": 0.390625,
+    "sd": 0.005980199567341743
+   }
+  }
+ },
+ "choice_by_headline": "4x2",
+ "choice_by_replicate_mean": "4x2",
+ "chosen_setting": "4x2",
+ "chosen_group_size": 4,
+ "environment": {
+  "gpu": "NVIDIA A16",
+  "torch": "2.11.0+cu128",
+  "cuda": "12.8",
+  "transformers": "5.17.0",
+  "python": "3.12.4"
+ }
+}

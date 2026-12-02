@@ -1,0 +1,80 @@
+{
+ "trl_rollout_settings": {
+  "temperature": 1.0,
+  "top_p": 1.0,
+  "top_k": 0,
+  "do_sample": true,
+  "qwen3_own_defaults_not_used": {
+   "temperature": 0.6,
+   "top_p": 0.95,
+   "top_k": 20
+  }
+ },
+ "sampling": "4 answers per case, T=1.0, top_p=1.0, top_k off, 3 tokens, seed 660",
+ "models": {
+  "base": {
+   "calibration_cases": {
+    "cases": 128,
+    "groups": 128,
+    "mixed_groups": 25,
+    "mixed_pct": 0.1953125,
+    "all_correct_groups": 40,
+    "all_zero_groups": 63,
+    "scorable_rate": 0.68359375,
+    "mean_reward": 0.40234375
+   },
+   "other_training_cases": {
+    "cases": 352,
+    "groups": 352,
+    "mixed_groups": 72,
+    "mixed_pct": 0.20454545454545456,
+    "all_correct_groups": 114,
+    "all_zero_groups": 166,
+    "scorable_rate": 0.6605113636363636,
+    "mean_reward": 0.4169034090909091
+   },
+   "all_480": {
+    "cases": 480,
+    "groups": 480,
+    "mixed_groups": 97,
+    "mixed_pct": 0.20208333333333334,
+    "all_correct_groups": 154,
+    "all_zero_groups": 229,
+    "scorable_rate": 0.6666666666666666,
+    "mean_reward": 0.41302083333333334
+   }
+  },
+  "adapter": {
+   "calibration_cases": {
+    "cases": 128,
+    "groups": 128,
+    "mixed_groups": 18,
+    "mixed_pct": 0.140625,
+    "all_correct_groups": 59,
+    "all_zero_groups": 51,
+    "scorable_rate": 0.958984375,
+    "mean_reward": 0.525390625
+   },
+   "other_training_cases": {
+    "cases": 352,
+    "groups": 352,
+    "mixed_groups": 58,
+    "mixed_pct": 0.16477272727272727,
+    "all_correct_groups": 180,
+    "all_zero_groups": 114,
+    "scorable_rate": 0.9538352272727273,
+    "mean_reward": 0.5894886363636364
+   },
+   "all_480": {
+    "cases": 480,
+    "groups": 480,
+    "mixed_groups": 76,
+    "mixed_pct": 0.15833333333333333,
+    "all_correct_groups": 239,
+    "all_zero_groups": 165,
+    "scorable_rate": 0.9552083333333333,
+    "mean_reward": 0.5723958333333333
+   }
+  }
+ }
+}

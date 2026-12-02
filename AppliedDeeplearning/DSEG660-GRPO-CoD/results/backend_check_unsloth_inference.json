@@ -1,0 +1,24 @@
+{
+ "backend": "unsloth_inference",
+ "heldout_greedy": {
+  "base": {
+   "scorable": 167,
+   "correct": 99
+  },
+  "adapter": {
+   "scorable": 240,
+   "correct": 132
+  },
+  "incorrect_to_correct": 35,
+  "correct_to_incorrect": 2
+ },
+ "adapter_rollouts_480_cases_4_samples_T1": {
+  "scorable_rate": 0.9552083333333333,
+  "mixed_pct": 0.15833333333333333,
+  "mean_reward": 0.5723958333333333
+ },
+ "versions": {
+  "torch": "2.11.0+cu128",
+  "transformers": "5.17.0"
+ }
+}

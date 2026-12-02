@@ -1,0 +1,102 @@
+{
+ "model": "Qwen/Qwen3-1.7B",
+ "revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+ "seed": 660,
+ "adapter": "extra_adapters/g8_s660",
+ "natural_prefix": "Option",
+ "chance_accuracy": 0.3333333333333333,
+ "forced_choice": {
+  "bare": {
+   "base": {
+    "rotation0_correct": 129,
+    "rotation0_n": 240,
+    "all_rotations_correct": 409,
+    "all_rotations_n": 720,
+    "per_rotation_correct": [
+     129,
+     146,
+     134
+    ],
+    "mean_p_gold_rotation0": 0.5327149033546448,
+    "predicted_position_share_A_B_C": [
+     0.38055555555555554,
+     0.24305555555555555,
+     0.3763888888888889
+    ],
+    "same_diagnosis_in_all_3_rotations": 0.575,
+    "letter_mass_rotation0": 0.7015531659126282
+   },
+   "adapter": {
+    "rotation0_correct": 131,
+    "rotation0_n": 240,
+    "all_rotations_correct": 409,
+    "all_rotations_n": 720,
+    "per_rotation_correct": [
+     131,
+     143,
+     135
+    ],
+    "mean_p_gold_rotation0": 0.5463770627975464,
+    "predicted_position_share_A_B_C": [
+     0.3402777777777778,
+     0.29305555555555557,
+     0.36666666666666664
+    ],
+    "same_diagnosis_in_all_3_rotations": 0.6416666666666667,
+    "letter_mass_rotation0": 0.9600420594215393
+   }
+  },
+  "natural": {
+   "base": {
+    "rotation0_correct": 143,
+    "rotation0_n": 240,
+    "all_rotations_correct": 412,
+    "all_rotations_n": 720,
+    "per_rotation_correct": [
+     143,
+     129,
+     140
+    ],
+    "mean_p_gold_rotation0": 0.5915362238883972,
+    "predicted_position_share_A_B_C": [
+     0.225,
+     0.4597222222222222,
+     0.31527777777777777
+    ],
+    "same_diagnosis_in_all_3_rotations": 0.5166666666666667,
+    "letter_mass_rotation0": 0.9603933095932007
+   },
+   "adapter": {
+    "rotation0_correct": 146,
+    "rotation0_n": 240,
+    "all_rotations_correct": 418,
+    "all_rotations_n": 720,
+    "per_rotation_correct": [
+     146,
+     132,
+     140
+    ],
+    "mean_p_gold_rotation0": 0.5944935083389282,
+    "predicted_position_share_A_B_C": [
+     0.22916666666666666,
+     0.4625,
+     0.30833333333333335
+    ],
+    "same_diagnosis_in_all_3_rotations": 0.525,
+    "letter_mass_rotation0": 0.9459022283554077
+   }
+  }
+ },
+ "greedy_3token_protocol": {
+  "base": {
+   "scorable": 167,
+   "correct": 99
+  },
+  "adapter": {
+   "scorable": 235,
+   "correct": 130
+  },
+  "incorrect_to_correct": 32,
+  "correct_to_incorrect": 1
+ }
+}

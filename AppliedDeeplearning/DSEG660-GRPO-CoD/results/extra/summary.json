@@ -1,0 +1,378 @@
+{
+ "main": {
+  "label": "1.7B, group 4, seed 660 (main run)",
+  "model": "Qwen3-1.7B",
+  "group_size": 4,
+  "seed": 660,
+  "prompts_per_step": 8,
+  "train_seconds": 763.8369571492076,
+  "peak_gpu_GB": 4.600008192,
+  "mixed_share_steps_1_20": 0.2625,
+  "mixed_share_steps_101_200": 0.10125,
+  "scorable_steps_1_20": 0.83125,
+  "scorable_steps_101_200": 0.9921875,
+  "mean_reward_steps_101_200": 0.615625,
+  "lab_protocol": {
+   "base_scorable": 167,
+   "base_correct": 99,
+   "adapter_scorable": 240,
+   "adapter_correct": 132,
+   "improved": 35,
+   "regressed": 2
+  },
+  "forced_choice_all_rotations_of_720": {
+   "bare": {
+    "base": 409,
+    "adapter": 410
+   },
+   "natural": {
+    "base": 412,
+    "adapter": 412
+   }
+  },
+  "same_diagnosis_in_3_rotations": {
+   "bare": {
+    "base": 0.575,
+    "adapter": 0.6083333333333333
+   },
+   "natural": {
+    "base": 0.5166666666666667,
+    "adapter": 0.525
+   }
+  },
+  "position_share_bare_adapter": [
+   0.29305555555555557,
+   0.29305555555555557,
+   0.41388888888888886
+  ]
+ },
+ "g4_s661": {
+  "label": "1.7B, group 4, seed 661",
+  "model": "Qwen3-1.7B",
+  "group_size": 4,
+  "seed": 661,
+  "prompts_per_step": 8,
+  "train_seconds": 642.1892526913434,
+  "peak_gpu_GB": 4.5963136,
+  "mixed_share_steps_1_20": 0.16875,
+  "mixed_share_steps_101_200": 0.09625,
+  "scorable_steps_1_20": 0.8265625,
+  "scorable_steps_101_200": 0.9846875,
+  "mean_reward_steps_101_200": 0.6134375,
+  "lab_protocol": {
+   "base_scorable": 167,
+   "base_correct": 99,
+   "adapter_scorable": 238,
+   "adapter_correct": 130,
+   "improved": 32,
+   "regressed": 1
+  },
+  "forced_choice_all_rotations_of_720": {
+   "bare": {
+    "base": 409,
+    "adapter": 406
+   },
+   "natural": {
+    "base": 412,
+    "adapter": 415
+   }
+  },
+  "same_diagnosis_in_3_rotations": {
+   "bare": {
+    "base": 0.575,
+    "adapter": 0.5916666666666667
+   },
+   "natural": {
+    "base": 0.5166666666666667,
+    "adapter": 0.525
+   }
+  },
+  "position_share_bare_adapter": [
+   0.3416666666666667,
+   0.2611111111111111,
+   0.3972222222222222
+  ]
+ },
+ "g4_s662": {
+  "label": "1.7B, group 4, seed 662",
+  "model": "Qwen3-1.7B",
+  "group_size": 4,
+  "seed": 662,
+  "prompts_per_step": 8,
+  "train_seconds": 718.4882957916707,
+  "peak_gpu_GB": 4.600452608,
+  "mixed_share_steps_1_20": 0.1875,
+  "mixed_share_steps_101_200": 0.1075,
+  "scorable_steps_1_20": 0.8359375,
+  "scorable_steps_101_200": 0.974375,
+  "mean_reward_steps_101_200": 0.605,
+  "lab_protocol": {
+   "base_scorable": 167,
+   "base_correct": 99,
+   "adapter_scorable": 235,
+   "adapter_correct": 133,
+   "improved": 35,
+   "regressed": 1
+  },
+  "forced_choice_all_rotations_of_720": {
+   "bare": {
+    "base": 409,
+    "adapter": 410
+   },
+   "natural": {
+    "base": 412,
+    "adapter": 412
+   }
+  },
+  "same_diagnosis_in_3_rotations": {
+   "bare": {
+    "base": 0.575,
+    "adapter": 0.6166666666666667
+   },
+   "natural": {
+    "base": 0.5166666666666667,
+    "adapter": 0.5208333333333334
+   }
+  },
+  "position_share_bare_adapter": [
+   0.3111111111111111,
+   0.2902777777777778,
+   0.39861111111111114
+  ]
+ },
+ "g8_s660": {
+  "label": "1.7B, group 8, seed 660",
+  "model": "Qwen3-1.7B",
+  "group_size": 8,
+  "seed": 660,
+  "prompts_per_step": 4,
+  "train_seconds": 636.9497053474188,
+  "peak_gpu_GB": 4.601792,
+  "mixed_share_steps_1_20": 0.3,
+  "mixed_share_steps_101_200": 0.175,
+  "scorable_steps_1_20": 0.8125,
+  "scorable_steps_101_200": 0.9759375,
+  "mean_reward_steps_101_200": 0.5896875,
+  "lab_protocol": {
+   "base_scorable": 167,
+   "base_correct": 99,
+   "adapter_scorable": 235,
+   "adapter_correct": 130,
+   "improved": 32,
+   "regressed": 1
+  },
+  "forced_choice_all_rotations_of_720": {
+   "bare": {
+    "base": 409,
+    "adapter": 409
+   },
+   "natural": {
+    "base": 412,
+    "adapter": 418
+   }
+  },
+  "same_diagnosis_in_3_rotations": {
+   "bare": {
+    "base": 0.575,
+    "adapter": 0.6416666666666667
+   },
+   "natural": {
+    "base": 0.5166666666666667,
+    "adapter": 0.525
+   }
+  },
+  "position_share_bare_adapter": [
+   0.3402777777777778,
+   0.29305555555555557,
+   0.36666666666666664
+  ]
+ },
+ "g8_s661": {
+  "label": "1.7B, group 8, seed 661",
+  "model": "Qwen3-1.7B",
+  "group_size": 8,
+  "seed": 661,
+  "prompts_per_step": 4,
+  "train_seconds": 486.7629467193037,
+  "peak_gpu_GB": 4.581898752,
+  "mixed_share_steps_1_20": 0.25,
+  "mixed_share_steps_101_200": 0.1075,
+  "scorable_steps_1_20": 0.796875,
+  "scorable_steps_101_200": 1.0,
+  "mean_reward_steps_101_200": 0.6040625,
+  "lab_protocol": {
+   "base_scorable": 167,
+   "base_correct": 99,
+   "adapter_scorable": 240,
+   "adapter_correct": 127,
+   "improved": 29,
+   "regressed": 1
+  },
+  "forced_choice_all_rotations_of_720": {
+   "bare": {
+    "base": 409,
+    "adapter": 412
+   },
+   "natural": {
+    "base": 412,
+    "adapter": 412
+   }
+  },
+  "same_diagnosis_in_3_rotations": {
+   "bare": {
+    "base": 0.575,
+    "adapter": 0.5875
+   },
+   "natural": {
+    "base": 0.5166666666666667,
+    "adapter": 0.5166666666666667
+   }
+  },
+  "position_share_bare_adapter": [
+   0.3458333333333333,
+   0.25277777777777777,
+   0.4013888888888889
+  ]
+ },
+ "g8_s662": {
+  "label": "1.7B, group 8, seed 662",
+  "model": "Qwen3-1.7B",
+  "group_size": 8,
+  "seed": 662,
+  "prompts_per_step": 4,
+  "train_seconds": 505.860369566828,
+  "peak_gpu_GB": 4.59007232,
+  "mixed_share_steps_1_20": 0.2625,
+  "mixed_share_steps_101_200": 0.095,
+  "scorable_steps_1_20": 0.828125,
+  "scorable_steps_101_200": 0.9825,
+  "mean_reward_steps_101_200": 0.6071875,
+  "lab_protocol": {
+   "base_scorable": 167,
+   "base_correct": 99,
+   "adapter_scorable": 238,
+   "adapter_correct": 130,
+   "improved": 35,
+   "regressed": 4
+  },
+  "forced_choice_all_rotations_of_720": {
+   "bare": {
+    "base": 409,
+    "adapter": 404
+   },
+   "natural": {
+    "base": 412,
+    "adapter": 413
+   }
+  },
+  "same_diagnosis_in_3_rotations": {
+   "bare": {
+    "base": 0.575,
+    "adapter": 0.5625
+   },
+   "natural": {
+    "base": 0.5166666666666667,
+    "adapter": 0.5083333333333333
+   }
+  },
+  "position_share_bare_adapter": [
+   0.2652777777777778,
+   0.2763888888888889,
+   0.4583333333333333
+  ]
+ },
+ "q06b_g4_s660": {
+  "label": "0.6B, group 4, seed 660",
+  "model": "Qwen3-0.6B",
+  "group_size": 4,
+  "seed": 660,
+  "prompts_per_step": 8,
+  "train_seconds": 422.7776413243264,
+  "peak_gpu_GB": 3.690402304,
+  "mixed_share_steps_1_20": 0.2875,
+  "mixed_share_steps_101_200": 0.31125,
+  "scorable_steps_1_20": 0.9890625,
+  "scorable_steps_101_200": 0.9771875,
+  "mean_reward_steps_101_200": 0.5203125,
+  "lab_protocol": {
+   "base_scorable": 237,
+   "base_correct": 84,
+   "adapter_scorable": 238,
+   "adapter_correct": 122,
+   "improved": 64,
+   "regressed": 26
+  },
+  "forced_choice_all_rotations_of_720": {
+   "bare": {
+    "base": 247,
+    "adapter": 355
+   },
+   "natural": {
+    "base": 352,
+    "adapter": 348
+   }
+  },
+  "same_diagnosis_in_3_rotations": {
+   "bare": {
+    "base": 0.004166666666666667,
+    "adapter": 0.38333333333333336
+   },
+   "natural": {
+    "base": 0.2791666666666667,
+    "adapter": 0.30416666666666664
+   }
+  },
+  "position_share_bare_adapter": [
+   0.4486111111111111,
+   0.3638888888888889,
+   0.1875
+  ]
+ },
+ "q4b_g4_s660": {
+  "label": "4B, group 4, seed 660",
+  "model": "Qwen3-4B",
+  "group_size": 4,
+  "seed": 660,
+  "prompts_per_step": 8,
+  "train_seconds": 1162.973976464942,
+  "peak_gpu_GB": 6.966938112,
+  "mixed_share_steps_1_20": 0.08125,
+  "mixed_share_steps_101_200": 0.06125,
+  "scorable_steps_1_20": 0.9890625,
+  "scorable_steps_101_200": 0.9996875,
+  "mean_reward_steps_101_200": 0.6825,
+  "lab_protocol": {
+   "base_scorable": 237,
+   "base_correct": 147,
+   "adapter_scorable": 238,
+   "adapter_correct": 148,
+   "improved": 3,
+   "regressed": 2
+  },
+  "forced_choice_all_rotations_of_720": {
+   "bare": {
+    "base": 458,
+    "adapter": 460
+   },
+   "natural": {
+    "base": 456,
+    "adapter": 457
+   }
+  },
+  "same_diagnosis_in_3_rotations": {
+   "bare": {
+    "base": 0.6791666666666667,
+    "adapter": 0.6875
+   },
+   "natural": {
+    "base": 0.675,
+    "adapter": 0.675
+   }
+  },
+  "position_share_bare_adapter": [
+   0.2722222222222222,
+   0.35833333333333334,
+   0.36944444444444446
+  ]
+ }
+}

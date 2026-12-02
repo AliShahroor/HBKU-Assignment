@@ -1,0 +1,2658 @@
+[
+ {
+  "case_id": "en_10545_1",
+  "direction": "improved",
+  "findings": [
+   "Dysphagia",
+   "Mild hoarseness",
+   "Difficulty speaking clearly after prolonged conversation",
+   "Occasional heartburn"
+  ],
+  "options": [
+   "Hypopharyngeal Malignant Tumor",
+   "Vagus Nerve Injury",
+   "Riedel's Thyroiditis"
+  ],
+  "reference": "B",
+  "target": "Vagus Nerve Injury",
+  "base_greedy": "The most likely",
+  "adapter_greedy": "B. V",
+  "base_letter_probs": {
+   "A": 0.04442821815609932,
+   "B": 0.05034376308321953,
+   "C": 0.04442821815609932,
+   "mass": 0.13920019939541817
+  },
+  "adapter_letter_probs": {
+   "A": 0.027030058205127716,
+   "B": 0.7899340987205505,
+   "C": 0.1762581318616867,
+   "mass": 0.993222288787365
+  },
+  "base_sampled8": [
+   "The most likely",
+   "The most likely",
+   "The most likely",
+   "A",
+   "B. V",
+   "The most likely",
+   "The most likely",
+   "The most likely"
+  ],
+  "base_sampled8_rewards": [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   1.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "adapter_sampled8": [
+   "B. V",
+   "B. V",
+   "B. V",
+   "B. V",
+   "B. V",
+   "C",
+   "B. V",
+   "B. V"
+  ],
+  "adapter_sampled8_rewards": [
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   0.0,
+   1.0,
+   1.0
+  ]
+ },
+ {
+  "case_id": "en_7147_4",
+  "direction": "improved",
+  "findings": [
+   "Pain behind the sternum",
+   "Difficulty breathing",
+   "Exhaustion",
+   "Shock"
+  ],
+  "options": [
+   "Esophageal Palsy",
+   "Secondary Mediastinitis",
+   "Esophagitis"
+  ],
+  "reference": "B",
+  "target": "Secondary Mediastinitis",
+  "base_greedy": "The most likely",
+  "adapter_greedy": "B. Secondary",
+  "base_letter_probs": {
+   "A": 0.005878038238734007,
+   "B": 0.018105631694197655,
+   "C": 0.003565210150554776,
+   "mass": 0.027548880083486438
+  },
+  "adapter_letter_probs": {
+   "A": 0.005251960828900337,
+   "B": 0.8832440972328186,
+   "C": 0.0439741313457489,
+   "mass": 0.9324701894074678
+  },
+  "base_sampled8": [
+   "Given the clinical",
+   "C. Es",
+   "Based on the",
+   "Given the clinical",
+   "The most likely",
+   "The most likely",
+   "The most likely",
+   "Based on the"
+  ],
+  "base_sampled8_rewards": [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "adapter_sampled8": [
+   "B. Secondary",
+   "C",
+   "Based on the",
+   "B. Secondary",
+   "The most likely",
+   "C",
+   "The most likely",
+   "B. Secondary"
+  ],
+  "adapter_sampled8_rewards": [
+   1.0,
+   0.0,
+   0.0,
+   1.0,
+   0.0,
+   0.0,
+   0.0,
+   1.0
+  ]
+ },
+ {
+  "case_id": "en_549_1",
+  "direction": "improved",
+  "findings": [
+   "Absence of meconium post-birth",
+   "Newborn",
+   "Failure to thrive",
+   "Feeding difficulties",
+   "Vomiting"
+  ],
+  "options": [
+   "Congenital Anal Atresia",
+   "Congenital Anorectal Disease",
+   "Congenital Anorectal Malformations"
+  ],
+  "reference": "B",
+  "target": "Congenital Anorectal Disease",
+  "base_greedy": "The most likely",
+  "adapter_greedy": "B. Cong",
+  "base_letter_probs": {
+   "A": 0.403296560049057,
+   "B": 0.048166900873184204,
+   "C": 0.007386633660644293,
+   "mass": 0.4588500945828855
+  },
+  "adapter_letter_probs": {
+   "A": 0.216168612241745,
+   "B": 0.7545025944709778,
+   "C": 0.005760698113590479,
+   "mass": 0.9764319048263133
+  },
+  "base_sampled8": [
+   "The most likely",
+   "The clinical findings",
+   "The most likely",
+   "A. Cong",
+   "The most likely",
+   "A. Cong",
+   "A. Cong",
+   "A. Cong"
+  ],
+  "base_sampled8_rewards": [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "adapter_sampled8": [
+   "B. Cong",
+   "B. Cong",
+   "B. Cong",
+   "A. Cong",
+   "B. Cong",
+   "B. Cong",
+   "A. Cong",
+   "A. Cong"
+  ],
+  "adapter_sampled8_rewards": [
+   1.0,
+   1.0,
+   1.0,
+   0.0,
+   1.0,
+   1.0,
+   0.0,
+   0.0
+  ]
+ },
+ {
+  "case_id": "en_11850_3",
+  "direction": "improved",
+  "findings": [
+   "Chest pain",
+   "Dyspnea",
+   "Frequent ventricular premature contractions",
+   "Ectopic tachycardia"
+  ],
+  "options": [
+   "Bundle Branch Reentrant Ventricular Tachycardia",
+   "Descending Thoracic Aortic Aneurysm",
+   "Primary Cardiac Malignancy"
+  ],
+  "reference": "A",
+  "target": "Bundle Branch Reentrant Ventricular Tachycardia",
+  "base_greedy": "The most likely",
+  "adapter_greedy": "A",
+  "base_letter_probs": {
+   "A": 0.13239268958568573,
+   "B": 7.322432065848261e-05,
+   "C": 0.00025557802291586995,
+   "mass": 0.13272149192926008
+  },
+  "adapter_letter_probs": {
+   "A": 0.99234539270401,
+   "B": 0.00020191089424770325,
+   "C": 0.00042744536767713726,
+   "mass": 0.9929747489659349
+  },
+  "base_sampled8": [
+   "The most likely",
+   "The most likely",
+   "The most likely",
+   "The most likely",
+   "The most likely",
+   "The most likely",
+   "The most likely",
+   "A"
+  ],
+  "base_sampled8_rewards": [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   1.0
+  ],
+  "adapter_sampled8": [
+   "A",
+   "A",
+   "A",
+   "A",
+   "A",
+   "A",
+   "A",
+   "A"
+  ],
+  "adapter_sampled8_rewards": [
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0
+  ]
+ },
+ {
+  "case_id": "en_19712_4",
+  "direction": "improved",
+  "findings": [
+   "Dyspnea",
+   "Cyanosis",
+   "Cough",
+   "Fatigue"
+  ],
+  "options": [
+   "Cyanosis-Clubbing-Liver Disease Syndrome",
+   "Chronic Respiratory Failure",
+   "Acute Interstitial Pneumonia"
+  ],
+  "reference": "C",
+  "target": "Acute Interstitial Pneumonia",
+  "base_greedy": "The most likely",
+  "adapter_greedy": "C. Ac",
+  "base_letter_probs": {
+   "A": 0.5588213205337524,
+   "B": 0.021667854860424995,
+   "C": 0.0667416900396347,
+   "mass": 0.6472308654338121
+  },
+  "adapter_letter_probs": {
+   "A": 0.08989880979061127,
+   "B": 0.05452638491988182,
+   "C": 0.8529362082481384,
+   "mass": 0.9973614029586315
+  },
+  "base_sampled8": [
+   "A. Cyan",
+   "A",
+   "A",
+   "The most likely",
+   "The most likely",
+   "The most likely",
+   "The most likely",
+   "The most likely"
+  ],
+  "base_sampled8_rewards": [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "adapter_sampled8": [
+   "C. Ac",
+   "C. Ac",
+   "C. Ac",
+   "C. Ac",
+   "C. Ac",
+   "C. Ac",
+   "C. Ac",
+   "B. Ac"
+  ],
+  "adapter_sampled8_rewards": [
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   0.0
+  ]
+ },
+ {
+  "case_id": "en_17688_5",
+  "direction": "improved",
+  "findings": [
+   "Absence of defecation",
+   "Abdominal distention",
+   "Vomiting",
+   "Nausea",
+   "Newborn",
+   "Rapid breathing",
+   "Sunken eyes",
+   "A soft, bulging area in the abdomen"
+  ],
+  "options": [
+   "Congenital Rectal Anomalies",
+   "Congenital Anal Atresia",
+   "Anorectal Atresia"
+  ],
+  "reference": "C",
+  "target": "Anorectal Atresia",
+  "base_greedy": "A. Cong",
+  "adapter_greedy": "C. An",
+  "base_letter_probs": {
+   "A": 0.3827550709247589,
+   "B": 0.0013804304180666804,
+   "C": 0.03560176491737366,
+   "mass": 0.41973726626019925
+  },
+  "adapter_letter_probs": {
+   "A": 0.2165232002735138,
+   "B": 0.0039657605811953545,
+   "C": 0.7557401657104492,
+   "mass": 0.9762291265651584
+  },
+  "base_sampled8": [
+   "The most likely",
+   "The most likely",
+   "The clinical findings",
+   "The most likely",
+   "A. Cong",
+   "Given the clinical",
+   "The most likely",
+   "The most likely"
+  ],
+  "base_sampled8_rewards": [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "adapter_sampled8": [
+   "C. An",
+   "C. An",
+   "C. An",
+   "C. An",
+   "C. An",
+   "C. An",
+   "C. An",
+   "C. An"
+  ],
+  "adapter_sampled8_rewards": [
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0
+  ]
+ },
+ {
+  "case_id": "en_14979_1",
+  "direction": "improved",
+  "findings": [
+   "Lower back pain",
+   "Frequent urination",
+   "Painful urination",
+   "Fever with chills"
+  ],
+  "options": [
+   "Osteoporosis in the Elderly",
+   "Urinary and Reproductive System Mycosis",
+   "Cervical Hypertrophy"
+  ],
+  "reference": "B",
+  "target": "Urinary and Reproductive System Mycosis",
+  "base_greedy": "The most likely",
+  "adapter_greedy": "B. Ur",
+  "base_letter_probs": {
+   "A": 0.07429804652929306,
+   "B": 0.33298078179359436,
+   "C": 0.17823177576065063,
+   "mass": 0.585510604083538
+  },
+  "adapter_letter_probs": {
+   "A": 0.005019799806177616,
+   "B": 0.8442005515098572,
+   "C": 0.14670003950595856,
+   "mass": 0.9959203908219934
+  },
+  "base_sampled8": [
+   "The most likely",
+   "C. C",
+   "The most likely",
+   "The most likely",
+   "The most likely",
+   "The most likely",
+   "The most likely",
+   "C. C"
+  ],
+  "base_sampled8_rewards": [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "adapter_sampled8": [
+   "B. Ur",
+   "B. Ur",
+   "B. Ur",
+   "B. Ur",
+   "B. Ur",
+   "B. Ur",
+   "B",
+   "B. Ur"
+  ],
+  "adapter_sampled8_rewards": [
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0
+  ]
+ },
+ {
+  "case_id": "en_6237_1",
+  "direction": "improved",
+  "findings": [
+   "Sensory disturbances",
+   "Muscle weakness",
+   "Urinary retention",
+   "Decreased reflexes"
+  ],
+  "options": [
+   "Spinal Cord Abscess",
+   "Congenital Sensory Neuropathy",
+   "Syndrome of Artery of Adamkiewicz Ischemia Contributing to Spinal Cord Blood Supply in Cervical Segments"
+  ],
+  "reference": "C",
+  "target": "Syndrome of Artery of Adamkiewicz Ischemia Contributing to Spinal Cord Blood Supply in Cervical Segments",
+  "base_greedy": "The most likely",
+  "adapter_greedy": "C",
+  "base_letter_probs": {
+   "A": 0.13298843801021576,
+   "B": 0.00042327307164669037,
+   "C": 0.06281929463148117,
+   "mass": 0.19623100571334362
+  },
+  "adapter_letter_probs": {
+   "A": 0.263155996799469,
+   "B": 0.0007391509716399014,
+   "C": 0.7153320908546448,
+   "mass": 0.9792272386257537
+  },
+  "base_sampled8": [
+   "A. Sp",
+   "A. Sp",
+   "The most likely",
+   "The most likely",
+   "The most likely",
+   "The most likely",
+   "The most likely",
+   "The clinical findings"
+  ],
+  "base_sampled8_rewards": [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "adapter_sampled8": [
+   "A.",
+   "A",
+   "C",
+   "C",
+   "C\n\n**",
+   "A",
+   "C",
+   "C"
+  ],
+  "adapter_sampled8_rewards": [
+   0.0,
+   0.0,
+   1.0,
+   1.0,
+   1.0,
+   0.0,
+   1.0,
+   1.0
+  ]
+ },
+ {
+  "case_id": "en_14288_1",
+  "direction": "improved",
+  "findings": [
+   "Growth retardation",
+   "Child",
+   "Bone pain",
+   "Dehydration",
+   "Increased thirst"
+  ],
+  "options": [
+   "Glycogen Storage Disease Type IX (Pediatric)",
+   "Mucopolysaccharidosis",
+   "Pediatric Multiple Tubular Dysfunction Syndrome"
+  ],
+  "reference": "C",
+  "target": "Pediatric Multiple Tubular Dysfunction Syndrome",
+  "base_greedy": "A",
+  "adapter_greedy": "C",
+  "base_letter_probs": {
+   "A": 0.9308640360832214,
+   "B": 0.001399497501552105,
+   "C": 0.05251576006412506,
+   "mass": 0.9847792936488986
+  },
+  "adapter_letter_probs": {
+   "A": 0.435764878988266,
+   "B": 0.002936160657554865,
+   "C": 0.5595331788063049,
+   "mass": 0.9982342184521258
+  },
+  "base_sampled8": [
+   "C. Pediatric",
+   "A. Gly",
+   "A",
+   "A\n\n**",
+   "A",
+   "C. Pediatric",
+   "A",
+   "A. Gly"
+  ],
+  "base_sampled8_rewards": [
+   1.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   1.0,
+   0.0,
+   0.0
+  ],
+  "adapter_sampled8": [
+   "C",
+   "C",
+   "A",
+   "A",
+   "C",
+   "C. Pediatric",
+   "A",
+   "C"
+  ],
+  "adapter_sampled8_rewards": [
+   1.0,
+   1.0,
+   0.0,
+   0.0,
+   1.0,
+   1.0,
+   0.0,
+   1.0
+  ]
+ },
+ {
+  "case_id": "en_20824_1",
+  "direction": "improved",
+  "findings": [
+   "Persistent fever",
+   "Mild headache",
+   "Blurred vision",
+   "Weight loss"
+  ],
+  "options": [
+   "Otosyphilis Hydrocephalus",
+   "Otomastoiditis Meningitis",
+   "Acquired Immunodeficiency Syndrome Retinopathy"
+  ],
+  "reference": "C",
+  "target": "Acquired Immunodeficiency Syndrome Retinopathy",
+  "base_greedy": "The most likely",
+  "adapter_greedy": "C. Ac",
+  "base_letter_probs": {
+   "A": 0.33835795521736145,
+   "B": 0.040411096066236496,
+   "C": 0.109848752617836,
+   "mass": 0.48861780390143394
+  },
+  "adapter_letter_probs": {
+   "A": 0.3930116593837738,
+   "B": 0.09936890006065369,
+   "C": 0.5046369433403015,
+   "mass": 0.997017502784729
+  },
+  "base_sampled8": [
+   "A. Ot",
+   "The most likely",
+   "B. Ot",
+   "The most likely",
+   "C. Ac",
+   "The most likely",
+   "The most likely",
+   "The most likely"
+  ],
+  "base_sampled8_rewards": [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   1.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "adapter_sampled8": [
+   "A. Ot",
+   "C. Ac",
+   "B. Ot",
+   "B. Ot",
+   "C. Ac",
+   "C. Ac",
+   "C. Ac",
+   "C. Ac"
+  ],
+  "adapter_sampled8_rewards": [
+   0.0,
+   1.0,
+   0.0,
+   0.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0
+  ]
+ },
+ {
+  "case_id": "en_11533_2",
+  "direction": "improved",
+  "findings": [
+   "Heart failure",
+   "Pallor",
+   "Cyanosis",
+   "Difficulty in breathing"
+  ],
+  "options": [
+   "Thyroid Storm",
+   "Diphtheritic Myocarditis",
+   "Endocardial Fibroelastosis"
+  ],
+  "reference": "B",
+  "target": "Diphtheritic Myocarditis",
+  "base_greedy": "The most likely",
+  "adapter_greedy": "B. D",
+  "base_letter_probs": {
+   "A": 0.00057540915440768,
+   "B": 0.01019937265664339,
+   "C": 0.007009918335825205,
+   "mass": 0.017784700146876276
+  },
+  "adapter_letter_probs": {
+   "A": 0.0011304962681606412,
+   "B": 0.5168004035949707,
+   "C": 0.27662333846092224,
+   "mass": 0.7945542383240536
+  },
+  "base_sampled8": [
+   "The most likely",
+   "The most likely",
+   "The most likely",
+   "Based on the",
+   "The most likely",
+   "The most likely",
+   "The most likely",
+   "The most likely"
+  ],
+  "base_sampled8_rewards": [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "adapter_sampled8": [
+   "B. D",
+   "C",
+   "B. D",
+   "B. D",
+   "B. D",
+   "B. D",
+   "C",
+   "B. D"
+  ],
+  "adapter_sampled8_rewards": [
+   1.0,
+   0.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   0.0,
+   1.0
+  ]
+ },
+ {
+  "case_id": "en_2232_2",
+  "direction": "improved",
+  "findings": [
+   "Jaundice",
+   "Elderly",
+   "fever",
+   "vomiting",
+   "hypoxemia"
+  ],
+  "options": [
+   "Sphincter of Oddi Dysfunction (SOD)",
+   "Cholelithiasis in Elderly",
+   "Congenital Hepatic Fibrosis and Caroli's Disease"
+  ],
+  "reference": "B",
+  "target": "Cholelithiasis in Elderly",
+  "base_greedy": "The most likely",
+  "adapter_greedy": "B. Ch",
+  "base_letter_probs": {
+   "A": 0.002730783075094223,
+   "B": 0.017806941643357277,
+   "C": 0.017806941643357277,
+   "mass": 0.03834466636180878
+  },
+  "adapter_letter_probs": {
+   "A": 0.0025669443421065807,
+   "B": 0.6281105279922485,
+   "C": 0.33620336651802063,
+   "mass": 0.9668808388523757
+  },
+  "base_sampled8": [
+   "The most likely",
+   "The most likely",
+   "The most likely",
+   "Given the clinical",
+   "The most likely",
+   "The most likely",
+   "The most likely",
+   "Let's analyze"
+  ],
+  "base_sampled8_rewards": [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "adapter_sampled8": [
+   "B. Ch",
+   "C. Cong",
+   "B. Ch",
+   "B. Ch",
+   "B. Ch",
+   "B. Ch",
+   "B. Ch",
+   "B. Ch"
+  ],
+  "adapter_sampled8_rewards": [
+   1.0,
+   0.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0
+  ]
+ },
+ {
+  "case_id": "en_13940_1",
+  "direction": "improved",
+  "findings": [
+   "Cough",
+   "Mild wheezing",
+   "Shortness of breath",
+   "Night sweats"
+  ],
+  "options": [
+   "Aspergillosis",
+   "Bronchitis",
+   "Simple Pulmonary Eosinophilia"
+  ],
+  "reference": "C",
+  "target": "Simple Pulmonary Eosinophilia",
+  "base_greedy": "The most likely",
+  "adapter_greedy": "C\n\n**",
+  "base_letter_probs": {
+   "A": 0.06434644013643265,
+   "B": 0.007685086224228144,
+   "C": 0.09362351149320602,
+   "mass": 0.16565503785386682
+  },
+  "adapter_letter_probs": {
+   "A": 0.015244831331074238,
+   "B": 0.0322733074426651,
+   "C": 0.9431642889976501,
+   "mass": 0.9906824277713895
+  },
+  "base_sampled8": [
+   "A\n\n**",
+   "The most likely",
+   "The most likely",
+   "The most likely",
+   "The most likely",
+   "The most likely",
+   "B. Bron",
+   "The most likely"
+  ],
+  "base_sampled8_rewards": [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "adapter_sampled8": [
+   "C\n\n**",
+   "C\n\n**",
+   "C\n\n**",
+   "C\n\n**",
+   "C\n\n**",
+   "C\n\nExplanation",
+   "B",
+   "C\n\nExplanation"
+  ],
+  "adapter_sampled8_rewards": [
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   0.0,
+   1.0
+  ]
+ },
+ {
+  "case_id": "en_12854_1",
+  "direction": "improved",
+  "findings": [
+   "Nodules",
+   "Fast-growing mass",
+   "Painless",
+   "Localized swelling"
+  ],
+  "options": [
+   "Mucinous Eccrine Carcinoma",
+   "Nodular Fasciitis",
+   "Infantile Digital Fibromatosis"
+  ],
+  "reference": "B",
+  "target": "Nodular Fasciitis",
+  "base_greedy": "The most likely",
+  "adapter_greedy": "B. N",
+  "base_letter_probs": {
+   "A": 0.002577289240434766,
+   "B": 0.20473942160606384,
+   "C": 0.007938609458506107,
+   "mass": 0.21525532030500472
+  },
+  "adapter_letter_probs": {
+   "A": 0.00020078409579582512,
+   "B": 0.9868074059486389,
+   "C": 0.012422071769833565,
+   "mass": 0.9994302618142683
+  },
+  "base_sampled8": [
+   "The most likely",
+   "B. N",
+   "The most likely",
+   "The most likely",
+   "The most likely",
+   "B. N",
+   "B. N",
+   "B. N"
+  ],
+  "base_sampled8_rewards": [
+   0.0,
+   1.0,
+   0.0,
+   0.0,
+   0.0,
+   1.0,
+   1.0,
+   1.0
+  ],
+  "adapter_sampled8": [
+   "B. N",
+   "B. N",
+   "B. N",
+   "B. N",
+   "B. N",
+   "B. N",
+   "B. N",
+   "B. N"
+  ],
+  "adapter_sampled8_rewards": [
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0
+  ]
+ },
+ {
+  "case_id": "en_3760_3",
+  "direction": "improved",
+  "findings": [
+   "Sudden onset of chest pain",
+   "difficulty breathing",
+   "chest tightness",
+   "restlessness"
+  ],
+  "options": [
+   "Pediatric Laryngospasm",
+   "Asymptomatic Coronary Arteriosclerosis Heart Disease",
+   "Spontaneous Pneumothorax"
+  ],
+  "reference": "C",
+  "target": "Spontaneous Pneumothorax",
+  "base_greedy": "The most likely",
+  "adapter_greedy": "C",
+  "base_letter_probs": {
+   "A": 0.02971980720758438,
+   "B": 0.003132444806396961,
+   "C": 0.281973659992218,
+   "mass": 0.31482591200619936
+  },
+  "adapter_letter_probs": {
+   "A": 0.0024638045579195023,
+   "B": 0.0016933465376496315,
+   "C": 0.9939696788787842,
+   "mass": 0.9981268299743533
+  },
+  "base_sampled8": [
+   "The most likely",
+   "The most likely",
+   "The most likely",
+   "The most likely",
+   "The most likely",
+   "The most likely",
+   "The most likely",
+   "C"
+  ],
+  "base_sampled8_rewards": [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   1.0
+  ],
+  "adapter_sampled8": [
+   "C",
+   "C",
+   "C",
+   "C",
+   "C",
+   "C",
+   "C",
+   "C"
+  ],
+  "adapter_sampled8_rewards": [
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0
+  ]
+ },
+ {
+  "case_id": "en_14529_2",
+  "direction": "improved",
+  "findings": [
+   "Syncope",
+   "Child",
+   "Mild chest pain",
+   "Cold sweats",
+   "Shortness of breath"
+  ],
+  "options": [
+   "Ischemic Polymorphic Ventricular Tachycardia",
+   "Pediatric Sinus Bradycardia",
+   "Arrhythmogenic Right Ventricular Cardiomyopathy in Children"
+  ],
+  "reference": "C",
+  "target": "Arrhythmogenic Right Ventricular Cardiomyopathy in Children",
+  "base_greedy": "The most likely",
+  "adapter_greedy": "C",
+  "base_letter_probs": {
+   "A": 0.011973589658737183,
+   "B": 0.0007654459914192557,
+   "C": 0.01742147095501423,
+   "mass": 0.030160506605170667
+  },
+  "adapter_letter_probs": {
+   "A": 0.00958767719566822,
+   "B": 0.003996738698333502,
+   "C": 0.9779696464538574,
+   "mass": 0.9915540623478591
+  },
+  "base_sampled8": [
+   "The most likely",
+   "The most likely",
+   "The most likely",
+   "The most likely",
+   "The most likely",
+   "The most likely",
+   "C",
+   "The most likely"
+  ],
+  "base_sampled8_rewards": [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   1.0,
+   0.0
+  ],
+  "adapter_sampled8": [
+   "C",
+   "C",
+   "C",
+   "C",
+   "C",
+   "C",
+   "C",
+   "C"
+  ],
+  "adapter_sampled8_rewards": [
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0
+  ]
+ },
+ {
+  "case_id": "en_10535_4",
+  "direction": "improved",
+  "findings": [
+   "Right-sided heart failure",
+   "Hyperthyroidism",
+   "Proximal muscle weakness",
+   "Increased systolic blood pressure",
+   "Decreased diastolic blood pressure"
+  ],
+  "options": [
+   "Hyperthyroid Heart Disease",
+   "Cardiac Sarcoidosis",
+   "Hyperparathyroidism-related Cardiomyopathy"
+  ],
+  "reference": "A",
+  "target": "Hyperthyroid Heart Disease",
+  "base_greedy": "The most likely",
+  "adapter_greedy": "A. Hyper",
+  "base_letter_probs": {
+   "A": 0.07102673500776291,
+   "B": 0.0007890358101576567,
+   "C": 0.006606515496969223,
+   "mass": 0.07842228631488979
+  },
+  "adapter_letter_probs": {
+   "A": 0.7848304510116577,
+   "B": 0.00528814597055316,
+   "C": 0.10621525347232819,
+   "mass": 0.8963338504545391
+  },
+  "base_sampled8": [
+   "The most likely",
+   "The most likely",
+   "The most likely",
+   "The most likely",
+   "The most likely",
+   "The most likely",
+   "The most likely",
+   "A. Hyper"
+  ],
+  "base_sampled8_rewards": [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   1.0
+  ],
+  "adapter_sampled8": [
+   "A. Hyper",
+   "A. Hyper",
+   "A",
+   "A",
+   "A",
+   "A. Hyper",
+   "A",
+   "A"
+  ],
+  "adapter_sampled8_rewards": [
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0
+  ]
+ },
+ {
+  "case_id": "en_14300_1",
+  "direction": "improved",
+  "findings": [
+   "Papule",
+   "General discomfort",
+   "Itching",
+   "Increased pulse rate"
+  ],
+  "options": [
+   "Pilar Tumor",
+   "Cutaneous Anthrax",
+   "Clustered Hemangioma"
+  ],
+  "reference": "B",
+  "target": "Cutaneous Anthrax",
+  "base_greedy": "The most likely",
+  "adapter_greedy": "B. Cut",
+  "base_letter_probs": {
+   "A": 0.05524910241365433,
+   "B": 0.0487571582198143,
+   "C": 0.026097826659679413,
+   "mass": 0.13010408729314804
+  },
+  "adapter_letter_probs": {
+   "A": 0.04683202505111694,
+   "B": 0.6464961171150208,
+   "C": 0.26949968934059143,
+   "mass": 0.9628278315067291
+  },
+  "base_sampled8": [
+   "The most likely",
+   "The most likely",
+   "The most likely",
+   "The most likely",
+   "A, B",
+   "The most likely",
+   "The most likely",
+   "The most likely"
+  ],
+  "base_sampled8_rewards": [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "adapter_sampled8": [
+   "B. Cut",
+   "B. Cut",
+   "C",
+   "C",
+   "A\n\n**",
+   "B. Cut",
+   "B. Cut",
+   "B. Cut"
+  ],
+  "adapter_sampled8_rewards": [
+   1.0,
+   1.0,
+   0.0,
+   0.0,
+   0.0,
+   1.0,
+   1.0,
+   1.0
+  ]
+ },
+ {
+  "case_id": "en_3531_3",
+  "direction": "improved",
+  "findings": [
+   "Dysphagia",
+   "Retrosternal pain",
+   "Hoarseness",
+   "Feeling of food stuck in the chest"
+  ],
+  "options": [
+   "Esophageal Papilloma",
+   "Pediatric Esophageal Chemical Burns",
+   "Esophageal Perforation by Foreign Body"
+  ],
+  "reference": "A",
+  "target": "Esophageal Papilloma",
+  "base_greedy": "The most likely",
+  "adapter_greedy": "A. Es",
+  "base_letter_probs": {
+   "A": 0.33869001269340515,
+   "B": 0.0020139245316386223,
+   "C": 0.021651728078722954,
+   "mass": 0.3623556653037667
+  },
+  "adapter_letter_probs": {
+   "A": 0.7650748491287231,
+   "B": 0.005841418169438839,
+   "C": 0.219197615981102,
+   "mass": 0.990113883279264
+  },
+  "base_sampled8": [
+   "The most likely",
+   "A. Es",
+   "A. Es",
+   "A. Es",
+   "The most likely",
+   "The most likely",
+   "The most likely",
+   "A. Es"
+  ],
+  "base_sampled8_rewards": [
+   0.0,
+   1.0,
+   1.0,
+   1.0,
+   0.0,
+   0.0,
+   0.0,
+   1.0
+  ],
+  "adapter_sampled8": [
+   "C",
+   "A. Es",
+   "A",
+   "A. Es",
+   "A\n\n**",
+   "A\n\n**",
+   "A. Es",
+   "A. Es"
+  ],
+  "adapter_sampled8_rewards": [
+   0.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0
+  ]
+ },
+ {
+  "case_id": "en_6035_5",
+  "direction": "improved",
+  "findings": [
+   "Loss of appetite",
+   "Nausea and aversion to oil",
+   "Palmar erythema",
+   "Spider angiomas",
+   "Irritability",
+   "Difficulty concentrating",
+   "Jaundice"
+  ],
+  "options": [
+   "Hepatitis",
+   "Pregnancy with Cirrhosis",
+   "Esophagogastric Varices and Their Rupture and Hemorrhage"
+  ],
+  "reference": "A",
+  "target": "Hepatitis",
+  "base_greedy": "The most likely",
+  "adapter_greedy": "A. Hep",
+  "base_letter_probs": {
+   "A": 0.2003135234117508,
+   "B": 0.05739078298211098,
+   "C": 0.018632059916853905,
+   "mass": 0.2763363663107157
+  },
+  "adapter_letter_probs": {
+   "A": 0.4991162121295929,
+   "B": 0.23576579988002777,
+   "C": 0.1836146116256714,
+   "mass": 0.918496623635292
+  },
+  "base_sampled8": [
+   "B. Pregnancy",
+   "The most likely",
+   "A. Hep",
+   "The most likely",
+   "The most likely",
+   "The most likely",
+   "A. Hep",
+   "The most likely"
+  ],
+  "base_sampled8_rewards": [
+   0.0,
+   0.0,
+   1.0,
+   0.0,
+   0.0,
+   0.0,
+   1.0,
+   0.0
+  ],
+  "adapter_sampled8": [
+   "B. Pregnancy",
+   "A. Hep",
+   "A. Hep",
+   "The most likely",
+   "B. Pregnancy",
+   "B. Pregnancy",
+   "A. Hep",
+   "A. Hep"
+  ],
+  "adapter_sampled8_rewards": [
+   0.0,
+   1.0,
+   1.0,
+   0.0,
+   0.0,
+   0.0,
+   1.0,
+   1.0
+  ]
+ },
+ {
+  "case_id": "en_12413_3",
+  "direction": "improved",
+  "findings": [
+   "Pain",
+   "Limited wrist movement",
+   "Clicking sound in wrist",
+   "Tenderness in specific area of wrist"
+  ],
+  "options": [
+   "Scaphoid Fracture",
+   "Distal Radial Epiphysial Separation",
+   "Intertrochanteric Femur Fracture"
+  ],
+  "reference": "A",
+  "target": "Scaphoid Fracture",
+  "base_greedy": "The most likely",
+  "adapter_greedy": "A",
+  "base_letter_probs": {
+   "A": 0.09867115318775177,
+   "B": 0.0020478544756770134,
+   "C": 0.0008536726818419993,
+   "mass": 0.10157268034527078
+  },
+  "adapter_letter_probs": {
+   "A": 0.9447243213653564,
+   "B": 0.01960712857544422,
+   "C": 0.0020665761549025774,
+   "mass": 0.9663980260957032
+  },
+  "base_sampled8": [
+   "The most likely",
+   "The most likely",
+   "The most likely",
+   "The most likely",
+   "The most likely",
+   "The most likely",
+   "The most likely",
+   "A"
+  ],
+  "base_sampled8_rewards": [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   1.0
+  ],
+  "adapter_sampled8": [
+   "A",
+   "A",
+   "A",
+   "A",
+   "A",
+   "A",
+   "A",
+   "A"
+  ],
+  "adapter_sampled8_rewards": [
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0
+  ]
+ },
+ {
+  "case_id": "en_8079_4",
+  "direction": "improved",
+  "findings": [
+   "Crying",
+   "Poor appetite",
+   "Newborn",
+   "Weight loss",
+   "Light-colored stools",
+   "Pruritus"
+  ],
+  "options": [
+   "Neonatal Congenital Biliary Atresia",
+   "Neonatal ABO Hemolytic Disease",
+   "Rh Incompatibility"
+  ],
+  "reference": "A",
+  "target": "Neonatal Congenital Biliary Atresia",
+  "base_greedy": "The most likely",
+  "adapter_greedy": "A. Neon",
+  "base_letter_probs": {
+   "A": 0.3740503489971161,
+   "B": 0.000496282649692148,
+   "C": 0.003667060285806656,
+   "mass": 0.3782136919326149
+  },
+  "adapter_letter_probs": {
+   "A": 0.9549345374107361,
+   "B": 0.001626845565624535,
+   "C": 0.017490236088633537,
+   "mass": 0.9740516190649942
+  },
+  "base_sampled8": [
+   "A. Neon",
+   "The most likely",
+   "A. Neon",
+   "The most likely",
+   "The most likely",
+   "A. Neon",
+   "The most likely",
+   "A. Neon"
+  ],
+  "base_sampled8_rewards": [
+   1.0,
+   0.0,
+   1.0,
+   0.0,
+   0.0,
+   1.0,
+   0.0,
+   1.0
+  ],
+  "adapter_sampled8": [
+   "A. Neon",
+   "A\n\n**",
+   "A. Neon",
+   "A. Neon",
+   "A. Neon",
+   "A. Neon",
+   "A. Neon",
+   "A. Neon"
+  ],
+  "adapter_sampled8_rewards": [
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0
+  ]
+ },
+ {
+  "case_id": "en_5000_2",
+  "direction": "improved",
+  "findings": [
+   "Numbness",
+   "Muscle stiffness",
+   "Reduced range of neck motion",
+   "Unsteady gait"
+  ],
+  "options": [
+   "Traumatic Spondylolisthesis of the Axis",
+   "Ossification of the Posterior Longitudinal Ligament of the Cervical Spine (OPLL)",
+   "Trigeminal Neuralgia"
+  ],
+  "reference": "B",
+  "target": "Ossification of the Posterior Longitudinal Ligament of the Cervical Spine (OPLL)",
+  "base_greedy": "The most likely",
+  "adapter_greedy": "B. O",
+  "base_letter_probs": {
+   "A": 0.03993162885308266,
+   "B": 0.018862364813685417,
+   "C": 0.002252788282930851,
+   "mass": 0.061046781949698925
+  },
+  "adapter_letter_probs": {
+   "A": 0.11714255809783936,
+   "B": 0.7638654112815857,
+   "C": 0.048832278698682785,
+   "mass": 0.9298402480781078
+  },
+  "base_sampled8": [
+   "The most likely",
+   "The most likely",
+   "The most likely",
+   "A. Tra",
+   "The most likely",
+   "The most likely",
+   "The most likely",
+   "The most likely"
+  ],
+  "base_sampled8_rewards": [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "adapter_sampled8": [
+   "B. O",
+   "B. O",
+   "A\n\n**",
+   "A\n\n**",
+   "C\n\n**",
+   "B. O",
+   "B. O",
+   "B. O"
+  ],
+  "adapter_sampled8_rewards": [
+   1.0,
+   1.0,
+   0.0,
+   0.0,
+   0.0,
+   1.0,
+   1.0,
+   1.0
+  ]
+ },
+ {
+  "case_id": "en_2000_3",
+  "direction": "improved",
+  "findings": [
+   "Nausea",
+   "Aversion to oils",
+   "Bloating",
+   "Headache",
+   "Dizziness"
+  ],
+  "options": [
+   "Cutaneous Gnathostomiasis",
+   "Hepatic Heat Disease",
+   "Prenatal Checkup"
+  ],
+  "reference": "B",
+  "target": "Hepatic Heat Disease",
+  "base_greedy": "A",
+  "adapter_greedy": "B. Hep",
+  "base_letter_probs": {
+   "A": 0.7764537930488586,
+   "B": 0.19631826877593994,
+   "C": 0.01255020685493946,
+   "mass": 0.985322268679738
+  },
+  "adapter_letter_probs": {
+   "A": 0.09403558075428009,
+   "B": 0.8921847939491272,
+   "C": 0.012726332060992718,
+   "mass": 0.9989467067644
+  },
+  "base_sampled8": [
+   "A",
+   "A",
+   "B. Hep",
+   "A\n\n(Note",
+   "A\n\n**",
+   "A",
+   "A",
+   "A"
+  ],
+  "base_sampled8_rewards": [
+   0.0,
+   0.0,
+   1.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "adapter_sampled8": [
+   "B. Hep",
+   "B. Hep",
+   "B. Hep",
+   "B. Hep",
+   "B. Hep",
+   "B. Hep",
+   "B. Hep",
+   "B. Hep"
+  ],
+  "adapter_sampled8_rewards": [
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0
+  ]
+ },
+ {
+  "case_id": "en_447_5",
+  "direction": "improved",
+  "findings": [
+   "Red eye",
+   "Photophobia",
+   "Eye pain",
+   "Decreased vision",
+   "Conjunctival sac secretions",
+   "Sensation of a foreign body in the eye",
+   "Swelling of the eyelids"
+  ],
+  "options": [
+   "Scleritis",
+   "Intermediate Uveitis",
+   "Chronic Dacryoadenitis"
+  ],
+  "reference": "A",
+  "target": "Scleritis",
+  "base_greedy": "The most likely",
+  "adapter_greedy": "A. S",
+  "base_letter_probs": {
+   "A": 0.17854462563991547,
+   "B": 0.0010616651270538568,
+   "C": 0.0007296710391528904,
+   "mass": 0.1803359618061222
+  },
+  "adapter_letter_probs": {
+   "A": 0.9038533568382263,
+   "B": 0.011377834714949131,
+   "C": 0.006901005282998085,
+   "mass": 0.9221321968361735
+  },
+  "base_sampled8": [
+   "A. S",
+   "A. S",
+   "The most likely",
+   "The most likely",
+   "The most likely",
+   "The most likely",
+   "A. S",
+   "The most likely"
+  ],
+  "base_sampled8_rewards": [
+   1.0,
+   1.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   1.0,
+   0.0
+  ],
+  "adapter_sampled8": [
+   "A. S",
+   "A. S",
+   "A. S",
+   "A. S",
+   "A. S",
+   "A. S",
+   "A. S",
+   "A. S"
+  ],
+  "adapter_sampled8_rewards": [
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0
+  ]
+ },
+ {
+  "case_id": "en_13655_1",
+  "direction": "improved",
+  "findings": [
+   "Toothache",
+   "Fever",
+   "Malaise",
+   "Tooth mobility"
+  ],
+  "options": [
+   "Dental Implant",
+   "Pulp Calcification",
+   "Actinomycosis"
+  ],
+  "reference": "C",
+  "target": "Actinomycosis",
+  "base_greedy": "The most likely",
+  "adapter_greedy": "C. Act",
+  "base_letter_probs": {
+   "A": 0.030715281143784523,
+   "B": 0.006853505969047546,
+   "C": 0.034804973751306534,
+   "mass": 0.0723737608641386
+  },
+  "adapter_letter_probs": {
+   "A": 0.04956180229783058,
+   "B": 0.06363862007856369,
+   "C": 0.7752770781517029,
+   "mass": 0.8884775005280972
+  },
+  "base_sampled8": [
+   "The most likely",
+   "The most likely",
+   "Given the clinical",
+   "The most likely",
+   "Given the clinical",
+   "The most likely",
+   "The most likely",
+   "The most likely"
+  ],
+  "base_sampled8_rewards": [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "adapter_sampled8": [
+   "C. Act",
+   "C. Act",
+   "C. Act",
+   "C. Act",
+   "C. Act",
+   "B. P",
+   "C. Act",
+   "C. Act"
+  ],
+  "adapter_sampled8_rewards": [
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   0.0,
+   1.0,
+   1.0
+  ]
+ },
+ {
+  "case_id": "en_8570_2",
+  "direction": "improved",
+  "findings": [
+   "Pallor",
+   "Anxiety",
+   "Rapid breathing",
+   "Thirst"
+  ],
+  "options": [
+   "Anemia due to Malignant Tumors",
+   "Sheehan's Syndrome",
+   "Hemorrhagic Shock"
+  ],
+  "reference": "C",
+  "target": "Hemorrhagic Shock",
+  "base_greedy": "The most likely",
+  "adapter_greedy": "C. Hem",
+  "base_letter_probs": {
+   "A": 0.007861094549298286,
+   "B": 0.008907786570489407,
+   "C": 0.22973483800888062,
+   "mass": 0.2465037191286683
+  },
+  "adapter_letter_probs": {
+   "A": 0.00048560576396994293,
+   "B": 0.0031665472779423,
+   "C": 0.994899570941925,
+   "mass": 0.9985517239838373
+  },
+  "base_sampled8": [
+   "C. Hem",
+   "The most likely",
+   "The clinical findings",
+   "C. Hem",
+   "The most likely",
+   "C. Hem",
+   "C. Hem",
+   "The most likely"
+  ],
+  "base_sampled8_rewards": [
+   1.0,
+   0.0,
+   0.0,
+   1.0,
+   0.0,
+   1.0,
+   1.0,
+   0.0
+  ],
+  "adapter_sampled8": [
+   "C. Hem",
+   "C. Hem",
+   "C. Hem",
+   "C. Hem",
+   "C. Hem",
+   "C. Hem",
+   "C. Hem",
+   "C. Hem"
+  ],
+  "adapter_sampled8_rewards": [
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0
+  ]
+ },
+ {
+  "case_id": "en_1233_5",
+  "direction": "improved",
+  "findings": [
+   "Blurry vision",
+   "Double vision",
+   "Visual impairment",
+   "Seeing halos around lights",
+   "Excessive blinking",
+   "Squinting",
+   "Difficulty adapting to dark environments"
+  ],
+  "options": [
+   "Macular Hole-Associated Retinal Detachment",
+   "Intraocular Metastatic Tumor",
+   "Astigmatism"
+  ],
+  "reference": "C",
+  "target": "Astigmatism",
+  "base_greedy": "The most likely",
+  "adapter_greedy": "C",
+  "base_letter_probs": {
+   "A": 0.01290696207433939,
+   "B": 0.0036979063879698515,
+   "C": 0.25924327969551086,
+   "mass": 0.2758481481578201
+  },
+  "adapter_letter_probs": {
+   "A": 0.00029546048608608544,
+   "B": 0.0011685688514262438,
+   "C": 0.998026430606842,
+   "mass": 0.9994904599443544
+  },
+  "base_sampled8": [
+   "The most likely",
+   "The most likely",
+   "The most likely",
+   "C. Ast",
+   "C. Ast",
+   "C. Ast",
+   "The most likely",
+   "C. Ast"
+  ],
+  "base_sampled8_rewards": [
+   0.0,
+   0.0,
+   0.0,
+   1.0,
+   1.0,
+   1.0,
+   0.0,
+   1.0
+  ],
+  "adapter_sampled8": [
+   "C",
+   "C",
+   "C",
+   "C",
+   "C. Ast",
+   "C. Ast",
+   "C",
+   "C"
+  ],
+  "adapter_sampled8_rewards": [
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0
+  ]
+ },
+ {
+  "case_id": "en_9322_2",
+  "direction": "improved",
+  "findings": [
+   "Spontaneous paroxysmal pain",
+   "Radiating pain that cannot be localized",
+   "Sensitivity to temperature changes",
+   "Severe toothache causing sleep difficulties"
+  ],
+  "options": [
+   "Labyrinthitis",
+   "Herpes Simplex",
+   "Pulpitis"
+  ],
+  "reference": "C",
+  "target": "Pulpitis",
+  "base_greedy": "The most likely",
+  "adapter_greedy": "C. P",
+  "base_letter_probs": {
+   "A": 0.0016913609579205513,
+   "B": 0.02645733579993248,
+   "C": 0.0634678453207016,
+   "mass": 0.09161654207855463
+  },
+  "adapter_letter_probs": {
+   "A": 0.0009158494649454951,
+   "B": 0.197768434882164,
+   "C": 0.7821893095970154,
+   "mass": 0.9808735939441249
+  },
+  "base_sampled8": [
+   "The most likely",
+   "B. Her",
+   "Based on the",
+   "The most likely",
+   "The most likely",
+   "The most likely",
+   "Based on the",
+   "C. P"
+  ],
+  "base_sampled8_rewards": [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   1.0
+  ],
+  "adapter_sampled8": [
+   "C. P",
+   "B. Her",
+   "C. P",
+   "C. P",
+   "C. P",
+   "C. P",
+   "C. P",
+   "C. P"
+  ],
+  "adapter_sampled8_rewards": [
+   1.0,
+   0.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0
+  ]
+ },
+ {
+  "case_id": "en_11924_2",
+  "direction": "improved",
+  "findings": [
+   "Urinary incontinence",
+   "Abdominal mass",
+   "Distention pain",
+   "Bladder irritation"
+  ],
+  "options": [
+   "Cough-induced Urinary Incontinence in Women",
+   "Duplication of the Urethra",
+   "Ectopic Kidney"
+  ],
+  "reference": "C",
+  "target": "Ectopic Kidney",
+  "base_greedy": "A",
+  "adapter_greedy": "C\n\n**",
+  "base_letter_probs": {
+   "A": 0.5052668452262878,
+   "B": 0.022199874743819237,
+   "C": 0.18587729334831238,
+   "mass": 0.7133440133184195
+  },
+  "adapter_letter_probs": {
+   "A": 0.21393561363220215,
+   "B": 0.0328080877661705,
+   "C": 0.7467086911201477,
+   "mass": 0.9934523925185204
+  },
+  "base_sampled8": [
+   "A",
+   "A",
+   "The most likely",
+   "A",
+   "The most likely",
+   "A",
+   "The most likely",
+   "A"
+  ],
+  "base_sampled8_rewards": [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "adapter_sampled8": [
+   "C",
+   "C\n\n**",
+   "C",
+   "C\n\n**",
+   "C\n\n**",
+   "C",
+   "C\n\n**",
+   "C\n\n**"
+  ],
+  "adapter_sampled8_rewards": [
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0
+  ]
+ },
+ {
+  "case_id": "en_17448_4",
+  "direction": "improved",
+  "findings": [
+   "Pain on the lateral side of the elbow joint",
+   "Multiple tender points",
+   "Numbness in the fingers",
+   "Increased pain during the night",
+   "Reduced range of motion in the elbow"
+  ],
+  "options": [
+   "Cubital Tunnel Syndrome",
+   "Posterior Interosseous Nerve Syndrome",
+   "Lateral Epicondylitis of the Humerus"
+  ],
+  "reference": "C",
+  "target": "Lateral Epicondylitis of the Humerus",
+  "base_greedy": "The most likely",
+  "adapter_greedy": "C\n\n**",
+  "base_letter_probs": {
+   "A": 0.02063421905040741,
+   "B": 0.002792538143694401,
+   "C": 0.0720205008983612,
+   "mass": 0.09544725809246302
+  },
+  "adapter_letter_probs": {
+   "A": 0.007323180325329304,
+   "B": 0.003919816110283136,
+   "C": 0.9591473937034607,
+   "mass": 0.9703903901390731
+  },
+  "base_sampled8": [
+   "The most likely",
+   "The most likely",
+   "The most likely",
+   "The most likely",
+   "The most likely",
+   "The most likely",
+   "The most likely",
+   "The most likely"
+  ],
+  "base_sampled8_rewards": [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "adapter_sampled8": [
+   "C\n\n**",
+   "C\n\n**",
+   "C\n\n**",
+   "C  \nExplanation",
+   "C\n\n**",
+   "C\n\n**",
+   "C\n\n**",
+   "The most likely"
+  ],
+  "adapter_sampled8_rewards": [
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   0.0
+  ]
+ },
+ {
+  "case_id": "en_14637_5",
+  "direction": "improved",
+  "findings": [
+   "Abnormal breathing",
+   "Chest pain",
+   "Fever",
+   "Dysphagia",
+   "Dyspnea",
+   "Neck pain",
+   "Hoarseness"
+  ],
+  "options": [
+   "Diffuse Malignant Mesothelioma",
+   "Esophageal Rupture",
+   "Paragonimiasis"
+  ],
+  "reference": "B",
+  "target": "Esophageal Rupture",
+  "base_greedy": "Given the clinical",
+  "adapter_greedy": "B. Es",
+  "base_letter_probs": {
+   "A": 0.003893383778631687,
+   "B": 0.005664840340614319,
+   "C": 0.005664840340614319,
+   "mass": 0.015223064459860325
+  },
+  "adapter_letter_probs": {
+   "A": 0.007348901592195034,
+   "B": 0.7496083378791809,
+   "C": 0.1302623748779297,
+   "mass": 0.8872196143493056
+  },
+  "base_sampled8": [
+   "Given the clinical",
+   "Given the clinical",
+   "Given the clinical",
+   "The most likely",
+   "The most likely",
+   "The most likely",
+   "Given the clinical",
+   "Given the clinical"
+  ],
+  "base_sampled8_rewards": [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "adapter_sampled8": [
+   "B. Es",
+   "B. Es",
+   "B. Es",
+   "The most likely",
+   "B. Es",
+   "The most likely",
+   "C. Par",
+   "C. Par"
+  ],
+  "adapter_sampled8_rewards": [
+   1.0,
+   1.0,
+   1.0,
+   0.0,
+   1.0,
+   0.0,
+   0.0,
+   0.0
+  ]
+ },
+ {
+  "case_id": "en_6744_1",
+  "direction": "improved",
+  "findings": [
+   "Biliary colic",
+   "Female",
+   "Nausea",
+   "Vomiting",
+   "Fatty food intolerance"
+  ],
+  "options": [
+   "Cholangiolithiasis and Cholangitis",
+   "Biliary Dyskinesia",
+   "Mirizzi Syndrome"
+  ],
+  "reference": "B",
+  "target": "Biliary Dyskinesia",
+  "base_greedy": "The most likely",
+  "adapter_greedy": "B. B",
+  "base_letter_probs": {
+   "A": 0.0029059741646051407,
+   "B": 0.4312848150730133,
+   "C": 0.0019972450099885464,
+   "mass": 0.436188034247607
+  },
+  "adapter_letter_probs": {
+   "A": 3.534273128025234e-05,
+   "B": 0.9995822310447693,
+   "C": 0.00012335824430920184,
+   "mass": 0.9997409320203587
+  },
+  "base_sampled8": [
+   "The most likely",
+   "B. B",
+   "The most likely",
+   "The most likely",
+   "B. B",
+   "B. B",
+   "B. B",
+   "The most likely"
+  ],
+  "base_sampled8_rewards": [
+   0.0,
+   1.0,
+   0.0,
+   0.0,
+   1.0,
+   1.0,
+   1.0,
+   0.0
+  ],
+  "adapter_sampled8": [
+   "B. B",
+   "B. B",
+   "B. B",
+   "B. B",
+   "B. B",
+   "B. B",
+   "B. B",
+   "B. B"
+  ],
+  "adapter_sampled8_rewards": [
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0
+  ]
+ },
+ {
+  "case_id": "en_18057_5",
+  "direction": "improved",
+  "findings": [
+   "Abdominal pain",
+   "Diarrhea",
+   "Vomiting",
+   "Nausea",
+   "Shock",
+   "Cold limbs",
+   "Pallor"
+  ],
+  "options": [
+   "Retroperitoneal Fluid Infiltration Disease",
+   "Food Poisoning",
+   "Klebsiella Pneumonia"
+  ],
+  "reference": "B",
+  "target": "Food Poisoning",
+  "base_greedy": "A",
+  "adapter_greedy": "B. Food",
+  "base_letter_probs": {
+   "A": 0.42046019434928894,
+   "B": 0.15467867255210876,
+   "C": 0.09381735324859619,
+   "mass": 0.6689562201499939
+  },
+  "adapter_letter_probs": {
+   "A": 0.03735305741429329,
+   "B": 0.8501516580581665,
+   "C": 0.10153613984584808,
+   "mass": 0.9890408553183079
+  },
+  "base_sampled8": [
+   "The most likely",
+   "A",
+   "The most likely",
+   "A",
+   "A",
+   "A",
+   "A\n\n**",
+   "B. Food"
+  ],
+  "base_sampled8_rewards": [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   1.0
+  ],
+  "adapter_sampled8": [
+   "B",
+   "B. Food",
+   "B",
+   "B",
+   "B",
+   "C",
+   "B\n\n**",
+   "B"
+  ],
+  "adapter_sampled8_rewards": [
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   0.0,
+   1.0,
+   1.0
+  ]
+ },
+ {
+  "case_id": "en_3292_2",
+  "direction": "improved",
+  "findings": [
+   "Conjunctival edema",
+   "Eye pain",
+   "Tearing",
+   "Blurred vision"
+  ],
+  "options": [
+   "Aniridia",
+   "Pterygium Involvement",
+   "Syphilitic Keratitis"
+  ],
+  "reference": "C",
+  "target": "Syphilitic Keratitis",
+  "base_greedy": "The most likely",
+  "adapter_greedy": "C",
+  "base_letter_probs": {
+   "A": 0.013285774737596512,
+   "B": 0.010346971452236176,
+   "C": 0.14283552765846252,
+   "mass": 0.1664682738482952
+  },
+  "adapter_letter_probs": {
+   "A": 0.0027474493253976107,
+   "B": 0.01395269762724638,
+   "C": 0.9781596064567566,
+   "mass": 0.9948597534094006
+  },
+  "base_sampled8": [
+   "C. Sy",
+   "The most likely",
+   "The most likely",
+   "The most likely",
+   "The most likely",
+   "C. Sy",
+   "Based on the",
+   "C. Sy"
+  ],
+  "base_sampled8_rewards": [
+   1.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   1.0,
+   0.0,
+   1.0
+  ],
+  "adapter_sampled8": [
+   "C",
+   "C. Sy",
+   "B. P",
+   "B. P",
+   "C. Sy",
+   "C",
+   "C\n\nExplanation",
+   "C"
+  ],
+  "adapter_sampled8_rewards": [
+   1.0,
+   1.0,
+   0.0,
+   0.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0
+  ]
+ },
+ {
+  "case_id": "en_13533_2",
+  "direction": "regressed",
+  "findings": [
+   "Narrowing of stools",
+   "Feeling that bowel does not empty completely",
+   "Iron-deficiency anemia",
+   "Weakness"
+  ],
+  "options": [
+   "Rectal Cancer",
+   "Norovirus Gastroenteritis",
+   "Rectal Atresia"
+  ],
+  "reference": "A",
+  "target": "Rectal Cancer",
+  "base_greedy": "A. Rect",
+  "adapter_greedy": "C. Rect",
+  "base_letter_probs": {
+   "A": 0.6294683218002319,
+   "B": 0.0020034597255289555,
+   "C": 0.20435842871665955,
+   "mass": 0.8358302102424204
+  },
+  "adapter_letter_probs": {
+   "A": 0.5609349608421326,
+   "B": 0.0013904188526794314,
+   "C": 0.43685659766197205,
+   "mass": 0.999181977356784
+  },
+  "base_sampled8": [
+   "The most likely",
+   "C. Rect",
+   "A\n\n**",
+   "The most likely",
+   "A. Rect",
+   "A. Rect",
+   "B. Nor",
+   "C. Rect"
+  ],
+  "base_sampled8_rewards": [
+   0.0,
+   0.0,
+   1.0,
+   0.0,
+   1.0,
+   1.0,
+   0.0,
+   0.0
+  ],
+  "adapter_sampled8": [
+   "B. Nor",
+   "C. Rect",
+   "A\n\n**",
+   "C. Rect",
+   "A. Rect",
+   "A\n\n**",
+   "C. Rect",
+   "C. Rect"
+  ],
+  "adapter_sampled8_rewards": [
+   0.0,
+   0.0,
+   1.0,
+   0.0,
+   1.0,
+   1.0,
+   0.0,
+   0.0
+  ]
+ },
+ {
+  "case_id": "en_13528_2",
+  "direction": "regressed",
+  "findings": [
+   "Bleeding",
+   "Bruising",
+   "Numbness",
+   "Pain increasing with activity"
+  ],
+  "options": [
+   "Open Hand Trauma",
+   "Traumatic Wounds",
+   "Hand Tendon Injury"
+  ],
+  "reference": "A",
+  "target": "Open Hand Trauma",
+  "base_greedy": "A\n\n**",
+  "adapter_greedy": "C",
+  "base_letter_probs": {
+   "A": 0.4907020330429077,
+   "B": 0.019026581197977066,
+   "C": 0.23179122805595398,
+   "mass": 0.7415198422968388
+  },
+  "adapter_letter_probs": {
+   "A": 0.036496102809906006,
+   "B": 0.01953495666384697,
+   "C": 0.9412469267845154,
+   "mass": 0.9972779862582684
+  },
+  "base_sampled8": [
+   "A\n\n**",
+   "A\n\n**",
+   "C  \nThe",
+   "C. Hand",
+   "Based on the",
+   "A. Open",
+   "C. Hand",
+   "Based on the"
+  ],
+  "base_sampled8_rewards": [
+   1.0,
+   1.0,
+   0.0,
+   0.0,
+   0.0,
+   1.0,
+   0.0,
+   0.0
+  ],
+  "adapter_sampled8": [
+   "C",
+   "C",
+   "C",
+   "C",
+   "C",
+   "C",
+   "C",
+   "C\n\nExplanation"
+  ],
+  "adapter_sampled8_rewards": [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ]
+ }
+]

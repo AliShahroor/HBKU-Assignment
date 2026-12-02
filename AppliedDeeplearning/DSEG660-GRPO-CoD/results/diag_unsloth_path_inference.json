@@ -1,0 +1,17 @@
+{
+ "mode": "inference",
+ "lora_keys_missing": 0,
+ "heldout_greedy": {
+  "base_scorable": 167,
+  "base_correct": 99,
+  "adapter_scorable": 240,
+  "adapter_correct": 131,
+  "incorrect_to_correct": 41,
+  "correct_to_incorrect": 9
+ },
+ "adapter_rollouts_480_cases_4_samples_T1": {
+  "scorable_rate": 0.9901041666666667,
+  "mixed_pct": 0.08333333333333333,
+  "mean_reward": 0.628125
+ }
+}

@@ -1,0 +1,19 @@
+# Tested: Python 3.12.4, NVIDIA A16 16 GB (driver supports CUDA 12.9), 4-bit LoRA.
+# The full environment is in report/pip_freeze.txt.
+--extra-index-url https://download.pytorch.org/whl/cu128
+torch==2.11.0
+unsloth==2026.11.9
+unsloth_zoo==2026.11.8
+transformers==5.17.0
+trl==1.15.0
+peft==0.22.0
+bitsandbytes==0.50.2
+accelerate==1.16.0
+datasets==4.8.5
+numpy
+matplotlib
+reportlab
+pytest
+nbconvert
+ipykernel
+pandas
