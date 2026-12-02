@@ -4,7 +4,7 @@
 # including fully offline loading from the Hugging Face cache.
 #
 # Run from the project folder (job logs go to ./logs):
-#   cd /export/home/alishahrour/DSEG660_GRPO
+#   cd <path to the DSEG660_GRPO project folder>
 #   # 1) quick test, a few minutes (3 GRPO steps, writes only to a scratch folder):
 #   sbatch --time=00:30:00 --export=ALL,SMOKE=1,COD_MODEL=Qwen/Qwen3-8B,COD_REVISION=b968826d9c46dd6066d109eabc6255188de91218,TAG=smoke_q8b panther/run_grpo_large.sbatch
 #   # 2) the real runs, one model per job:
