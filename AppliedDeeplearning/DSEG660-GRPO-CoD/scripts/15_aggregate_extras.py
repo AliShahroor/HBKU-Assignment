@@ -12,6 +12,8 @@ RUNS = [  # tag, label, model, group size, seed
     ("g8_s662", "1.7B, group 8, seed 662", "Qwen3-1.7B", 8, 662),
     ("q06b_g4_s660", "0.6B, group 4, seed 660", "Qwen3-0.6B", 4, 660),
     ("q4b_g4_s660", "4B, group 4, seed 660", "Qwen3-4B", 4, 660),
+    ("q8b_g4_s660", "8B, group 4, seed 660 (Panther)", "Qwen3-8B", 4, 660),     # optional: only if the Panther job was run
+    ("q14b_g4_s660", "14B, group 4, seed 660 (Panther)", "Qwen3-14B", 4, 660),  # optional
 ]
 summary = {}
 for tag, label, model, G, seed in RUNS:
