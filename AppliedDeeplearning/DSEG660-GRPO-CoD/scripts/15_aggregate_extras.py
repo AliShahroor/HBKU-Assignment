@@ -14,6 +14,10 @@ RUNS = [  # tag, label, model, group size, seed
     ("q4b_g4_s660", "4B, group 4, seed 660", "Qwen3-4B", 4, 660),
     ("q8b_g4_s660", "8B, group 4, seed 660 (Panther)", "Qwen3-8B", 4, 660),     # optional: only if the Panther job was run
     ("q14b_g4_s660", "14B, group 4, seed 660 (Panther)", "Qwen3-14B", 4, 660),  # optional
+    ("abl_lr1e5", "ablation: learning rate 1e-5", "Qwen3-1.7B", 4, 660),
+    ("abl_lr2e6", "ablation: learning rate 2e-6", "Qwen3-1.7B", 4, 660),
+    ("abl_noscale", "ablation: no group-std scaling", "Qwen3-1.7B", 4, 660),
+    ("abl_kl004", "ablation: KL penalty beta 0.04", "Qwen3-1.7B", 4, 660),
 ]
 summary = {}
 for tag, label, model, G, seed in RUNS:

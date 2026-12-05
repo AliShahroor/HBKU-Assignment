@@ -121,7 +121,7 @@ def extra():
     ax.set_title("Held-out correct of 240, three seeds each", fontsize=9.5, loc="left", color=INK)
     ax.grid(axis="y", color=GRID, lw=0.6); ax.set_axisbelow(True)
     ax = axes[1]
-    models = [("Qwen3-0.6B", "q06b_g4_s660"), ("Qwen3-1.7B", "main"), ("Qwen3-4B", "q4b_g4_s660")]
+    models = [("Qwen3-0.6B", "q06b_g4_s660"), ("Qwen3-1.7B", "main"), ("Qwen3-4B", "q4b_g4_s660"), ("Qwen3-8B", "q8b_g4_s660"), ("Qwen3-14B", "q14b_g4_s660")]
     w = 0.34
     for i, (name, key) in enumerate(models):
         v = s[key]; lp = v["lab_protocol"]; free = v["forced_choice_all_rotations_of_720"]["natural"]["base"] / 3
@@ -132,9 +132,9 @@ def extra():
         ax.plot([i - w - 0.04, i + w + 0.04], [free, free], color=INK, lw=2.2, zorder=4)
     ax.plot([], [], color=INK, lw=2.2, label="base model, format-free (forced choice)")
     ax.bar(0, 0, color=GRAY, label="base, lab protocol"); ax.bar(0, 0, color=BLUE, label="with GRPO adapter, lab protocol")
-    ax.set_xticks(range(3), [m[0] for m in models], fontsize=9); ax.set_ylim(0, 205)
+    ax.set_xticks(range(len(models)), [m[0].replace("Qwen3-", "") for m in models], fontsize=9); ax.set_ylim(0, 215)
     ax.set_title("Held-out correct of 240, by model size", fontsize=9.5, loc="left", color=INK)
-    ax.legend(fontsize=7.8, loc="upper left", ncol=1); ax.grid(axis="y", color=GRID, lw=0.6); ax.set_axisbelow(True)
+    ax.legend(fontsize=7.4, loc="upper left", ncol=1); ax.grid(axis="y", color=GRID, lw=0.6); ax.set_axisbelow(True)
     fig.tight_layout(); save(fig, "extra")
 
 

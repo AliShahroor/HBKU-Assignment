@@ -1,0 +1,65 @@
+{
+ "n_cases": 240,
+ "note": "machine-translated (Qwen3-14B), spot-checked only",
+ "base": {
+  "cases": 240,
+  "scorable": 77,
+  "correct": 48,
+  "malformed": 163,
+  "ambiguous": 0,
+  "predicted_letters": {
+   "null": 163,
+   "C": 38,
+   "B": 28,
+   "A": 11
+  },
+  "most_common_invalid_replies": [
+   [
+    "根据临床表现",
+    84
+   ],
+   [
+    "根据提供的临床",
+    62
+   ],
+   [
+    "根据题目中的",
+    17
+   ]
+  ],
+  "format_free_argmax_correct": 123,
+  "mean_letter_mass": 0.34172966991188364
+ },
+ "adapter": {
+  "cases": 240,
+  "scorable": 163,
+  "correct": 92,
+  "malformed": 77,
+  "ambiguous": 0,
+  "predicted_letters": {
+   "null": 77,
+   "C": 77,
+   "B": 61,
+   "A": 25
+  },
+  "most_common_invalid_replies": [
+   [
+    "根据临床表现",
+    47
+   ],
+   [
+    "根据提供的临床",
+    24
+   ],
+   [
+    "根据题目中的",
+    6
+   ]
+  ],
+  "format_free_argmax_correct": 123,
+  "mean_letter_mass": 0.664641950571249
+ },
+ "improved": 44,
+ "regressed": 0,
+ "mcnemar_exact_p": 1.1368683772161603e-13
+}

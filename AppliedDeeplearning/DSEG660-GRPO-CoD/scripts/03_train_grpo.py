@@ -26,6 +26,8 @@ def main():
     ap.add_argument("--lr", type=float, default=5e-6)
     ap.add_argument("--group-size", type=int, default=None, help="default: the size chosen by 02_calibrate.py")
     ap.add_argument("--prompts-per-step", type=int, default=8)
+    ap.add_argument("--scale-rewards", choices=["group", "none"], default="group", help="advantage scaling: divide by the group std (default) or not")
+    ap.add_argument("--beta", type=float, default=0.0, help="KL penalty weight (default 0 = no KL term)")
     ap.add_argument("--tag", default=None, help="extra experiment: write to results/extra/<tag>, extra_adapters/<tag>")
     ap.add_argument("--smoke", action="store_true")
     ap.add_argument("--scratch", default=None)
@@ -113,7 +115,7 @@ def main():
         num_generations=G, max_completion_length=C.MAX_NEW_TOKENS,
         temperature=C.TEMPERATURE, top_p=C.TOP_P, top_k=C.TOP_K, repetition_penalty=1.0,
         shuffle_dataset=False,                                                    # keep the recorded case order
-        loss_type="grpo", scale_rewards="group", beta=0.0,                        # original GRPO objective; group-std advantages; no KL term
+        loss_type="grpo", scale_rewards=args.scale_rewards, beta=args.beta,                        # original GRPO objective; group-std advantages; no KL term
         bf16=bf16, fp16=not bf16, num_iterations=1)
     trainer = GRPOTrainer(model=model, processing_class=tok, reward_funcs=[verifier_reward], args=cfg, train_dataset=ds)
 

@@ -1,0 +1,52 @@
+{
+ "purpose": "the whole lab (calibration, 200-step GRPO, held-out evaluation) run once on a Tesla T4 in float16, as the assignment describes; compared with the shipped NVIDIA A16 run (bf16)",
+ "a16_shipped": {
+  "gpu": "NVIDIA A16",
+  "precision": "bitsandbytes NF4 4-bit base, LoRA adapter trained in bf16",
+  "chosen_group_size": 4,
+  "base": [
+   167,
+   99
+  ],
+  "adapter": [
+   240,
+   132
+  ],
+  "improved": 35,
+  "regressed": 2,
+  "mcnemar_exact_p": 1.0244548320770264e-08,
+  "bootstrap95_difference": [
+   0.09166666666666666,
+   0.18333333333333332
+  ],
+  "training_seconds": 763.8369571492076,
+  "peak_allocated_GB": 4.600008192,
+  "adapter_sha256": "efffae6d165d732ab8448b92caa820a8b08b4d480752c440a4b0a0b94f01cf67"
+ },
+ "t4_float16": {
+  "gpu": "Tesla T4",
+  "precision": "bitsandbytes NF4 4-bit base, LoRA adapter trained in fp16",
+  "chosen_group_size": 4,
+  "base": [
+   168,
+   99
+  ],
+  "adapter": [
+   240,
+   132
+  ],
+  "improved": 39,
+  "regressed": 6,
+  "mcnemar_exact_p": 5.417768988991156e-07,
+  "bootstrap95_difference": [
+   0.08739583333333342,
+   0.19166666666666668
+  ],
+  "training_seconds": 431.4289905875921,
+  "peak_allocated_GB": 4.594854912,
+  "adapter_sha256": "96f4bd985c453798ac89fd8d7e6d70a38cc3891ea59ba4e65ac953314b795f6f"
+ },
+ "adapter_same_letter_as_a16": 215,
+ "cases": 240,
+ "same_training_case_order": true
+}

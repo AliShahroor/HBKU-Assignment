@@ -1,0 +1,149 @@
+\documentclass[11pt]{article}
+\usepackage[final]{acl}
+\usepackage{times}
+\usepackage{latexsym}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{microtype}
+\usepackage{inconsolata}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{hyperref}
+\setlist{nosep,leftmargin=1.2em}
+\hypersetup{colorlinks=true,linkcolor=blue!55!black,urlcolor=blue!65!black,citecolor=blue!55!black}
+\newcommand{\capline}[1]{\par\vspace{3pt}{\small #1}\par}
+\newcommand{\best}[1]{\textbf{#1}}
+\newcommand{\blk}[1]{\multicolumn{4}{@{}l}{\small\textit{#1}}\\[1pt]}
+\renewcommand{\arraystretch}{1.18}
+
+\title{Reward Design for GRPO: Training Qwen3-1.7B\\on Chain-of-Diagnosis Questions}
+\author{Ali Shahroor \\
+  College of Science and Engineering, Hamad Bin Khalifa University \\
+  DSEG660 Applied Deep Learning}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+This project trains a small language model to answer a diagnosis question with a single letter, A, B or C. A short verifier gives a reward of 1 for the right letter and 0 for anything else, and GRPO updates a Qwen3-1.7B LoRA adapter from groups of sampled answers. Before training, I measure how often a group of answers is mixed (some right, some wrong) with 4 and with 8 samples, and choose groups of 4. After 200 steps, correct answers on 240 held-out questions rise from 99 to 132, and readable replies from 167 to 240. Most of the gain is the answer format: 30 of the 35 improved cases were replies that used to be cut off. With the format removed, the base model and the adapter choose equally well.
+\end{abstract}
+
+\section{Task and Code}
+Each question lists clinical findings and three possible diagnoses. The model must reply with one letter. The data is a fixed split: a 480-question training pool, 128 questions for rollout calibration, and 240 held-out questions. I used \texttt{Qwen/\allowbreak{}Qwen3-\allowbreak{}1.\allowbreak{}7B} \citep{qwen3} in non-thinking mode with Unsloth, a 4-bit base and a LoRA adapter \citep{hu2022lora} (rank 16), trained with GRPO \citep{shao2024deepseekmath} through TRL, on one GPU.
+
+\begin{itemize}
+\item \href{https://github.com/AliShahroor/HBKU-Assignment/tree/main/AppliedDeeplearning/DSEG660-GRPO-CoD}{\textbf{Code, report and results}} -- notebook, scripts, tests, saved results.
+\end{itemize}
+
+\section{Reward Verifier}
+The verifier looks for one standalone letter A, B or C in the reply. One clear choice that matches the reference scores 1. An empty reply, prose without a letter, or two different letters (such as ``A or B'') scores 0 and counts as incorrect. The English article ``A'' at the start of a sentence is not a choice. I wrote 52 test replies in the four required groups (correct, incorrect, malformed, ambiguous) and 56 checks; all pass. When I broke the parser on purpose, 11 and 3 tests failed, so the tests do detect mistakes.
+
+\section{Choosing the Group Size}
+GRPO learns from differences inside a group. If all answers get the same reward, the group has no signal. I drew 1,024 answers from the pretrained model on the same 128 calibration questions in each setting, with a 3-token cap and the same prompt and temperature.
+
+\begin{table}[t]
+\centering\small
+\begin{tabular}{@{}lrr@{}}
+\toprule
+\textbf{Measure} & \textbf{2 groups of 4} & \textbf{1 group of 8} \\
+\midrule
+Scorable answers & 64.1\% & 65.1\% \\
+Mixed groups & 40 of 256 (15.6\%) & 36 of 128 (28.1\%) \\
+Mixed groups per minute & \best{63.5} & 60.6 \\
+\bottomrule
+\end{tabular}
+\capline{\textbf{Table 1.} Calibration on the pretrained model (1,024 answers per setting). Bold: the better rate.}
+\end{table}
+
+Groups of 4 gave more mixed groups per minute, and five repeated draws with other seeds agreed with the headline draw under a decision rule that I wrote before the run. I chose groups of 4 (8 questions $\times$ 4 answers per step).
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.92\textwidth]{figures/calibration.png}
+\capline{\textbf{Figure 1.} Calibration. Bars: headline run. Dots: the five replicates. Dark bar: the chosen setting.}
+\end{figure*}
+
+\section{Training}
+One run of 200 GRPO steps, seed 660, learning rate 5e-6, no KL term, three-token completions, 32 answers per step. Each epoch is a seeded permutation of the 480 training questions, so every question is visited about three times; the exact order is saved. Training took 764 s including rollouts and peaked at 4.60 GB of GPU memory on an NVIDIA A16. The same pipeline also ran on a Tesla T4 in float16 with the same headline (99 to 132 correct).
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.92\textwidth]{figures/training.png}
+\capline{\textbf{Figure 2.} Training curves (grey: each step; colour: average of the last 10 steps).}
+\end{figure*}
+
+\section{Held-Out Results}
+\begin{table}[t]
+\centering\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+\textbf{Measure (of 240)} & \textbf{Base} & \textbf{Adapter} & \textbf{Change} \\
+\midrule
+Scorable replies & 167 & 240 & +73 \\
+Correct replies & 99 & \best{132} & +33 \\
+Accuracy & 41.2\% & \best{55.0\%} & +13.8 pts \\
+\midrule
+Wrong $\to$ right & & & 35 \\
+Right $\to$ wrong & & & 2 \\
+\bottomrule
+\end{tabular}
+\capline{\textbf{Table 2.} Base model and adapter on the same 240 held-out questions (same prompts, greedy decoding, same verifier).}
+\end{table}
+
+The adapter gains 33 net correct answers (exact McNemar test, p < 1e-7). The reason is mostly format. The base model often starts a sentence (``The most likely'') that the cap cuts off, which scores 0. 30 of the 35 improvements are such cases, and on the 167 questions the base model already answered, correct answers moved only from 99 to 102.
+
+\paragraph{Example.} For case \texttt{en\_\allowbreak{}10545\_\allowbreak{}1} (findings: Dysphagia; Mild hoarseness; Difficulty speaking clearly after prolonged conversation; Occasional heartburn; reference B, Vagus Nerve Injury), the base model replied ``The most likely'' (reward 0) and the adapter replied ``B'' (reward 1).
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.92\textwidth]{figures/heldout.png}
+\capline{\textbf{Figure 3.} Held-out comparison.}
+\end{figure*}
+
+\section{Why Tied Rewards Teach Nothing}
+GRPO subtracts the group's mean reward from each answer (and divides by the group's spread). If all answers in a group get 0, or all get 1, every answer equals the mean, the relative reward is 0 for each, and that group adds nothing to the update. For the pretrained model only 16\% of calibration groups were mixed; 53\% were all-zero and 31\% all-correct. The mixed groups came mostly from format: the same prompt sometimes gave a letter and sometimes a cut-off sentence, so the first thing GRPO could learn was to give a letter. After training the groups become more uniform, so less signal remains.
+
+\section{Extra Experiments}
+Seeds: three seeds with groups of 4 end at 130--133 correct, so the main run is not a lucky seed. Format-free test: when I remove the format and let the model pick among A, B, C in all three option orders, the base model and the adapter score 412 and 412 of 720, so the adapter did not learn diagnosis. Larger models already answer cleanly, so training changes little. Changing the learning rate or the reward scaling stays within noise, a lower rate or a KL penalty learns less (Table 3). Trained on English only, the adapter also lifts a machine-translated Chinese version of the test, but both models get 123 of 240 when the format is removed.
+
+\begin{table}[t]
+\centering\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+\textbf{Run} & \textbf{Base} & \textbf{Adapter} & \textbf{Change} \\
+\midrule
+\blk{Model size (same recipe)}
+\hspace{0.6em}Qwen3-0.6B & 84 & 122 & +38 \\
+\hspace{0.6em}Qwen3-1.7B (main) & 99 & 132 & +33 \\
+\hspace{0.6em}Qwen3-4B & 147 & 148 & +1 \\
+\hspace{0.6em}Qwen3-8B & 157 & 156 & -1 \\
+\hspace{0.6em}Qwen3-14B & 173 & 173 & 0 \\
+\midrule
+\blk{Training change (Qwen3-1.7B)}
+\hspace{0.6em}Learning rate 1e-5 & 99 & 135 & +36 \\
+\hspace{0.6em}Learning rate 2e-6 & 99 & 124 & +25 \\
+\hspace{0.6em}No std scaling & 99 & 131 & +32 \\
+\hspace{0.6em}KL penalty 0.04 & 99 & 125 & +26 \\
+\midrule
+\blk{Chinese prompts (Qwen3-1.7B)}
+\hspace{0.6em}Translated test & 48 & 92 & +44 \\
+\bottomrule
+\end{tabular}
+\capline{\textbf{Table 3.} Extra runs, correct answers of 240 (one run each).}
+\end{table}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.92\textwidth]{figures/extra.png}
+\capline{\textbf{Figure 4.} Left: three seeds per group size (dots) against the base model. Right: results by model size; the black line is what the base model gets once the format is removed.}
+\end{figure*}
+
+\section{Limitation and Follow-Up}
+The main limitation is that the reward cannot tell a wrong diagnosis from a wrong format, so the training mostly fixes the format and this says little about medical reasoning. A follow-up is to train and test with the format already fixed (for example with the answer prefilled), and to check whether a reward on the chosen diagnosis, with more than three tokens of reasoning allowed, improves held-out accuracy beyond the format-free level. The results come from single runs and a machine-translated Chinese test.
+
+\bibliography{references}
+\bibliographystyle{acl_natbib}
+\end{document}

@@ -374,5 +374,287 @@
    0.35833333333333334,
    0.36944444444444446
   ]
+ },
+ "q8b_g4_s660": {
+  "label": "8B, group 4, seed 660 (Panther)",
+  "model": "Qwen3-8B",
+  "group_size": 4,
+  "seed": 660,
+  "prompts_per_step": 8,
+  "train_seconds": 434.639399074018,
+  "peak_gpu_GB": 10.57976064,
+  "mixed_share_steps_1_20": 0.15625,
+  "mixed_share_steps_101_200": 0.1225,
+  "scorable_steps_1_20": 1.0,
+  "scorable_steps_101_200": 0.9996875,
+  "mean_reward_steps_101_200": 0.70625,
+  "lab_protocol": {
+   "base_scorable": 240,
+   "base_correct": 157,
+   "adapter_scorable": 240,
+   "adapter_correct": 156,
+   "improved": 0,
+   "regressed": 1
+  },
+  "forced_choice_all_rotations_of_720": {
+   "bare": {
+    "base": 470,
+    "adapter": 471
+   },
+   "natural": {
+    "base": 467,
+    "adapter": 468
+   }
+  },
+  "same_diagnosis_in_3_rotations": {
+   "bare": {
+    "base": 0.7125,
+    "adapter": 0.7125
+   },
+   "natural": {
+    "base": 0.7583333333333333,
+    "adapter": 0.7625
+   }
+  },
+  "position_share_bare_adapter": [
+   0.3958333333333333,
+   0.30416666666666664,
+   0.3
+  ]
+ },
+ "q14b_g4_s660": {
+  "label": "14B, group 4, seed 660 (Panther)",
+  "model": "Qwen3-14B",
+  "group_size": 4,
+  "seed": 660,
+  "prompts_per_step": 8,
+  "train_seconds": 334.92772560194135,
+  "peak_gpu_GB": 15.15597312,
+  "mixed_share_steps_1_20": 0.05,
+  "mixed_share_steps_101_200": 0.05375,
+  "scorable_steps_1_20": 1.0,
+  "scorable_steps_101_200": 0.9996875,
+  "mean_reward_steps_101_200": 0.7178125,
+  "lab_protocol": {
+   "base_scorable": 240,
+   "base_correct": 173,
+   "adapter_scorable": 240,
+   "adapter_correct": 173,
+   "improved": 1,
+   "regressed": 1
+  },
+  "forced_choice_all_rotations_of_720": {
+   "bare": {
+    "base": 496,
+    "adapter": 497
+   },
+   "natural": {
+    "base": 492,
+    "adapter": 494
+   }
+  },
+  "same_diagnosis_in_3_rotations": {
+   "bare": {
+    "base": 0.7625,
+    "adapter": 0.775
+   },
+   "natural": {
+    "base": 0.7708333333333334,
+    "adapter": 0.775
+   }
+  },
+  "position_share_bare_adapter": [
+   0.32083333333333336,
+   0.3486111111111111,
+   0.33055555555555555
+  ]
+ },
+ "abl_lr1e5": {
+  "label": "ablation: learning rate 1e-5",
+  "model": "Qwen3-1.7B",
+  "group_size": 4,
+  "seed": 660,
+  "prompts_per_step": 8,
+  "train_seconds": 680.8693891670555,
+  "peak_gpu_GB": 4.592797184,
+  "mixed_share_steps_1_20": 0.24375,
+  "mixed_share_steps_101_200": 0.04375,
+  "scorable_steps_1_20": 0.871875,
+  "scorable_steps_101_200": 1.0,
+  "mean_reward_steps_101_200": 0.6384375,
+  "lab_protocol": {
+   "base_scorable": 167,
+   "base_correct": 99,
+   "adapter_scorable": 240,
+   "adapter_correct": 135,
+   "improved": 39,
+   "regressed": 3
+  },
+  "forced_choice_all_rotations_of_720": {
+   "bare": {
+    "base": 409,
+    "adapter": 420
+   },
+   "natural": {
+    "base": 412,
+    "adapter": 417
+   }
+  },
+  "same_diagnosis_in_3_rotations": {
+   "bare": {
+    "base": 0.575,
+    "adapter": 0.6416666666666667
+   },
+   "natural": {
+    "base": 0.5166666666666667,
+    "adapter": 0.55
+   }
+  },
+  "position_share_bare_adapter": [
+   0.30694444444444446,
+   0.30416666666666664,
+   0.3888888888888889
+  ]
+ },
+ "abl_lr2e6": {
+  "label": "ablation: learning rate 2e-6",
+  "model": "Qwen3-1.7B",
+  "group_size": 4,
+  "seed": 660,
+  "prompts_per_step": 8,
+  "train_seconds": 845.3563396502286,
+  "peak_gpu_GB": 4.59496192,
+  "mixed_share_steps_1_20": 0.275,
+  "mixed_share_steps_101_200": 0.12875,
+  "scorable_steps_1_20": 0.771875,
+  "scorable_steps_101_200": 0.9871875,
+  "mean_reward_steps_101_200": 0.595625,
+  "lab_protocol": {
+   "base_scorable": 167,
+   "base_correct": 99,
+   "adapter_scorable": 232,
+   "adapter_correct": 124,
+   "improved": 26,
+   "regressed": 1
+  },
+  "forced_choice_all_rotations_of_720": {
+   "bare": {
+    "base": 409,
+    "adapter": 406
+   },
+   "natural": {
+    "base": 412,
+    "adapter": 412
+   }
+  },
+  "same_diagnosis_in_3_rotations": {
+   "bare": {
+    "base": 0.575,
+    "adapter": 0.6125
+   },
+   "natural": {
+    "base": 0.5166666666666667,
+    "adapter": 0.5083333333333333
+   }
+  },
+  "position_share_bare_adapter": [
+   0.35,
+   0.2638888888888889,
+   0.3861111111111111
+  ]
+ },
+ "abl_noscale": {
+  "label": "ablation: no group-std scaling",
+  "model": "Qwen3-1.7B",
+  "group_size": 4,
+  "seed": 660,
+  "prompts_per_step": 8,
+  "train_seconds": 770.1558484882116,
+  "peak_gpu_GB": 4.599881216,
+  "mixed_share_steps_1_20": 0.2625,
+  "mixed_share_steps_101_200": 0.09375,
+  "scorable_steps_1_20": 0.840625,
+  "scorable_steps_101_200": 0.9865625,
+  "mean_reward_steps_101_200": 0.608125,
+  "lab_protocol": {
+   "base_scorable": 167,
+   "base_correct": 99,
+   "adapter_scorable": 239,
+   "adapter_correct": 131,
+   "improved": 34,
+   "regressed": 2
+  },
+  "forced_choice_all_rotations_of_720": {
+   "bare": {
+    "base": 409,
+    "adapter": 407
+   },
+   "natural": {
+    "base": 412,
+    "adapter": 418
+   }
+  },
+  "same_diagnosis_in_3_rotations": {
+   "bare": {
+    "base": 0.575,
+    "adapter": 0.5958333333333333
+   },
+   "natural": {
+    "base": 0.5166666666666667,
+    "adapter": 0.5291666666666667
+   }
+  },
+  "position_share_bare_adapter": [
+   0.30972222222222223,
+   0.275,
+   0.4152777777777778
+  ]
+ },
+ "abl_kl004": {
+  "label": "ablation: KL penalty beta 0.04",
+  "model": "Qwen3-1.7B",
+  "group_size": 4,
+  "seed": 660,
+  "prompts_per_step": 8,
+  "train_seconds": 946.0741270855069,
+  "peak_gpu_GB": 4.605280256,
+  "mixed_share_steps_1_20": 0.28125,
+  "mixed_share_steps_101_200": 0.08,
+  "scorable_steps_1_20": 0.821875,
+  "scorable_steps_101_200": 0.9790625,
+  "mean_reward_steps_101_200": 0.5915625,
+  "lab_protocol": {
+   "base_scorable": 167,
+   "base_correct": 99,
+   "adapter_scorable": 237,
+   "adapter_correct": 125,
+   "improved": 26,
+   "regressed": 0
+  },
+  "forced_choice_all_rotations_of_720": {
+   "bare": {
+    "base": 409,
+    "adapter": 411
+   },
+   "natural": {
+    "base": 412,
+    "adapter": 415
+   }
+  },
+  "same_diagnosis_in_3_rotations": {
+   "bare": {
+    "base": 0.575,
+    "adapter": 0.5875
+   },
+   "natural": {
+    "base": 0.5166666666666667,
+    "adapter": 0.5375
+   }
+  },
+  "position_share_bare_adapter": [
+   0.36944444444444446,
+   0.24722222222222223,
+   0.38333333333333336
+  ]
  }
 }

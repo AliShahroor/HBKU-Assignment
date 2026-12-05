@@ -1,7 +1,6 @@
 #!/bin/bash -l
 # EXTRA (not required by the lab). The same GRPO recipe on a larger Qwen3 model, on one H200.
-# NOT TESTED on Panther (written from the conventions of the WattBot H200 job); the pipeline itself was tested locally,
-# including fully offline loading from the Hugging Face cache.
+# Ran on Panther for Qwen3-8B and Qwen3-14B (results in report Appendix B). The pipeline loads fully offline from the Hugging Face cache.
 #
 # Run from the project folder (job logs go to ./logs):
 #   cd <path to the DSEG660_GRPO project folder>
@@ -16,15 +15,14 @@
 #SBATCH -o logs/panther-%x-%j.out
 #SBATCH -e logs/panther-%x-%j.err
 #SBATCH -p gpu-H200
-#SBATCH -q h200_qos
+#SBATCH -q H200_Collaborator_qos
 #SBATCH --gres=gpu:H200_141GB:1
-#SBATCH -A H200
+#SBATCH -A H200_Collaborator
 #SBATCH -c 16
 #SBATCH --mem=96G
 #SBATCH --time=03:00:00
 
 set -euo pipefail
-module load cuda12.2/toolkit/12.2.1 slurm
 
 ROOT="${ROOT:-${SLURM_SUBMIT_DIR:-$PWD}}"      # submit from the project folder (it must contain a logs/ folder)
 PY="${ROOT}/.venv/bin/python"                    # same environment as on the local machine (PyTorch 2.11 + CUDA 12.8 wheels)

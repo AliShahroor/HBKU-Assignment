@@ -1,0 +1,165 @@
+{
+ "decoding": {
+  "mode": "greedy",
+  "max_new_tokens": 3,
+  "batch_size": 16,
+  "padding_side": "left",
+  "prompt_template": "Qwen3 chat template, enable_thinking=False"
+ },
+ "base": {
+  "cases": 240,
+  "scorable": 168,
+  "correct": 99,
+  "malformed": 72,
+  "ambiguous": 0,
+  "predicted_letters": {
+   "C": 70,
+   "null": 72,
+   "B": 34,
+   "A": 64
+  },
+  "most_common_invalid_replies": [
+   [
+    "The most likely",
+    70
+   ],
+   [
+    "The clinical findings",
+    1
+   ],
+   [
+    "Given the clinical",
+    1
+   ]
+  ]
+ },
+ "adapter": {
+  "cases": 240,
+  "scorable": 240,
+  "correct": 132,
+  "malformed": 0,
+  "ambiguous": 0,
+  "predicted_letters": {
+   "C": 97,
+   "B": 79,
+   "A": 64
+  },
+  "most_common_invalid_replies": []
+ },
+ "accuracy_base": 0.4125,
+ "accuracy_adapter": 0.55,
+ "wilson95_base": [
+  0.3520731584706531,
+  0.4756838772443355
+ ],
+ "wilson95_adapter": [
+  0.4867634425716991,
+  0.6116611084483075
+ ],
+ "incorrect_to_correct": 39,
+ "correct_to_incorrect": 6,
+ "correct_both": 93,
+ "incorrect_both": 102,
+ "mcnemar_exact_p": 5.417768988991156e-07,
+ "accuracy_difference": 0.13750000000000007,
+ "paired_bootstrap95_difference": [
+  0.08739583333333342,
+  0.19166666666666668
+ ],
+ "gold_letters": {
+  "C": 82,
+  "A": 82,
+  "B": 76
+ },
+ "improved_case_ids": [
+  "en_16656_5",
+  "en_10545_1",
+  "en_7147_4",
+  "en_549_1",
+  "en_11850_3",
+  "en_7603_5",
+  "en_19712_4",
+  "en_17688_5",
+  "en_14979_1",
+  "en_17632_1",
+  "en_4143_5",
+  "en_14288_1",
+  "en_11533_2",
+  "en_16474_1",
+  "en_2232_2",
+  "en_2110_4",
+  "en_12854_1",
+  "en_3760_3",
+  "en_14529_2",
+  "en_10535_4",
+  "en_5099_2",
+  "en_14300_1",
+  "en_3531_3",
+  "en_6035_5",
+  "en_12413_3",
+  "en_8079_4",
+  "en_5000_2",
+  "en_2000_3",
+  "en_447_5",
+  "en_13655_1",
+  "en_8570_2",
+  "en_1233_5",
+  "en_8517_1",
+  "en_9322_2",
+  "en_17448_4",
+  "en_14637_5",
+  "en_6744_1",
+  "en_18057_5",
+  "en_3292_2"
+ ],
+ "regressed_case_ids": [
+  "en_13533_2",
+  "en_10090_3",
+  "en_1052_1",
+  "en_339_2",
+  "en_3281_1",
+  "en_13528_2"
+ ],
+ "accuracy_among_scorable_base": 0.5892857142857143,
+ "accuracy_among_scorable_adapter": 0.55,
+ "batch_size_1_check": {
+  "base_correct": 99,
+  "adapter_correct": 133,
+  "base_scorable": 168,
+  "adapter_scorable": 240,
+  "base_replies_identical_to_batched": 237,
+  "adapter_replies_identical_to_batched": 239,
+  "incorrect_to_correct": 39,
+  "correct_to_incorrect": 5
+ },
+ "letter_probabilities": {
+  "mean_letter_mass_base": 0.7165229487699095,
+  "mean_letter_mass_adapter": 0.9999916160230978,
+  "mean_p_correct_among_letters_base": 0.5340673481051549,
+  "mean_p_correct_among_letters_adapter": 0.560972889115209,
+  "mean_p_correct_token_base": 0.42027576098867847,
+  "mean_p_correct_token_adapter": 0.5609691923516069
+ },
+ "post_training_rollout_check_on_calibration_cases": {
+  "base": {
+   "groups": 256,
+   "mixed_groups": 36,
+   "mixed_pct": 0.140625,
+   "all_correct_groups": 86,
+   "all_zero_groups": 134,
+   "scorable_rate": 0.6689453125,
+   "mean_reward": 0.400390625,
+   "sampling_seconds": 23.78670786321163
+  },
+  "adapter": {
+   "groups": 256,
+   "mixed_groups": 12,
+   "mixed_pct": 0.046875,
+   "all_correct_groups": 142,
+   "all_zero_groups": 102,
+   "scorable_rate": 1.0,
+   "mean_reward": 0.5791015625,
+   "sampling_seconds": 27.06301785260439
+  }
+ }
+}

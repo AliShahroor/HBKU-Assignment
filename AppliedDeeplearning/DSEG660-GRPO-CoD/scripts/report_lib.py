@@ -121,3 +121,109 @@ def to_pdf(blocks, path, base_dir):
     doc = SimpleDocTemplate(str(path), pagesize=A4, leftMargin=2 * cm, rightMargin=2 * cm, topMargin=1.8 * cm, bottomMargin=1.8 * cm,
                             title="GRPO Lab report", author="Ali Shahroor")
     doc.build(story)
+
+
+# ----------------------------------------------------------------------------------------------- LaTeX (ACL two-column)
+_TEX_SPECIAL = {"\\": r"\textbackslash{}", "&": r"\&", "%": r"\%", "$": r"\$", "#": r"\#", "_": r"\_", "{": r"\{", "}": r"\}",
+                "~": r"\textasciitilde{}", "^": r"\textasciicircum{}"}
+_TEX_UNI = {"→": r"$\rightarrow$", "≥": r"$\geq$", "≤": r"$\leq$", "−": "-", "≈": r"$\approx$", "×": r"$\times$",
+            "±": r"$\pm$", "–": "--", "—": "---", "“": "``", "”": "''", "’": "'", "·": r"$\cdot$", "•": r"$\bullet$"}
+
+
+def _tex_plain(t):
+    return "".join(_TEX_SPECIAL.get(c, _TEX_UNI.get(c, c)) for c in t)
+
+
+def _tex_code(t):
+    out = "".join(_TEX_SPECIAL.get(c, c) for c in t)
+    for ch in ("/", r"\_", ".", "-", "="):
+        out = out.replace(ch, ch + r"\allowbreak{}")
+    return r"\texttt{" + out + "}"
+
+
+def _tex_inline(text):
+    """**bold**, *italic*, `code` -> LaTeX. Code spans are protected first so their content is never reinterpreted."""
+    parts = re.split(r"(`[^`]+`)", text)
+    res = []
+    for p in parts:
+        if p.startswith("`") and p.endswith("`") and len(p) > 2:
+            res.append(_tex_code(p[1:-1])); continue
+        p = re.sub(r"\*\*(.+?)\*\*", "\x01\\1\x02", p)
+        p = re.sub(r"(?<![\w*\x01])\*([^*\n\x01\x02]+?)\*(?![\w*\x02])", "\x03\\1\x04", p)
+        p = re.sub(r'"([^"]*)"', "\u201c\\1\u201d", p)
+        p = _tex_plain(p)
+        p = p.replace("\x01", r"\textbf{").replace("\x02", "}").replace("\x03", r"\emph{").replace("\x04", "}")
+        res.append(p)
+    return "".join(res)
+
+
+def _tex_caption(c):
+    c = re.sub(r"^(Table|Figure)\s+[A-Z]?\d+\.\s*", lambda m: m.group(0), c)
+    m = re.match(r"^((?:Table|Figure)\s+[A-Z]?\d+\.)\s*(.*)$", c, re.S)
+    return (r"\textbf{" + _tex_plain(m.group(1)) + "} " + _tex_inline(m.group(2))) if m else _tex_inline(c)
+
+
+def to_latex(blocks, fig_dir="figures", front="", skip=(), author="Ali Shahroor", affiliation=r"College of Science and Engineering, Hamad Bin Khalifa University"):
+    """ACL-style two-column paper (same preamble as the LoRA paper). Headings and captions keep their literal numbers
+    ("Table 4.", "Section 3") so the cross-references in the text stay valid; no automatic numbering is used."""
+    pre = r"""\documentclass[11pt]{article}
+\usepackage[final]{acl}
+\usepackage{times}
+\usepackage{latexsym}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{microtype}
+\usepackage{inconsolata}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{listings}
+\usepackage{longtable}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta}
+\setlist{nosep,leftmargin=1.2em}
+\lstset{basicstyle=\ttfamily\scriptsize,breaklines=true,columns=fullflexible,frame=single,framesep=2pt,
+        showstringspaces=false,backgroundcolor=\color{gray!6},breakatwhitespace=false}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcommand{\capline}[1]{\par\vspace{2pt}{\small #1}\par}
+\sloppy
+"""
+    body, title = [], "GRPO Lab"
+    n_fig = 0
+    for idx, b in enumerate(blocks):
+        k = b[0]
+        if idx in skip:
+            continue
+        if k == "title":
+            title = _tex_inline(b[1])
+        elif k == "h":
+            body.append("\n" + r"\section*{" + _tex_inline(b[1]) + "}")
+        elif k == "p":
+            body.append(_tex_inline(b[1]) + "\n")
+        elif k == "bullets":
+            body += [r"\begin{itemize}"] + [r"\item " + _tex_inline(t) for t in b[1]] + [r"\end{itemize}"]
+        elif k == "code":
+            body += [r"\begin{lstlisting}", b[1].replace("→", "->"), r"\end{lstlisting}"]
+        elif k == "image":
+            _, p, w_cm, cap = b
+            fname = Path(p).name
+            env, width = ("figure*", r"0.95\textwidth") if w_cm >= 14 else ("figure", r"\columnwidth")
+            body += [r"\begin{" + env + "}[t]", r"\centering", r"\includegraphics[width=" + width + "]{" + fig_dir + "/" + fname + "}",
+                     r"\capline{" + _tex_caption(cap) + "}", r"\end{" + env + "}"]
+        elif k == "table":
+            _, header, rows, cap, _w = b
+            n = len(header)
+            wide = n >= 5 or sum(len(str(c)) for c in list(header) + [x for r in rows for x in r]) / max(1, len(rows) + 1) > 150
+            long_ = len(rows) > 18
+            spec = ("p{0.27\\textwidth}Y" if (wide or long_) else "p{0.3\\columnwidth}Y") if n == 2 else "".join("Y" for _ in range(n))
+            env, width = ("table*", r"\textwidth") if (wide or long_) else ("table", r"\columnwidth")
+            body += [r"\begin{" + env + "}[t]", r"\centering\scriptsize\setlength{\tabcolsep}{2.5pt}\renewcommand{\arraystretch}{1.12}",
+                     r"\begin{tabularx}{" + width + "}{@{}" + spec + "@{}}", r"\toprule",
+                     " & ".join(r"\textbf{" + _tex_inline(str(c)) + "}" for c in header) + r" \\", r"\midrule"]
+            body += [" & ".join(_tex_inline(str(c)) for c in r) + r" \\" for r in rows]
+            body += [r"\bottomrule", r"\end{tabularx}", (r"\capline{" + _tex_caption(cap) + "}") if cap else "", r"\end{" + env + "}"]
+    head = (pre + "\n" + r"\title{" + title + "}\n" + r"\author{" + author + r" \\ " + affiliation + "}\n" + r"\begin{document}" + "\n" + r"\maketitle" + "\n" + front + "\n")
+    return head + "\n".join(body) + "\n\n" + r"\end{document}" + "\n"

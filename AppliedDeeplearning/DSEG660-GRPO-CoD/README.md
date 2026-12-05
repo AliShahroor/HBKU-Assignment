@@ -32,15 +32,10 @@ One GPU with 16 GB is enough (peak 4.6 GB). The code uses bf16 when the GPU supp
 CUDA_VISIBLE_DEVICES=0 bash run_all.sh   # about 30 minutes on an NVIDIA A16
 ```
 
-`run_all.sh` overwrites `results/` and `adapter/`, so run it in a copy of this folder. A clean-room run from this ZIP reproduced every number exactly (the adapter weights have the same SHA-256; `results/clean_room_rerun.json`). To force the float16 path used on a T4, set `COD_DTYPE=float16`.
+`run_all.sh` overwrites `results/` and `adapter/`, so run it in a copy of this folder. A clean-room run from this ZIP reproduced every number exactly (the adapter weights have the same SHA-256; `results/clean_room_rerun.json`). To force the float16 path used on a T4, set `COD_DTYPE=float16`. The whole pipeline was also run once on a Tesla T4 (float16, `panther/run_t4_full.sbatch`) with the same headline result: base 99 correct, adapter 132 correct of 240 (`results/t4_full_run.json`, `results/t4_run/`).
 
 or step by step: `pytest tests`, `python scripts/02_calibrate.py`, `python scripts/03_train_grpo.py`, `python scripts/04_evaluate.py`, then `05_make_figures.py` and `06_make_report.py`.
 `notebooks/DSEG660_GRPO_CoD.ipynb` shows every result and can re-run each GPU step (set the `RUN_*` flags).
-
-## Get the adapter weights
-
-This repository holds the code, data, results and the adapter configuration. The trained adapter (`adapter_model.safetensors`, 70 MB) and the full submission ZIP are attached to the release
-[`dseg660-grpo-v1.0`](https://github.com/AliShahroor/HBKU-Assignment/releases/tag/dseg660-grpo-v1.0). Unzip `dseg660-grpo-adapter.zip` into `adapter/` (next to `adapter_config.json`) before using the adapter.
 
 ## Use the saved adapter
 
@@ -54,14 +49,14 @@ print(C.greedy_completions(model, tok, [prompt])[0])
 
 ## Extra experiments (not required by the lab)
 
-Report, Appendix B: a format-free test of base vs adapter, three seeds per group size (4 and 8), and Qwen3-0.6B and 4B. Scripts `12` to `15`, evidence in `results/extra/`.
+Report, Appendix B: a format-free test of base vs adapter, three seeds per group size (4 and 8), Qwen3-0.6B, 4B, 8B and 14B, four training ablations (learning rate, scaling, KL) and a Chinese-language transfer test. Scripts `12` to `15`, evidence in `results/extra/`.
 
 ```bash
 bash scripts/14_extra_runs.sh        # about 70 minutes on three 16 GB GPUs (the extra adapters are written to extra_adapters/)
 python scripts/15_aggregate_extras.py
 ```
 
-Larger models on Panther (prepared, not run): from the project folder
+Larger models on Panther (these jobs ran on an H200; to repeat them) from the project folder
 
 ```bash
 sbatch --export=ALL,COD_MODEL=Qwen/Qwen3-8B,COD_REVISION=b968826d9c46dd6066d109eabc6255188de91218,TAG=q8b_g4_s660 panther/run_grpo_large.sbatch
@@ -73,7 +68,7 @@ sbatch --export=ALL,COD_MODEL=Qwen/Qwen3-14B,COD_REVISION=40c069824f4251a91eefaf
 ```
 data/         course data (train, held-out, calibration IDs) with checksums in results/data_sha256.txt
 scripts/      cod_common.py (prompt, verifier, loading), 02 calibration, 03 training, 04 evaluation, 05-06 figures and report, 07-11 diagnostics, 12-15 extra experiments, 16-17 reproduction checks
-panther/      SLURM script for Qwen3-8B / 14B (prepared, not run)
+panther/      SLURM scripts: Qwen3-8B / 14B on an H200 (ran), full lab on a T4 (ran)
 tests/        verifier tests and the table of test replies
 adapter/      saved LoRA adapter and its configuration
 results/      every measurement: calibration, training log and case order, held-out replies, verifier evidence, diagnostics

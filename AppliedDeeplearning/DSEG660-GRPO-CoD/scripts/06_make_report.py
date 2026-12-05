@@ -6,7 +6,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
-from report_lib import to_markdown, to_pdf
+from report_lib import to_markdown, to_pdf, to_latex
 
 R = ROOT / "results"
 J = lambda name: json.load(open(R / name))
@@ -23,6 +23,7 @@ ada_rows = [json.loads(l) for l in open(R / "heldout_adapter.jsonl")]
 held = [json.loads(l) for l in open(ROOT / "data" / "held-out.jsonl")]
 
 rerun, fp16 = J("clean_room_rerun.json"), J("fp16_check.json")
+t4 = J("t4_full_run.json")
 import itertools
 ext = J("extra/summary.json"); ffm = J("extra/format_free_main_adapter.json"); prefix_probe = J("extra/prefix_probe.json")
 g4k, g8k = ["main", "g4_s661", "g4_s662"], ["g8_s660", "g8_s661", "g8_s662"]
@@ -104,8 +105,8 @@ B.append(("bullets", [
 B.append(("bullets", [
     f"**Extra work (Appendix B, not required by the lab).** With the answer format removed (forced choice among A/B/C, all three option rotations), the base model and the adapter pick the same diagnoses equally well "
     f"({ffm['forced_choice']['natural']['base']['all_rotations_correct']} vs {ffm['forced_choice']['natural']['adapter']['all_rotations_correct']} of 720). Three seeds per group size give {min(g4v)}-{max(g4v)} correct for groups of 4 and {min(g8v)}-{max(g8v)} for groups of 8. "
-    f"Across model sizes the gain tracks how often a group is mixed at the start: Qwen3-0.6B {ext['q06b_g4_s660']['lab_protocol']['base_correct']} to {ext['q06b_g4_s660']['lab_protocol']['adapter_correct']} correct, 1.7B {ext['main']['lab_protocol']['base_correct']} to {ext['main']['lab_protocol']['adapter_correct']}, "
-    f"4B {ext['q4b_g4_s660']['lab_protocol']['base_correct']} to {ext['q4b_g4_s660']['lab_protocol']['adapter_correct']}."]))
+    f"Across five model sizes (0.6B to 14B) the gain tracks how far the base model's lab score sits below what it can do once the format is removed: Qwen3-0.6B {ext['q06b_g4_s660']['lab_protocol']['base_correct']} to {ext['q06b_g4_s660']['lab_protocol']['adapter_correct']} correct, 1.7B {ext['main']['lab_protocol']['base_correct']} to {ext['main']['lab_protocol']['adapter_correct']}, "
+    f"4B {ext['q4b_g4_s660']['lab_protocol']['base_correct']} to {ext['q4b_g4_s660']['lab_protocol']['adapter_correct']}, 8B {ext['q8b_g4_s660']['lab_protocol']['base_correct']} to {ext['q8b_g4_s660']['lab_protocol']['adapter_correct']}, 14B {ext['q14b_g4_s660']['lab_protocol']['base_correct']} to {ext['q14b_g4_s660']['lab_protocol']['adapter_correct']}."]))
 
 # ---------------------------------------------------------------- 1 setup
 B.append(("h", "1. Setup and reproducibility"))
@@ -258,6 +259,12 @@ B.append(("p", f"**Clean-room re-run.** I unpacked the ZIP into a new folder, de
                f"({rh['adapter_replies_identical']} of {rh['cases']} for the adapter, {rh['base_replies_identical']} of {rh['cases']} for the base model): base {rh['base'][1][0]} scorable / {rh['base'][1][1]} correct, adapter {rh['adapter'][1][0]} / {rh['adapter'][1][1]}, "
                f"{rh['improved_regressed'][1][0]} improved and {rh['improved_regressed'][1][1]} regressed, peak memory {rt['peak_allocated_GB']['rerun']:.2f} GB. Only the wall time differed ({rt['wall_seconds']['rerun']:.0f} s instead of {rt['wall_seconds']['shipped']:.0f} s). "
                f"This holds on the same GPU model and package versions; Appendix A shows that other batch sizes or code paths move the counts slightly. `run_all.sh` overwrites `results/` and `adapter/`, so run it in a copy of the folder (`results/clean_room_rerun.json`)."))
+_a, _t = t4["a16_shipped"], t4["t4_float16"]
+B.append(("p", f"**Full run on a Tesla T4 (the GPU the lab names).** I also ran the whole pipeline once on a Tesla T4 (Panther cluster, float16 because a T4 has no bf16; `panther/run_t4_full.sbatch`, recorded by `scripts/18_record_t4_run.py`). "
+               f"It chose the same group size ({_t['chosen_group_size']}) and gave the same headline: base {_t['base'][0]} scorable / {_t['base'][1]} correct, adapter {_t['adapter'][0]} / {_t['adapter'][1]} (accuracy {_t['base'][1]/240:.1%} to {_t['adapter'][1]/240:.1%}), "
+               f"{_t['improved']} improved and {_t['regressed']} regressed (McNemar exact p = {_t['mcnemar_exact_p']:.1e}; paired bootstrap 95% interval for the gain {_t['bootstrap95_difference'][0]*100:+.1f} to {_t['bootstrap95_difference'][1]*100:+.1f} points), "
+               f"peak memory {_t['peak_allocated_GB']:.2f} GB, training {_t['training_seconds']:.0f} s. The run is not bit-identical to the A16 run (the adapter weights differ, and the adapter picks the same letter as the A16 adapter on {t4['adapter_same_letter_as_a16']} of {t4['cases']} cases), which is the numerical effect described in Appendix A: "
+               f"a different precision and GPU change individual cases slightly (A16: {_a['improved']} improved / {_a['regressed']} regressed) but not the conclusion. The numbers in sections 1 to 8 are from the A16 run; the T4 files are in `results/t4_run/`."))
 B.append(("table", ["Item", "Location"], [
     ["Runnable notebook", "`notebooks/DSEG660_GRPO_CoD.ipynb` (displays saved results; flags re-run each GPU step)"],
     ["Code", "`scripts/` (cod_common.py: prompt, verifier, loading; 02 calibration; 03 training; 04 evaluation; 05-06 figures and report; 07-11 diagnostics; 16-17 reproduction checks), `run_all.sh`, `requirements.txt`"],
@@ -266,8 +273,8 @@ B.append(("table", ["Item", "Location"], [
     ["Calibration data", "`results/calibration.json`, `results/calibration_samples_*.jsonl` (all 2 x 1,024 sampled answers with rewards)"],
     ["Training evidence", "`results/grpo_train_steps.jsonl`, `results/train_case_order.json`, `results/train_meta.json`, `logs/train_grpo.log`"],
     ["Held-out evidence", "`results/heldout_base.jsonl`, `results/heldout_adapter.jsonl` (every reply and its reward), `results/heldout_summary.json`, `results/heldout_flipped_cases.json`"],
-    ["Extra experiments", "`scripts/12_format_free_analysis.py`, `13_prefix_probe.py`, `14_extra_runs.sh`, `15_aggregate_extras.py`; evidence in `results/extra/` (one folder per run: training log, case order, analysis). `panther/run_grpo_large.sbatch` is prepared for Qwen3-8B and 14B and was not run. The extra adapters (70 MB each) are not in the ZIP."],
-    ["Reproduction evidence", "`results/clean_room_rerun.json` (full re-run compared with the shipped results), `results/fp16_check.json` (float16 path)"],
+    ["Extra experiments", "`scripts/12_format_free_analysis.py`, `13_prefix_probe.py`, `14_extra_runs.sh`, `15_aggregate_extras.py`; evidence in `results/extra/` (one folder per run: training log, case order, analysis). `panther/run_grpo_large.sbatch` ran the Qwen3-8B and 14B jobs on an H200. `scripts/19_ablation_runs.sh` runs the four ablations of B5; `scripts/20_translate_zh.py` and `21_eval_zh.py` do the Chinese transfer test of B4. The extra adapters (70 MB each) are not in the ZIP."],
+    ["Reproduction evidence", "`results/clean_room_rerun.json` (full re-run compared with the shipped results), `results/fp16_check.json` (float16 path), `results/t4_full_run.json` and `results/t4_run/` (full run on a Tesla T4)"],
     ["Environment", "`report/pip_freeze.txt`, `results/data_sha256.txt`"]], "Table 9. Where everything is.", [4.5, 12.5]))
 B.append(("h", "8. Rubric checklist"))
 B.append(("table", ["Requirement", "Where it is met"], [
@@ -276,6 +283,7 @@ B.append(("table", ["Requirement", "Where it is met"], [
     ["Scorable rate, mixed groups (count and %), mixed groups per minute; justified choice", "Tables 4-5, decision rule and justification in section 3"],
     ["One 200-step Unsloth GRPO run on a single GPU", "Section 4 and Table 1"],
     ["Code, adapter, seed, model revision, training settings", "Table 1, `adapter/`, `scripts/`, `run_all.sh`"],
+    ["Single-GPU run on the GPU the lab names (T4)", "Section 7: the whole pipeline also ran on a Tesla T4 in float16 with the same headline (`results/t4_full_run.json`)"],
     ["Training wall time and peak allocated VRAM", f"Table 1: {meta['training_wall_time_seconds_including_rollouts']:.0f} s and {meta['peak_allocated_gpu_memory_GB']:.2f} GB"],
     ["Same 240 held-out cases, identical prompts, decoding and scoring; scorable and correct counts; improved and regressed", "Section 5, Tables 7-8"],
     ["Tied rewards give zero relative signal; use of metrics and a case example; limitation and follow-up", "Section 6"]], "Table 10. Rubric checklist.", [9.5, 7.5]))
@@ -349,24 +357,60 @@ B.append(("p", f"**B2. Seeds and group size.** The main result is not a lucky se
                f"Across the six runs, the forced choice (either phrasing) moved by at most {max(abs(ext[k]['forced_choice_all_rotations_of_720'][v]['adapter'] - ext[k]['forced_choice_all_rotations_of_720'][v]['base']) for k in g4k + g8k for v in ('bare', 'natural'))} of 720 "
                f"({max(abs(ext[k]['forced_choice_all_rotations_of_720'][v]['adapter'] - ext[k]['forced_choice_all_rotations_of_720'][v]['base']) for k in g4k + g8k for v in ('bare', 'natural')) / 7.2:.1f} points), so none of them gained diagnostic knowledge."))
 rows = []
-for name, k in (("Qwen3-0.6B", "q06b_g4_s660"), ("Qwen3-1.7B (main)", "main"), ("Qwen3-4B", "q4b_g4_s660")):
+for name, k in (("Qwen3-0.6B", "q06b_g4_s660"), ("Qwen3-1.7B (main)", "main"), ("Qwen3-4B", "q4b_g4_s660"), ("Qwen3-8B (Panther H200)", "q8b_g4_s660"), ("Qwen3-14B (Panther H200)", "q14b_g4_s660")):
     v = ext[k]; lp = v["lab_protocol"]; fn = v["forced_choice_all_rotations_of_720"]["natural"]; fb = v["forced_choice_all_rotations_of_720"]["bare"]
     rows.append([name, f"{lp['base_scorable']} / {lp['base_correct']}", f"{lp['adapter_scorable']} / {lp['adapter_correct']}", f"{lp['improved']} / {lp['regressed']}",
                  f"{fb['base']} to {fb['adapter']}", f"{fn['base']} to {fn['adapter']}", f"{pct(v['mixed_share_steps_1_20'], 0)} to {pct(v['mixed_share_steps_101_200'], 0)}", f"{v['train_seconds']:.0f} / {v['peak_gpu_GB']:.1f}"])
 B.append(("table", ["Model", "Base: scorable / correct", "Adapter: scorable / correct", "Improved / regressed", "Forced choice, normal prompt (of 720)", "Forced choice, after prefix (of 720)", "Mixed groups, steps 1-20 to 101-200", "Seconds / peak GB"], rows,
-          "Table B3. The same recipe on three model sizes (seed 660, group 4).", [2.6, 2.0, 2.2, 1.9, 2.2, 2.2, 2.2, 1.9]))
-B.append(("image", "report/figures/extra.png", 16.5, "Figure 4. Left: three seeds per group size (dots) against the base model. Right: the lab-protocol result for three model sizes; the black line is what the base model gets once the format is removed (forced choice after the prefix, scaled to 240)."))
+          "Table B3. The same recipe on five model sizes (seed 660, group 4). The 8B and 14B runs used one H200 on Panther.", [2.6, 2.0, 2.2, 1.9, 2.2, 2.2, 2.2, 1.9]))
+B.append(("image", "report/figures/extra.png", 16.5, "Figure 4. Left: three seeds per group size (dots) against the base model. Right: the lab-protocol result for the model sizes; the black line is what the base model gets once the format is removed (forced choice after the prefix, scaled to 240)."))
 q06, q17, q4 = ext["q06b_g4_s660"], ext["main"], ext["q4b_g4_s660"]
-B.append(("p", f"**B3. Model size.** The gain depends on how far the base model's zero-shot behaviour is from what the reward asks. The 4B model already answers in the right format ({q4['lab_protocol']['base_scorable']} of 240 scorable) and only {pct(q4['mixed_share_steps_1_20'], 0)} of its groups were mixed at the start, "
-               f"so almost every group was tied and GRPO changed nothing ({q4['lab_protocol']['base_correct']} to {q4['lab_protocol']['adapter_correct']} correct, {q4['lab_protocol']['improved']} improved and {q4['lab_protocol']['regressed']} regressed). "
-               f"The 0.6B model was also scorable ({q06['lab_protocol']['base_scorable']} of 240) but answered at chance on the normal prompt ({q06['forced_choice_all_rotations_of_720']['bare']['base']} of 720), although after the prefix it was right {q06['forced_choice_all_rotations_of_720']['natural']['base']} times. "
+q8, q14 = ext["q8b_g4_s660"], ext["q14b_g4_s660"]
+_hd = lambda v: v["forced_choice_all_rotations_of_720"]["natural"]["base"] / 3 - v["lab_protocol"]["base_correct"]
+_gn = lambda v: v["lab_protocol"]["adapter_correct"] - v["lab_protocol"]["base_correct"]
+B.append(("p", f"**B3. Model size.** The gain depends on how far the base model's zero-shot behaviour is from what the reward asks. Call headroom the base model's forced-choice score after the prefix (scaled from 720 to 240 cases) minus its lab-protocol score. "
+               f"Headroom and gain for 0.6B, 1.7B, 4B, 8B and 14B are {_hd(q06):+.0f} and {_gn(q06):+d}, {_hd(q17):+.0f} and {_gn(q17):+d}, {_hd(q4):+.0f} and {_gn(q4):+d}, {_hd(q8):+.0f} and {_gn(q8):+d}, {_hd(q14):+.0f} and {_gn(q14):+d}. "
+               f"The 4B, 8B and 14B models already answer in the right format ({q4['lab_protocol']['base_scorable']}, {q8['lab_protocol']['base_scorable']} and {q14['lab_protocol']['base_scorable']} of 240 scorable) and their lab score is about what they reach with the format removed, so GRPO changed almost nothing "
+               f"({q4['lab_protocol']['improved']} / {q4['lab_protocol']['regressed']}, {q8['lab_protocol']['improved']} / {q8['lab_protocol']['regressed']} and {q14['lab_protocol']['improved']} / {q14['lab_protocol']['regressed']} improved / regressed). "
+               f"The 0.6B model was scorable ({q06['lab_protocol']['base_scorable']} of 240) but answered at chance on the normal prompt ({q06['forced_choice_all_rotations_of_720']['bare']['base']} of 720), although after the prefix it was right {q06['forced_choice_all_rotations_of_720']['natural']['base']} times. "
                f"GRPO lifted its normal-prompt choice to {q06['forced_choice_all_rotations_of_720']['bare']['adapter']} of 720 and its lab score from {q06['lab_protocol']['base_correct']} to {q06['lab_protocol']['adapter_correct']}, with heavy churn ({q06['lab_protocol']['improved']} improved, {q06['lab_protocol']['regressed']} regressed). "
-               f"That is the same level as the base model's own prefixed accuracy, so here GRPO aligned the answer position with knowledge the model already had. In all three sizes the prefixed forced choice is unchanged "
+               f"That is the same level as the base model's own prefixed accuracy, so here GRPO aligned the answer position with knowledge the model already had. In every size the prefixed forced choice is unchanged "
                f"({q06['forced_choice_all_rotations_of_720']['natural']['base']} to {q06['forced_choice_all_rotations_of_720']['natural']['adapter']}, {q17['forced_choice_all_rotations_of_720']['natural']['base']} to {q17['forced_choice_all_rotations_of_720']['natural']['adapter']}, "
-               f"{q4['forced_choice_all_rotations_of_720']['natural']['base']} to {q4['forced_choice_all_rotations_of_720']['natural']['adapter']} of 720). The share of mixed groups at the start ({pct(q06['mixed_share_steps_1_20'], 0)}, {pct(q17['mixed_share_steps_1_20'], 0)}, {pct(q4['mixed_share_steps_1_20'], 0)}) "
-               f"orders the gains (+{q06['lab_protocol']['adapter_correct'] - q06['lab_protocol']['base_correct']}, +{q17['lab_protocol']['adapter_correct'] - q17['lab_protocol']['base_correct']}, +{q4['lab_protocol']['adapter_correct'] - q4['lab_protocol']['base_correct']}), as the argument in section 6 predicts; with three models this is an ordering, not a fit. "
-               f"The 0.6B and 4B models were trained once, so these two rows carry no seed variation."))
-B.append(("p", "**Larger models.** A job script for Qwen3-8B and Qwen3-14B on Panther (`panther/run_grpo_large.sbatch`, with the two `sbatch` commands in its header) is prepared but was not run or tested there."))
+               f"{q4['forced_choice_all_rotations_of_720']['natural']['base']} to {q4['forced_choice_all_rotations_of_720']['natural']['adapter']}, {q8['forced_choice_all_rotations_of_720']['natural']['base']} to {q8['forced_choice_all_rotations_of_720']['natural']['adapter']}, {q14['forced_choice_all_rotations_of_720']['natural']['base']} to {q14['forced_choice_all_rotations_of_720']['natural']['adapter']} of 720). "
+               f"The share of mixed groups at the start ({pct(q06['mixed_share_steps_1_20'], 0)}, {pct(q17['mixed_share_steps_1_20'], 0)}, {pct(q4['mixed_share_steps_1_20'], 0)}, {pct(q8['mixed_share_steps_1_20'], 0)}, {pct(q14['mixed_share_steps_1_20'], 0)}) alone does not predict the gain: the 8B model starts with a clearly higher share than 4B and 14B but still gains nothing, "
+               f"because its mixed groups reflect uncertainty about the diagnosis, which a 3-token reward at this learning rate does not fix, and not a format failure. With five models this is a pattern, not a fit. "
+               f"The five rows are single runs, so they carry no seed variation."))
+B.append(("p", "**Larger models.** The Qwen3-8B and 14B runs used `panther/run_grpo_large.sbatch` on one NVIDIA H200 (Panther cluster), with the same code, the same 480-case pool and the same seed 660 (the adapters, 70 MB or more each, are not in the ZIP)."))
+zh = J("extra/zh/summary_zh.json")
+_zb, _za = zh["base"], zh["adapter"]
+B.append(("table", ["Prompt language (same 240 held-out cases)", "Base: scorable / correct", "Adapter: scorable / correct", "Improved / regressed", "Format-free argmax over A/B/C (base to adapter, of 240)", "Probability mass on A/B/C (base to adapter)"],
+          [["English (main result)", f"{ev['base']['scorable']} / {ev['base']['correct']}", f"{ev['adapter']['scorable']} / {ev['adapter']['correct']}", f"{ev['incorrect_to_correct']} / {ev['correct_to_incorrect']}", "not measured", "not measured"],
+           ["Chinese (machine-translated)", f"{_zb['scorable']} / {_zb['correct']}", f"{_za['scorable']} / {_za['correct']}", f"{zh['improved']} / {zh['regressed']}", f"{_zb['format_free_argmax_correct']} to {_za['format_free_argmax_correct']}", f"{_zb['mean_letter_mass']:.2f} to {_za['mean_letter_mass']:.2f}"]],
+          "Table B4. Cross-lingual transfer: the adapter was trained on English prompts only and is evaluated on Chinese prompts (greedy, 3 tokens, same verifier).", [3.4, 2.2, 2.2, 2.0, 3.6, 3.0]))
+B.append(("p", f"**B4. Does the English-trained adapter work in Chinese?** The 240 held-out cases were machine-translated into Simplified Chinese (findings and the three diagnosis names; Qwen3-14B, greedy, scripts 20 and 21), with a Chinese instruction line and the same A/B/C letters. "
+               f"I read a sample of the translations and they are accurate, with a few terms slightly narrower than the English (for example 'genital area' became a vulvar term); I did not review all 240, so treat the Chinese numbers as indicative. "
+               f"The base model answers in Chinese prose far more often than it answers with a letter: only {_zb['scorable']} of 240 replies are scorable, and the most common invalid reply starts with 'According to the clinical findings' ({_zb['most_common_invalid_replies'][0][1]} cases). "
+               f"The adapter, which never saw Chinese, raises this to {_za['scorable']} scorable and from {_zb['correct']} to {_za['correct']} correct, with {zh['improved']} cases improved and {zh['regressed']} regressed (exact McNemar p = {zh['mcnemar_exact_p']:.1e}). "
+               f"So the learned behaviour 'answer with just a letter' transfers across languages, but only partly: {240 - _za['scorable']} replies are still unscorable, against none in English. "
+               f"As in English, the gain is format and not knowledge: when the format is removed (argmax over the first-token probabilities of A/B/C) the base model and the adapter get the same {_zb['format_free_argmax_correct']} of 240 right ({_zb['format_free_argmax_correct'] / 2.4:.0f}%, for comparison, the English forced choice averaged over the three option orders is about {ext['main']['forced_choice_all_rotations_of_720']['bare']['base'] / 7.2:.0f}%, which is not an identical measure), while the probability mass on the three letters rises from {_zb['mean_letter_mass']:.2f} to {_za['mean_letter_mass']:.2f}. "
+               f"This is one adapter, one translation and one run; it shows transfer, it does not measure how much."))
+abl_keys = [("Main run (lr 5e-6, group-std scaling, no KL)", "main"), ("Learning rate 1e-5", "abl_lr1e5"), ("Learning rate 2e-6", "abl_lr2e6"),
+            ("No division by the group std", "abl_noscale"), ("KL penalty beta = 0.04", "abl_kl004")]
+rows = []
+for name, k in abl_keys:
+    v = ext[k]; lp = v["lab_protocol"]; fb = v["forced_choice_all_rotations_of_720"]["bare"]; fn = v["forced_choice_all_rotations_of_720"]["natural"]
+    rows.append([name, f"{lp['adapter_scorable']} / {lp['adapter_correct']}", f"{lp['improved']} / {lp['regressed']}", f"{fb['base']} to {fb['adapter']}", f"{fn['base']} to {fn['adapter']}",
+                 f"{pct(v['mixed_share_steps_1_20'], 0)} to {pct(v['mixed_share_steps_101_200'], 0)}", f"{v['train_seconds']:.0f} / {v['peak_gpu_GB']:.2f}"])
+B.append(("table", ["Training change (one at a time)", "Adapter: scorable / correct", "Improved / regressed", "Forced choice, normal prompt (of 720)", "Forced choice, after prefix (of 720)", "Mixed groups, steps 1-20 to 101-200", "Seconds / peak GB"], rows,
+          "Table B5. Ablations of the training recipe (Qwen3-1.7B, group 4, seed 660, 200 steps; the base model scores 167 scorable / 99 correct in every row).", [3.6, 2.2, 2.0, 2.3, 2.3, 2.3, 1.9]))
+_a = {k: ext[k]["lab_protocol"] for _, k in abl_keys}
+B.append(("p", f"**B5. Ablations.** Each run changes one thing in the main recipe. Reference for seed noise: the three group-of-4 seeds in B1 end at {min(g4v)}-{max(g4v)} correct, so differences of a few cases between single runs are not evidence. "
+               f"**Learning rate.** {_a['abl_lr1e5']['adapter_correct']} correct at 1e-5 ({_a['abl_lr1e5']['adapter_scorable']} of 240 scorable) is {_a['abl_lr1e5']['adapter_correct'] - max(g4v)} cases above that range (about the size of the seed noise), and its share of mixed groups falls to {pct(ext['abl_lr1e5']['mixed_share_steps_101_200'], 0)} in the second half of training, against {pct(ext['main']['mixed_share_steps_101_200'], 0)} for the main run: "
+               f"the policy becomes consistent sooner, so later steps have fewer groups with a signal. At 2e-6 the adapter is clearly behind ({_a['abl_lr2e6']['adapter_correct']} correct, only {_a['abl_lr2e6']['adapter_scorable']} of 240 scorable): in 200 steps it has not yet fixed the answer format for every case. "
+               f"**Scaling.** Without dividing by the group standard deviation the result ({_a['abl_noscale']['adapter_correct']} correct) is inside the seed range, so no effect of the scaling is visible at this size. "
+               f"**KL penalty.** With beta = 0.04 the adapter ends at {_a['abl_kl004']['adapter_correct']} correct ({_a['abl_kl004']['adapter_scorable']} scorable, {_a['abl_kl004']['improved']} improved and {_a['abl_kl004']['regressed']} regressed): it never makes a correct answer wrong, but it moves less, as expected when the policy is tied to the base model, and it costs {ext['abl_kl004']['train_seconds'] - ext['main']['train_seconds']:.0f} s more because of the reference pass. "
+               f"In all four runs the forced-choice scores after the prefix stay within {max(abs(ext[k]['forced_choice_all_rotations_of_720']['natural']['adapter'] - ext[k]['forced_choice_all_rotations_of_720']['natural']['base']) for k in ('abl_lr1e5', 'abl_lr2e6', 'abl_noscale', 'abl_kl004'))} of 720 of the base model, "
+               f"so, as in B1 and B3, what changes is the answer format and not the diagnosis. These are single runs."))
 
 # ---------------------------------------------------------------- README
 readme = f"""# GRPO Lab: reward design with Chain of Diagnosis (CoD)
@@ -403,7 +447,7 @@ One GPU with 16 GB is enough (peak {meta['peak_allocated_gpu_memory_GB']:.1f} GB
 CUDA_VISIBLE_DEVICES=0 bash run_all.sh   # about 30 minutes on an NVIDIA A16
 ```
 
-`run_all.sh` overwrites `results/` and `adapter/`, so run it in a copy of this folder. A clean-room run from this ZIP reproduced every number exactly (the adapter weights have the same SHA-256; `results/clean_room_rerun.json`). To force the float16 path used on a T4, set `COD_DTYPE=float16`.
+`run_all.sh` overwrites `results/` and `adapter/`, so run it in a copy of this folder. A clean-room run from this ZIP reproduced every number exactly (the adapter weights have the same SHA-256; `results/clean_room_rerun.json`). To force the float16 path used on a T4, set `COD_DTYPE=float16`. The whole pipeline was also run once on a Tesla T4 (float16, `panther/run_t4_full.sbatch`) with the same headline result: base 99 correct, adapter 132 correct of 240 (`results/t4_full_run.json`, `results/t4_run/`).
 
 or step by step: `pytest tests`, `python scripts/02_calibrate.py`, `python scripts/03_train_grpo.py`, `python scripts/04_evaluate.py`, then `05_make_figures.py` and `06_make_report.py`.
 `notebooks/DSEG660_GRPO_CoD.ipynb` shows every result and can re-run each GPU step (set the `RUN_*` flags).
@@ -420,14 +464,14 @@ print(C.greedy_completions(model, tok, [prompt])[0])
 
 ## Extra experiments (not required by the lab)
 
-Report, Appendix B: a format-free test of base vs adapter, three seeds per group size (4 and 8), and Qwen3-0.6B and 4B. Scripts `12` to `15`, evidence in `results/extra/`.
+Report, Appendix B: a format-free test of base vs adapter, three seeds per group size (4 and 8), Qwen3-0.6B, 4B, 8B and 14B, four training ablations (learning rate, scaling, KL) and a Chinese-language transfer test. Scripts `12` to `15`, evidence in `results/extra/`.
 
 ```bash
 bash scripts/14_extra_runs.sh        # about 70 minutes on three 16 GB GPUs (the extra adapters are written to extra_adapters/)
 python scripts/15_aggregate_extras.py
 ```
 
-Larger models on Panther (prepared, not run): from the project folder
+Larger models on Panther (these jobs ran on an H200; to repeat them) from the project folder
 
 ```bash
 sbatch --export=ALL,COD_MODEL=Qwen/Qwen3-8B,COD_REVISION=b968826d9c46dd6066d109eabc6255188de91218,TAG=q8b_g4_s660 panther/run_grpo_large.sbatch
@@ -439,7 +483,7 @@ sbatch --export=ALL,COD_MODEL=Qwen/Qwen3-14B,COD_REVISION=40c069824f4251a91eefaf
 ```
 data/         course data (train, held-out, calibration IDs) with checksums in results/data_sha256.txt
 scripts/      cod_common.py (prompt, verifier, loading), 02 calibration, 03 training, 04 evaluation, 05-06 figures and report, 07-11 diagnostics, 12-15 extra experiments, 16-17 reproduction checks
-panther/      SLURM script for Qwen3-8B / 14B (prepared, not run)
+panther/      SLURM scripts: Qwen3-8B / 14B on an H200 (ran), full lab on a T4 (ran)
 tests/        verifier tests and the table of test replies
 adapter/      saved LoRA adapter and its configuration
 results/      every measurement: calibration, training log and case order, held-out replies, verifier evidence, diagnostics
@@ -456,4 +500,34 @@ Numbers can differ slightly with the batch size and the LoRA code path (report, 
 md = to_markdown(B)
 (ROOT / "REPORT.md").write_text(md)
 to_pdf(B, ROOT / "REPORT.pdf", ROOT)
+import shutil
+(ROOT / "latex" / "figures").mkdir(parents=True, exist_ok=True)
+_abs = (f"We train a Qwen3-1.7B adapter with GRPO on synthetic Chain-of-Diagnosis questions, using a binary verifier as the reward. "
+        f"Before training, we compare groups of 4 and 8 sampled answers on 128 calibration questions and choose groups of {G}. "
+        f"After 200 steps ({meta['training_wall_time_seconds_including_rollouts'] / 60:.0f} minutes, {meta['peak_allocated_gpu_memory_GB']:.1f} GB of GPU memory), correct answers on 240 held-out questions rise from {b['correct']} to {a['correct']}, "
+        f"and scorable replies from {b['scorable']} to {a['scorable']}. Most of the gain is the answer format: {imp_from_invalid} of the {len(imp)} improvements are cut-off replies that now give a letter, "
+        f"and with the format removed the base model and the adapter choose equally well. Extra runs (other seeds, model sizes, training settings and a Chinese-language test) point the same way.")
+_fig = (r"""\begin{figure}[t]
+\centering\scriptsize
+\resizebox{\columnwidth}{!}{%
+\begin{tikzpicture}[node distance=0.3cm,
+  b/.style={draw=blue!50!black,fill=blue!6,rounded corners=2pt,align=center,inner sep=2pt,minimum height=0.95cm,minimum width=1.7cm,text width=1.5cm,font=\scriptsize},
+  a/.style={-{Stealth[length=4pt]},blue!40!black}]
+\node[b] (v) {Reward\\verifier};
+\node[b,right=of v] (c) {Group size\\4 vs 8};
+\node[b,right=of c] (t) {200 GRPO\\steps};
+\node[b,right=of t] (e) {240 held-out\\cases};
+\draw[a] (v)--(c); \draw[a] (c)--(t); \draw[a] (t)--(e);
+\end{tikzpicture}}
+\capline{\textbf{Overview.} The experiment in four steps.}
+\end{figure}""")
+_front = ("\\begin{abstract}\n" + __import__('report_lib')._tex_inline(_abs) + "\n\\end{abstract}\n\n\\section*{Project idea}\n" +
+          __import__('report_lib')._tex_inline("The goal is to teach a small language model to answer a multiple-choice diagnosis question with one letter, A, B or C. "
+                      "The model sees clinical findings and three possible diagnoses. A short program, the verifier, reads its reply and gives a reward of 1 if the letter is the right one and 0 otherwise, including when the reply is unreadable.") + "\n\n" +
+          __import__('report_lib')._tex_inline("GRPO samples several answers to the same question and pushes the model toward the answers that scored above the group average. "
+                      "If all answers in a group get the same reward, nothing separates them and that group teaches nothing, so the experiment first measures how often groups are mixed. "
+                      "I used LoRA on `Qwen/Qwen3-1.7B` with Unsloth in 4-bit, on one GPU.") + "\n\n" + _fig + "\n")
+open(ROOT / "latex" / "full_report.tex", "w").write(to_latex(B, front=_front, skip={1, 2}))
+for f in (ROOT / "report" / "figures").glob("*.png"):
+    shutil.copy(f, ROOT / "latex" / "figures" / f.name)
 print("wrote REPORT.md and REPORT.pdf;", len(md.split()), "words in the markdown")
