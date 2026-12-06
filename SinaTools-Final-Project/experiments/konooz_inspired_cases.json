@@ -1,0 +1,23 @@
+[
+  {"dialect":"MSA","domain":"Politics","text":"اجتمع الرئيس محمود عباس في رام الله.","entities":[["محمود عباس","PERS"],["رام الله","GPE"]]},
+  {"dialect":"MSA","domain":"Economics","text":"افتتحت شركة الاتصالات الفلسطينية فرعا في نابلس.","entities":[["شركة الاتصالات الفلسطينية","ORG"],["نابلس","GPE"]]},
+  {"dialect":"MSA","domain":"Finance","text":"أعلن بنك فلسطين أرباحه في بورصة فلسطين.","entities":[["بنك فلسطين","ORG"],["بورصة فلسطين","ORG"]]},
+  {"dialect":"MSA","domain":"History","text":"ولد صلاح الدين الأيوبي في تكريت.","entities":[["صلاح الدين الأيوبي","PERS"],["تكريت","GPE"]]},
+  {"dialect":"MSA","domain":"Law","text":"أقر المجلس التشريعي قانون العمل الفلسطيني.","entities":[["المجلس التشريعي","ORG"],["قانون العمل الفلسطيني","LAW"]]},
+  {"dialect":"MSA","domain":"Science","text":"نشر باحثون من جامعة بيرزيت دراسة عن الفضاء.","entities":[["جامعة بيرزيت","ORG"]]},
+  {"dialect":"MSA","domain":"Health","text":"افتتح مستشفى المقاصد قسما جديدا في القدس.","entities":[["مستشفى المقاصد","ORG"],["القدس","GPE"]]},
+  {"dialect":"MSA","domain":"Agriculture","text":"أعلنت وزارة الزراعة الفلسطينية بدء موسم الزيتون.","entities":[["وزارة الزراعة الفلسطينية","ORG"]]},
+  {"dialect":"MSA","domain":"Art","text":"قرأ الشاعر محمود درويش قصيدته في رام الله.","entities":[["محمود درويش","PERS"],["رام الله","GPE"]]},
+  {"dialect":"MSA","domain":"Sport","text":"فاز نادي شباب الخليل على نادي هلال القدس.","entities":[["نادي شباب الخليل","ORG"],["نادي هلال القدس","ORG"]]},
+  {"dialect":"Palestinian","domain":"Politics","text":"محمود عباس حكى في رام الله عن الانتخابات.","entities":[["محمود عباس","PERS"],["رام الله","GPE"]]},
+  {"dialect":"Palestinian","domain":"Economics","text":"شركة جوال فتحت محل جديد في نابلس.","entities":[["شركة جوال","ORG"],["نابلس","GPE"]]},
+  {"dialect":"Palestinian","domain":"Finance","text":"بنك فلسطين نزل تطبيق جديد للزبائن.","entities":[["بنك فلسطين","ORG"]]},
+  {"dialect":"Palestinian","domain":"History","text":"ستي كانت تحكيلنا عن صلاح الدين الأيوبي.","entities":[["صلاح الدين الأيوبي","PERS"]]},
+  {"dialect":"Palestinian","domain":"Law","text":"المحامي حكى إن قانون العمل الفلسطيني لازم يتطبق.","entities":[["قانون العمل الفلسطيني","LAW"]]},
+  {"dialect":"Palestinian","domain":"Science","text":"طلاب جامعة بيرزيت عملوا تجربة عن الطاقة الشمسية.","entities":[["جامعة بيرزيت","ORG"]]},
+  {"dialect":"Palestinian","domain":"Health","text":"الدكتور أحمد اشتغل اليوم في مستشفى المقاصد.","entities":[["أحمد","PERS"],["مستشفى المقاصد","ORG"]]},
+  {"dialect":"Palestinian","domain":"Agriculture","text":"وزارة الزراعة حكت للمزارعين عن موسم الزيتون.","entities":[["وزارة الزراعة","ORG"]]},
+  {"dialect":"Palestinian","domain":"Art","text":"سمعنا أغنية لمحمد عساف في مهرجان رام الله.","entities":[["محمد عساف","PERS"],["مهرجان رام الله","EVENT"]]},
+  {"dialect":"Palestinian","domain":"Sport","text":"نادي شباب الخليل فاز بالمباراة على نادي هلال القدس.","entities":[["نادي شباب الخليل","ORG"],["نادي هلال القدس","ORG"]]}
+]
+
