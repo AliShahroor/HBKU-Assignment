@@ -1,0 +1,22 @@
+digraph SinaToolsGraph {
+  rankdir=LR;
+  node [shape=box, style="rounded,filled"];
+  "token:زار" [label="زار", fillcolor="#DDEAF3"];
+  "qabas:202001433" [label="زَارَ1", fillcolor="#DDEAF3"];
+  "token:الباحث" [label="الباحث", fillcolor="#DDEAF3"];
+  "qabas:2021961000" [label="بَاحِثٌ", fillcolor="#DDEAF3"];
+  "token:محمد" [label="محمد", fillcolor="#DDEAF3"];
+  "qabas:202001457" [label="مُحَمَّدٌ", fillcolor="#DDEAF3"];
+  "token:جامعة" [label="جامعة", fillcolor="#DDEAF3"];
+  "qabas:202003829" [label="جَامِعَةٌ1", fillcolor="#DDEAF3"];
+  "token:بيرزيت" [label="بيرزيت", fillcolor="#DDEAF3"];
+  "qabas:0" [label="بيرزيت", fillcolor="#DDEAF3"];
+  "entity:mahmoud_darwish" [label="محمود درويش", fillcolor="#F7D9C4"];
+  "entity:palestine" [label="فلسطين", fillcolor="#F7D9C4"];
+  "token:زار" -> "qabas:202001433" [label="has_lemma"];
+  "token:الباحث" -> "qabas:2021961000" [label="has_lemma"];
+  "token:محمد" -> "qabas:202001457" [label="has_lemma"];
+  "token:جامعة" -> "qabas:202003829" [label="has_lemma"];
+  "token:بيرزيت" -> "qabas:0" [label="has_lemma"];
+  "entity:mahmoud_darwish" -> "entity:palestine" [label="birth_place"];
+}

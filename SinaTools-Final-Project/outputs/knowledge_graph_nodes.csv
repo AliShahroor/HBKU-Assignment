@@ -1,0 +1,13 @@
+id,label,type,qabas_id,pos,root
+token:زار,زار,token,,,
+qabas:202001433,زَارَ1,lemma,202001433,فعل,ز و ر
+token:الباحث,الباحث,token,,,
+qabas:2021961000,بَاحِثٌ,lemma,2021961000,صفة,ب ح ث
+token:محمد,محمد,token,,,
+qabas:202001457,مُحَمَّدٌ,lemma,202001457,صفة,ح م د
+token:جامعة,جامعة,token,,,
+qabas:202003829,جَامِعَةٌ1,lemma,202003829,اسم,ج م ع
+token:بيرزيت,بيرزيت,token,,,
+qabas:0,بيرزيت,lemma,0,,بيرزيت
+entity:mahmoud_darwish,محمود درويش,PERS,,,
+entity:palestine,فلسطين,GPE,,,

@@ -1,0 +1,176 @@
+{
+  "verified_groups": 8,
+  "total_groups": 8,
+  "total_size_gb": 9.85,
+  "groups": [
+    {
+      "model_group": "Morphology",
+      "verified": true,
+      "files": [
+        {
+          "path": "lemmas_dic.pickle",
+          "present": true,
+          "size_mb": 839.48,
+          "sha256_prefix": "cfb939ade9c2c347"
+        },
+        {
+          "path": "one_gram.pickle",
+          "present": true,
+          "size_mb": 25.25,
+          "sha256_prefix": "991b02ecf2438ffd"
+        },
+        {
+          "path": "two_grams.pickle",
+          "present": true,
+          "size_mb": 21.62,
+          "sha256_prefix": "169e50311dcfcd8e"
+        },
+        {
+          "path": "three_grams.pickle",
+          "present": true,
+          "size_mb": 5.83,
+          "sha256_prefix": "a40486eb37b23978"
+        },
+        {
+          "path": "four_grams.pickle",
+          "present": true,
+          "size_mb": 1.16,
+          "sha256_prefix": "55816311e1ae435a"
+        },
+        {
+          "path": "five_grams.pickle",
+          "present": true,
+          "size_mb": 0.41,
+          "sha256_prefix": "4933ee1248076a11"
+        }
+      ]
+    },
+    {
+      "model_group": "Wojood NER",
+      "verified": true,
+      "files": [
+        {
+          "path": "Wj27012000.tar/args.json",
+          "present": true,
+          "size_mb": 0.0,
+          "sha256_prefix": "3e10e2166a69f976"
+        },
+        {
+          "path": "Wj27012000.tar/tag_vocab.pkl",
+          "present": true,
+          "size_mb": 0.0,
+          "sha256_prefix": "230b3c5387168b0c"
+        },
+        {
+          "path": "Wj27012000.tar/checkpoints/checkpoint_5.pt",
+          "present": true,
+          "size_mb": 1543.54,
+          "sha256_prefix": "59b80c72b5c5be2e"
+        }
+      ]
+    },
+    {
+      "model_group": "AraBERT NER base",
+      "verified": true,
+      "files": [
+        {
+          "path": "bert-base-arabertv2/config.json",
+          "present": true,
+          "size_mb": 0.0,
+          "sha256_prefix": "206bb822488c75ff"
+        }
+      ]
+    },
+    {
+      "model_group": "WSD classifier",
+      "verified": true,
+      "files": [
+        {
+          "path": "bert-base-arabertv02_22_May_2021_00h_allglosses_unused01/config.json",
+          "present": true,
+          "size_mb": 0.0,
+          "sha256_prefix": "c19696a75f7e4d1a"
+        },
+        {
+          "path": "bert-base-arabertv02_22_May_2021_00h_allglosses_unused01/pytorch_model.bin",
+          "present": true,
+          "size_mb": 515.81,
+          "sha256_prefix": "2fa84e731c261772"
+        }
+      ]
+    },
+    {
+      "model_group": "Semantic relatedness",
+      "verified": true,
+      "files": [
+        {
+          "path": "bert-base-arabertv02/config.json",
+          "present": true,
+          "size_mb": 0.0,
+          "sha256_prefix": "206bb822488c75ff"
+        },
+        {
+          "path": "bert-base-arabertv02/pytorch_model.bin",
+          "present": true,
+          "size_mb": 518.31,
+          "sha256_prefix": "eac91bc3c317f362"
+        }
+      ]
+    },
+    {
+      "model_group": "Synonym graphs",
+      "verified": true,
+      "files": [
+        {
+          "path": "graph_l2.pkl",
+          "present": true,
+          "size_mb": 76.18,
+          "sha256_prefix": "58b258f5a1958093"
+        },
+        {
+          "path": "graph_l3.pkl",
+          "present": true,
+          "size_mb": 76.66,
+          "sha256_prefix": "164077cdc382aaa3"
+        }
+      ]
+    },
+    {
+      "model_group": "Relation extraction",
+      "verified": true,
+      "files": [
+        {
+          "path": "arabic-relation-extraction-model/config.json",
+          "present": true,
+          "size_mb": 0.0,
+          "sha256_prefix": "3abb70be0c0f7bb5"
+        },
+        {
+          "path": "arabic-relation-extraction-model/model.safetensors",
+          "present": true,
+          "size_mb": 621.22,
+          "sha256_prefix": "d70fb8de60f89fa2"
+        }
+      ]
+    },
+    {
+      "model_group": "Wojood flat NER comparison",
+      "verified": true,
+      "files": [
+        {
+          "path": "ArabicWojood-FlatNER/config.json",
+          "present": true,
+          "size_mb": 0.0,
+          "sha256_prefix": "a63f3ba11aac4066"
+        },
+        {
+          "path": "ArabicWojood-FlatNER/pytorch_model.bin",
+          "present": true,
+          "size_mb": 1543.28,
+          "sha256_prefix": "9e00f0183022f887"
+        }
+      ]
+    }
+  ],
+  "note": "Legacy event_relation_extractor is excluded because its upstream relation_model checkpoint is no longer distributed. The current relation_extraction model is verified."
+}

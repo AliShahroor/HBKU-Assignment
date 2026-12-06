@@ -1,0 +1,611 @@
+{
+  "experiment": "Konooz-inspired mini stress test",
+  "disclaimer": "20 instructor-oriented examples created for this project; not the official Konooz corpus or benchmark.",
+  "paper": "Hamad, Khalilia, and Jarrar (ACL 2025), Konooz: Multi-domain Multi-dialect Corpus for Named Entity Recognition",
+  "nested_sinatools": {
+    "model": "SinaTools Wojood nested NER",
+    "correct": 13,
+    "total": 33,
+    "mention_type_recall": 0.394,
+    "by_dialect": {
+      "MSA": {
+        "correct": 7,
+        "total": 18,
+        "recall": 0.389
+      },
+      "Palestinian": {
+        "correct": 6,
+        "total": 15,
+        "recall": 0.4
+      }
+    },
+    "by_domain": {
+      "Politics": {
+        "correct": 2,
+        "total": 4,
+        "recall": 0.5
+      },
+      "Economics": {
+        "correct": 2,
+        "total": 4,
+        "recall": 0.5
+      },
+      "Finance": {
+        "correct": 0,
+        "total": 3,
+        "recall": 0.0
+      },
+      "History": {
+        "correct": 3,
+        "total": 3,
+        "recall": 1.0
+      },
+      "Law": {
+        "correct": 2,
+        "total": 3,
+        "recall": 0.667
+      },
+      "Science": {
+        "correct": 0,
+        "total": 2,
+        "recall": 0.0
+      },
+      "Health": {
+        "correct": 2,
+        "total": 4,
+        "recall": 0.5
+      },
+      "Agriculture": {
+        "correct": 0,
+        "total": 2,
+        "recall": 0.0
+      },
+      "Art": {
+        "correct": 2,
+        "total": 4,
+        "recall": 0.5
+      },
+      "Sport": {
+        "correct": 0,
+        "total": 4,
+        "recall": 0.0
+      }
+    },
+    "details": [
+      {
+        "dialect": "MSA",
+        "domain": "Politics",
+        "phrase": "محمود عباس",
+        "expected_type": "PERS",
+        "correct": true
+      },
+      {
+        "dialect": "MSA",
+        "domain": "Politics",
+        "phrase": "رام الله",
+        "expected_type": "GPE",
+        "correct": false
+      },
+      {
+        "dialect": "MSA",
+        "domain": "Economics",
+        "phrase": "شركة الاتصالات الفلسطينية",
+        "expected_type": "ORG",
+        "correct": false
+      },
+      {
+        "dialect": "MSA",
+        "domain": "Economics",
+        "phrase": "نابلس",
+        "expected_type": "GPE",
+        "correct": true
+      },
+      {
+        "dialect": "MSA",
+        "domain": "Finance",
+        "phrase": "بنك فلسطين",
+        "expected_type": "ORG",
+        "correct": false
+      },
+      {
+        "dialect": "MSA",
+        "domain": "Finance",
+        "phrase": "بورصة فلسطين",
+        "expected_type": "ORG",
+        "correct": false
+      },
+      {
+        "dialect": "MSA",
+        "domain": "History",
+        "phrase": "صلاح الدين الأيوبي",
+        "expected_type": "PERS",
+        "correct": true
+      },
+      {
+        "dialect": "MSA",
+        "domain": "History",
+        "phrase": "تكريت",
+        "expected_type": "GPE",
+        "correct": true
+      },
+      {
+        "dialect": "MSA",
+        "domain": "Law",
+        "phrase": "المجلس التشريعي",
+        "expected_type": "ORG",
+        "correct": false
+      },
+      {
+        "dialect": "MSA",
+        "domain": "Law",
+        "phrase": "قانون العمل الفلسطيني",
+        "expected_type": "LAW",
+        "correct": true
+      },
+      {
+        "dialect": "MSA",
+        "domain": "Science",
+        "phrase": "جامعة بيرزيت",
+        "expected_type": "ORG",
+        "correct": false
+      },
+      {
+        "dialect": "MSA",
+        "domain": "Health",
+        "phrase": "مستشفى المقاصد",
+        "expected_type": "ORG",
+        "correct": false
+      },
+      {
+        "dialect": "MSA",
+        "domain": "Health",
+        "phrase": "القدس",
+        "expected_type": "GPE",
+        "correct": true
+      },
+      {
+        "dialect": "MSA",
+        "domain": "Agriculture",
+        "phrase": "وزارة الزراعة الفلسطينية",
+        "expected_type": "ORG",
+        "correct": false
+      },
+      {
+        "dialect": "MSA",
+        "domain": "Art",
+        "phrase": "محمود درويش",
+        "expected_type": "PERS",
+        "correct": true
+      },
+      {
+        "dialect": "MSA",
+        "domain": "Art",
+        "phrase": "رام الله",
+        "expected_type": "GPE",
+        "correct": false
+      },
+      {
+        "dialect": "MSA",
+        "domain": "Sport",
+        "phrase": "نادي شباب الخليل",
+        "expected_type": "ORG",
+        "correct": false
+      },
+      {
+        "dialect": "MSA",
+        "domain": "Sport",
+        "phrase": "نادي هلال القدس",
+        "expected_type": "ORG",
+        "correct": false
+      },
+      {
+        "dialect": "Palestinian",
+        "domain": "Politics",
+        "phrase": "محمود عباس",
+        "expected_type": "PERS",
+        "correct": true
+      },
+      {
+        "dialect": "Palestinian",
+        "domain": "Politics",
+        "phrase": "رام الله",
+        "expected_type": "GPE",
+        "correct": false
+      },
+      {
+        "dialect": "Palestinian",
+        "domain": "Economics",
+        "phrase": "شركة جوال",
+        "expected_type": "ORG",
+        "correct": false
+      },
+      {
+        "dialect": "Palestinian",
+        "domain": "Economics",
+        "phrase": "نابلس",
+        "expected_type": "GPE",
+        "correct": true
+      },
+      {
+        "dialect": "Palestinian",
+        "domain": "Finance",
+        "phrase": "بنك فلسطين",
+        "expected_type": "ORG",
+        "correct": false
+      },
+      {
+        "dialect": "Palestinian",
+        "domain": "History",
+        "phrase": "صلاح الدين الأيوبي",
+        "expected_type": "PERS",
+        "correct": true
+      },
+      {
+        "dialect": "Palestinian",
+        "domain": "Law",
+        "phrase": "قانون العمل الفلسطيني",
+        "expected_type": "LAW",
+        "correct": true
+      },
+      {
+        "dialect": "Palestinian",
+        "domain": "Science",
+        "phrase": "جامعة بيرزيت",
+        "expected_type": "ORG",
+        "correct": false
+      },
+      {
+        "dialect": "Palestinian",
+        "domain": "Health",
+        "phrase": "أحمد",
+        "expected_type": "PERS",
+        "correct": true
+      },
+      {
+        "dialect": "Palestinian",
+        "domain": "Health",
+        "phrase": "مستشفى المقاصد",
+        "expected_type": "ORG",
+        "correct": false
+      },
+      {
+        "dialect": "Palestinian",
+        "domain": "Agriculture",
+        "phrase": "وزارة الزراعة",
+        "expected_type": "ORG",
+        "correct": false
+      },
+      {
+        "dialect": "Palestinian",
+        "domain": "Art",
+        "phrase": "محمد عساف",
+        "expected_type": "PERS",
+        "correct": false
+      },
+      {
+        "dialect": "Palestinian",
+        "domain": "Art",
+        "phrase": "مهرجان رام الله",
+        "expected_type": "EVENT",
+        "correct": true
+      },
+      {
+        "dialect": "Palestinian",
+        "domain": "Sport",
+        "phrase": "نادي شباب الخليل",
+        "expected_type": "ORG",
+        "correct": false
+      },
+      {
+        "dialect": "Palestinian",
+        "domain": "Sport",
+        "phrase": "نادي هلال القدس",
+        "expected_type": "ORG",
+        "correct": false
+      }
+    ]
+  },
+  "flat_sinalab": {
+    "model": "SinaLab Wojood flat NER",
+    "correct": 30,
+    "total": 33,
+    "mention_type_recall": 0.909,
+    "by_dialect": {
+      "MSA": {
+        "correct": 17,
+        "total": 18,
+        "recall": 0.944
+      },
+      "Palestinian": {
+        "correct": 13,
+        "total": 15,
+        "recall": 0.867
+      }
+    },
+    "by_domain": {
+      "Politics": {
+        "correct": 4,
+        "total": 4,
+        "recall": 1.0
+      },
+      "Economics": {
+        "correct": 4,
+        "total": 4,
+        "recall": 1.0
+      },
+      "Finance": {
+        "correct": 3,
+        "total": 3,
+        "recall": 1.0
+      },
+      "History": {
+        "correct": 3,
+        "total": 3,
+        "recall": 1.0
+      },
+      "Law": {
+        "correct": 2,
+        "total": 3,
+        "recall": 0.667
+      },
+      "Science": {
+        "correct": 2,
+        "total": 2,
+        "recall": 1.0
+      },
+      "Health": {
+        "correct": 3,
+        "total": 4,
+        "recall": 0.75
+      },
+      "Agriculture": {
+        "correct": 2,
+        "total": 2,
+        "recall": 1.0
+      },
+      "Art": {
+        "correct": 3,
+        "total": 4,
+        "recall": 0.75
+      },
+      "Sport": {
+        "correct": 4,
+        "total": 4,
+        "recall": 1.0
+      }
+    },
+    "details": [
+      {
+        "dialect": "MSA",
+        "domain": "Politics",
+        "phrase": "محمود عباس",
+        "expected_type": "PERS",
+        "correct": true
+      },
+      {
+        "dialect": "MSA",
+        "domain": "Politics",
+        "phrase": "رام الله",
+        "expected_type": "GPE",
+        "correct": true
+      },
+      {
+        "dialect": "MSA",
+        "domain": "Economics",
+        "phrase": "شركة الاتصالات الفلسطينية",
+        "expected_type": "ORG",
+        "correct": true
+      },
+      {
+        "dialect": "MSA",
+        "domain": "Economics",
+        "phrase": "نابلس",
+        "expected_type": "GPE",
+        "correct": true
+      },
+      {
+        "dialect": "MSA",
+        "domain": "Finance",
+        "phrase": "بنك فلسطين",
+        "expected_type": "ORG",
+        "correct": true
+      },
+      {
+        "dialect": "MSA",
+        "domain": "Finance",
+        "phrase": "بورصة فلسطين",
+        "expected_type": "ORG",
+        "correct": true
+      },
+      {
+        "dialect": "MSA",
+        "domain": "History",
+        "phrase": "صلاح الدين الأيوبي",
+        "expected_type": "PERS",
+        "correct": true
+      },
+      {
+        "dialect": "MSA",
+        "domain": "History",
+        "phrase": "تكريت",
+        "expected_type": "GPE",
+        "correct": true
+      },
+      {
+        "dialect": "MSA",
+        "domain": "Law",
+        "phrase": "المجلس التشريعي",
+        "expected_type": "ORG",
+        "correct": true
+      },
+      {
+        "dialect": "MSA",
+        "domain": "Law",
+        "phrase": "قانون العمل الفلسطيني",
+        "expected_type": "LAW",
+        "correct": true
+      },
+      {
+        "dialect": "MSA",
+        "domain": "Science",
+        "phrase": "جامعة بيرزيت",
+        "expected_type": "ORG",
+        "correct": true
+      },
+      {
+        "dialect": "MSA",
+        "domain": "Health",
+        "phrase": "مستشفى المقاصد",
+        "expected_type": "ORG",
+        "correct": false
+      },
+      {
+        "dialect": "MSA",
+        "domain": "Health",
+        "phrase": "القدس",
+        "expected_type": "GPE",
+        "correct": true
+      },
+      {
+        "dialect": "MSA",
+        "domain": "Agriculture",
+        "phrase": "وزارة الزراعة الفلسطينية",
+        "expected_type": "ORG",
+        "correct": true
+      },
+      {
+        "dialect": "MSA",
+        "domain": "Art",
+        "phrase": "محمود درويش",
+        "expected_type": "PERS",
+        "correct": true
+      },
+      {
+        "dialect": "MSA",
+        "domain": "Art",
+        "phrase": "رام الله",
+        "expected_type": "GPE",
+        "correct": true
+      },
+      {
+        "dialect": "MSA",
+        "domain": "Sport",
+        "phrase": "نادي شباب الخليل",
+        "expected_type": "ORG",
+        "correct": true
+      },
+      {
+        "dialect": "MSA",
+        "domain": "Sport",
+        "phrase": "نادي هلال القدس",
+        "expected_type": "ORG",
+        "correct": true
+      },
+      {
+        "dialect": "Palestinian",
+        "domain": "Politics",
+        "phrase": "محمود عباس",
+        "expected_type": "PERS",
+        "correct": true
+      },
+      {
+        "dialect": "Palestinian",
+        "domain": "Politics",
+        "phrase": "رام الله",
+        "expected_type": "GPE",
+        "correct": true
+      },
+      {
+        "dialect": "Palestinian",
+        "domain": "Economics",
+        "phrase": "شركة جوال",
+        "expected_type": "ORG",
+        "correct": true
+      },
+      {
+        "dialect": "Palestinian",
+        "domain": "Economics",
+        "phrase": "نابلس",
+        "expected_type": "GPE",
+        "correct": true
+      },
+      {
+        "dialect": "Palestinian",
+        "domain": "Finance",
+        "phrase": "بنك فلسطين",
+        "expected_type": "ORG",
+        "correct": true
+      },
+      {
+        "dialect": "Palestinian",
+        "domain": "History",
+        "phrase": "صلاح الدين الأيوبي",
+        "expected_type": "PERS",
+        "correct": true
+      },
+      {
+        "dialect": "Palestinian",
+        "domain": "Law",
+        "phrase": "قانون العمل الفلسطيني",
+        "expected_type": "LAW",
+        "correct": false
+      },
+      {
+        "dialect": "Palestinian",
+        "domain": "Science",
+        "phrase": "جامعة بيرزيت",
+        "expected_type": "ORG",
+        "correct": true
+      },
+      {
+        "dialect": "Palestinian",
+        "domain": "Health",
+        "phrase": "أحمد",
+        "expected_type": "PERS",
+        "correct": true
+      },
+      {
+        "dialect": "Palestinian",
+        "domain": "Health",
+        "phrase": "مستشفى المقاصد",
+        "expected_type": "ORG",
+        "correct": true
+      },
+      {
+        "dialect": "Palestinian",
+        "domain": "Agriculture",
+        "phrase": "وزارة الزراعة",
+        "expected_type": "ORG",
+        "correct": true
+      },
+      {
+        "dialect": "Palestinian",
+        "domain": "Art",
+        "phrase": "محمد عساف",
+        "expected_type": "PERS",
+        "correct": false
+      },
+      {
+        "dialect": "Palestinian",
+        "domain": "Art",
+        "phrase": "مهرجان رام الله",
+        "expected_type": "EVENT",
+        "correct": true
+      },
+      {
+        "dialect": "Palestinian",
+        "domain": "Sport",
+        "phrase": "نادي شباب الخليل",
+        "expected_type": "ORG",
+        "correct": true
+      },
+      {
+        "dialect": "Palestinian",
+        "domain": "Sport",
+        "phrase": "نادي هلال القدس",
+        "expected_type": "ORG",
+        "correct": true
+      }
+    ]
+  }
+}

@@ -1,0 +1,561 @@
+{
+  "tested": 26,
+  "unavailable_upstream": 1,
+  "total_documented": 27,
+  "coverage": [
+    {
+      "category": "Preprocessing",
+      "capability": "Arabic normalization",
+      "function": "arStrip",
+      "status": "tested",
+      "example_output": "ان ArabicNLP واللغة العربية مهمان في"
+    },
+    {
+      "category": "Preprocessing",
+      "capability": "Punctuation removal",
+      "function": "remove_punctuation",
+      "status": "tested",
+      "example_output": "إِنَّ ArabicNLP واللُّغَةَ العربيةَ مهمّان في 22"
+    },
+    {
+      "category": "Preprocessing",
+      "capability": "Latin removal",
+      "function": "remove_latin",
+      "status": "tested",
+      "example_output": "إِنَّ   واللُّغَةَ العربيةَ مهمّان في 2026!"
+    },
+    {
+      "category": "Preprocessing",
+      "capability": "Buckwalter transliteration",
+      "function": "perform_transliteration",
+      "status": "tested",
+      "example_output": {
+        "arabic": "مُحَمَّد",
+        "buckwalter": "muHam~ad",
+        "round_trip": "مُحَمَّد",
+        "all_mapped": true
+      }
+    },
+    {
+      "category": "Tokenization",
+      "capability": "Sentence tokenization",
+      "function": "sentence_tokenizer",
+      "status": "tested",
+      "example_output": [
+        "وصل محمد.",
+        "أين سارة؟",
+        "هي في القدس!"
+      ]
+    },
+    {
+      "category": "Tokenization",
+      "capability": "Word tokenization",
+      "function": "simple_word_tokenize",
+      "status": "tested",
+      "example_output": [
+        "وصل",
+        "محمد",
+        "."
+      ]
+    },
+    {
+      "category": "Similarity",
+      "capability": "Jaccard similarity",
+      "function": "get_jaccard_similarity",
+      "status": "tested",
+      "example_output": 0.5
+    },
+    {
+      "category": "Similarity",
+      "capability": "Set intersection",
+      "function": "get_intersection",
+      "status": "tested",
+      "example_output": [
+        "العربية",
+        "اللغة"
+      ]
+    },
+    {
+      "category": "Similarity",
+      "capability": "Set union",
+      "function": "get_union",
+      "status": "tested",
+      "example_output": [
+        "العربية",
+        "اللغة",
+        "بيرزيت",
+        "فلسطين"
+      ]
+    },
+    {
+      "category": "Diacritics",
+      "capability": "Diacritic implication",
+      "function": "Implication",
+      "status": "tested",
+      "example_output": {
+        "verdict": "Incompatible",
+        "direction": -2,
+        "distance": 1000
+      }
+    },
+    {
+      "category": "Corpus cleaning",
+      "capability": "Duplicate similarity",
+      "function": "calculateCosineSimilarity",
+      "status": "tested",
+      "example_output": 0.8944271909999159
+    },
+    {
+      "category": "Corpus cleaning",
+      "capability": "Length validation",
+      "function": "validator",
+      "status": "tested",
+      "example_output": "Valid"
+    },
+    {
+      "category": "Corpus processing",
+      "capability": "Directory corpus tokenization",
+      "function": "corpus_tokenizer",
+      "status": "tested",
+      "example_output": {
+        "rows": 68,
+        "file": "coverage_tokenized_corpus.csv"
+      }
+    },
+    {
+      "category": "Morphology",
+      "capability": "lemmatization",
+      "function": "analyze(task='lemmatization')",
+      "status": "tested",
+      "example_output": [
+        {
+          "token": "ذهب",
+          "lemma": "ذَهَبَ | ذَهَبَ إلى | ذَهَبَ ب | ذَهَبَ على | ذَهَبَ عن | ذَهَبَ في",
+          "lemma_id": 202001617,
+          "frequency": 349890
+        },
+        {
+          "token": "الطالب",
+          "lemma": "طَالِبٌ",
+          "lemma_id": 202001921,
+          "frequency": 540148
+        },
+        {
+          "token": "إلى",
+          "lemma": "إِلَى",
+          "lemma_id": 202000856,
+          "frequency": 20215999
+        },
+        {
+          "token": "جامعة",
+          "lemma": "جَامِعَةٌ1",
+          "lemma_id": 202003829,
+          "frequency": 929061
+        },
+        {
+          "token": "بيرزيت",
+          "lemma": "بيرزيت",
+          "lemma_id": 0,
+          "frequency": 0
+        }
+      ]
+    },
+    {
+      "category": "Morphology",
+      "capability": "pos",
+      "function": "analyze(task='pos')",
+      "status": "tested",
+      "example_output": [
+        {
+          "token": "ذهب",
+          "pos": "فعل",
+          "frequency": 349890
+        },
+        {
+          "token": "الطالب",
+          "pos": "صفة",
+          "frequency": 540148
+        },
+        {
+          "token": "إلى",
+          "pos": "حرف جر",
+          "frequency": 20215999
+        },
+        {
+          "token": "جامعة",
+          "pos": "اسم",
+          "frequency": 929061
+        },
+        {
+          "token": "بيرزيت",
+          "pos": "",
+          "frequency": 0
+        }
+      ]
+    },
+    {
+      "category": "Morphology",
+      "capability": "root",
+      "function": "analyze(task='root')",
+      "status": "tested",
+      "example_output": [
+        {
+          "token": "ذهب",
+          "root": "ذ ه ب",
+          "frequency": 349890
+        },
+        {
+          "token": "الطالب",
+          "root": "ط ل ب",
+          "frequency": 540148
+        },
+        {
+          "token": "إلى",
+          "root": "إ ل ى",
+          "frequency": 20215999
+        },
+        {
+          "token": "جامعة",
+          "root": "ج م ع",
+          "frequency": 929061
+        },
+        {
+          "token": "بيرزيت",
+          "root": "بيرزيت",
+          "frequency": 0
+        }
+      ]
+    },
+    {
+      "category": "Morphology",
+      "capability": "full",
+      "function": "analyze(task='full')",
+      "status": "tested",
+      "example_output": [
+        {
+          "token": "ذهب",
+          "lemma": "ذَهَبَ | ذَهَبَ إلى | ذَهَبَ ب | ذَهَبَ على | ذَهَبَ عن | ذَهَبَ في",
+          "lemma_id": 202001617,
+          "root": "ذ ه ب",
+          "pos": "فعل",
+          "frequency": 349890
+        },
+        {
+          "token": "الطالب",
+          "lemma": "طَالِبٌ",
+          "lemma_id": 202001921,
+          "root": "ط ل ب",
+          "pos": "صفة",
+          "frequency": 540148
+        },
+        {
+          "token": "إلى",
+          "lemma": "إِلَى",
+          "lemma_id": 202000856,
+          "root": "إ ل ى",
+          "pos": "حرف جر",
+          "frequency": 20215999
+        },
+        {
+          "token": "جامعة",
+          "lemma": "جَامِعَةٌ1",
+          "lemma_id": 202003829,
+          "root": "ج م ع",
+          "pos": "اسم",
+          "frequency": 929061
+        },
+        {
+          "token": "بيرزيت",
+          "lemma": "بيرزيت",
+          "lemma_id": 0,
+          "root": "بيرزيت",
+          "pos": "",
+          "frequency": 0
+        }
+      ]
+    },
+    {
+      "category": "Morphology",
+      "capability": "All candidate analyses",
+      "function": "analyze(flag='*')",
+      "status": "tested",
+      "example_output": [
+        {
+          "token": "كتب",
+          "lemma": "كِتَابٌ",
+          "lemma_id": 202003836,
+          "root": "ك ت ب",
+          "pos": "اسم",
+          "frequency": 725403
+        },
+        {
+          "token": "كتب",
+          "lemma": "كَتَبَ | كَتَبَ إلى | كَتَبَ في | كَتَبَ ل",
+          "lemma_id": 202000003,
+          "root": "ك ت ب",
+          "pos": "فعل",
+          "frequency": 498076
+        }
+      ]
+    },
+    {
+      "category": "Morphology",
+      "capability": "Multiword lemma",
+      "function": "ALMA_multi_word",
+      "status": "tested",
+      "example_output": [
+        {
+          "multi_word_lemma": "طول الانعطاف",
+          "undiac_multi_word_lemma": "طول الانعطاف",
+          "POS": 1,
+          "ids": [
+            "{\"concept_id\": \"5\", \"resource_id\": \"1\", \"resource_name\": \"معجم الهيدرولوجيا\", \"gloss\": \"المسافة على طول النهر بين النقط المتماثلة على الحدود الخارجية لمنعطفات كاملة\"}"
+          ]
+        }
+      ]
+    },
+    {
+      "category": "Named entities",
+      "capability": "Nested NER",
+      "function": "extract(..., 'nested')",
+      "status": "tested",
+      "example_output": [
+        {
+          "token": "زار",
+          "tags": "O"
+        },
+        {
+          "token": "محمود",
+          "tags": "B-PERS"
+        },
+        {
+          "token": "عباس",
+          "tags": "I-PERS"
+        },
+        {
+          "token": "جامعة",
+          "tags": "I-NORP"
+        },
+        {
+          "token": "بيرزيت",
+          "tags": "B-LOC"
+        },
+        {
+          "token": "في",
+          "tags": "O"
+        },
+        {
+          "token": "فلسطين",
+          "tags": "B-GPE"
+        },
+        {
+          "token": "يوم",
+          "tags": "B-NORP"
+        },
+        {
+          "token": "الاثنين",
+          "tags": "B-DATE"
+        }
+      ]
+    },
+    {
+      "category": "Named entities",
+      "capability": "Flat NER",
+      "function": "extract(..., 'flat')",
+      "status": "tested",
+      "example_output": [
+        {
+          "token": "زار",
+          "tags": "O"
+        },
+        {
+          "token": "محمود",
+          "tags": "B-PERS"
+        },
+        {
+          "token": "عباس",
+          "tags": "I-PERS"
+        },
+        {
+          "token": "جامعة",
+          "tags": "I-NORP"
+        },
+        {
+          "token": "بيرزيت",
+          "tags": "B-LOC"
+        },
+        {
+          "token": "في",
+          "tags": "O"
+        },
+        {
+          "token": "فلسطين",
+          "tags": "B-GPE"
+        },
+        {
+          "token": "يوم",
+          "tags": "B-NORP"
+        },
+        {
+          "token": "الاثنين",
+          "tags": "B-DATE"
+        }
+      ]
+    },
+    {
+      "category": "Named entities",
+      "capability": "Corpus NER export",
+      "function": "corpus_entity_extractor",
+      "status": "tested",
+      "example_output": {
+        "file": "coverage_corpus_ner.csv",
+        "rows": 9
+      }
+    },
+    {
+      "category": "Lexical semantics",
+      "capability": "Word-sense disambiguation",
+      "function": "disambiguate",
+      "status": "tested",
+      "example_output": {
+        "sentence": "تمشيت بين الجداول والأنهار",
+        "senses": [
+          {
+            "concept_id": "303051637",
+            "word": "تمشيت",
+            "lemma": "مَشَى | مَشَى ب"
+          },
+          {
+            "concept_id": "303005473",
+            "word": "بين",
+            "lemma": "بَيْنَ"
+          },
+          {
+            "concept_id": "303007335",
+            "word": "الجداول",
+            "lemma": "جَدْوَلٌ"
+          },
+          {
+            "concept_id": "303056588",
+            "word": "والأنهار",
+            "lemma": "نَهْرٌ"
+          }
+        ]
+      }
+    },
+    {
+      "category": "Lexical semantics",
+      "capability": "Synonym extension and evaluation",
+      "function": "extend/evaluate_synonyms",
+      "status": "tested",
+      "example_output": {
+        "input": "سعيد|فرح",
+        "extended_top_10": [
+          [
+            "مفرح",
+            0.6071428571428571
+          ],
+          [
+            "مسرور",
+            0.6071428571428571
+          ],
+          [
+            "مرح",
+            0.6071428571428571
+          ],
+          [
+            "مبهج",
+            0.6071428571428571
+          ],
+          [
+            "مبتهج",
+            0.6071428571428571
+          ],
+          [
+            "جذل",
+            0.6071428571428571
+          ],
+          [
+            "بهيج",
+            0.6071428571428571
+          ],
+          [
+            "joyful",
+            0.6071428571428571
+          ],
+          [
+            "happy",
+            0.6071428571428571
+          ],
+          [
+            "هلل",
+            0.30357142857142855
+          ]
+        ],
+        "evaluation": [
+          [
+            "سعيد",
+            0.6085106382978723
+          ],
+          [
+            "فرح",
+            0.6061538461538462
+          ]
+        ]
+      }
+    },
+    {
+      "category": "Semantic model",
+      "capability": "Sentence relatedness",
+      "function": "get_similarity_score",
+      "status": "tested",
+      "example_output": {
+        "sentence_1": "تدور الأرض حول الشمس بسرعة كبيرة",
+        "sentence_2": "تتحرك الأرض في مدارها حول الشمس",
+        "score": 0.9381624460220337
+      }
+    },
+    {
+      "category": "Information extraction",
+      "capability": "Current relation extraction",
+      "function": "relation_extraction",
+      "status": "tested",
+      "example_output": {
+        "sentence": "ولد الشاعر محمود درويش في فلسطين",
+        "relations": [
+          [
+            "الشاعر",
+            "located_in",
+            "فلسطين",
+            0.9848904013633728
+          ],
+          [
+            "محمود درويش",
+            "birth_place",
+            "فلسطين",
+            0.9702557325363159
+          ],
+          [
+            "محمود درويش",
+            "president_of",
+            "فلسطين",
+            0.9750605821609497
+          ],
+          [
+            "محمود درويش",
+            "lives_in",
+            "فلسطين",
+            0.9811528921127319
+          ]
+        ]
+      }
+    },
+    {
+      "category": "Information extraction",
+      "capability": "Legacy event-argument relation extraction",
+      "function": "event_argument_relation_extraction",
+      "status": "unavailable_upstream",
+      "example_output": "Upstream relation_model checkpoint is no longer distributed."
+    }
+  ]
+}

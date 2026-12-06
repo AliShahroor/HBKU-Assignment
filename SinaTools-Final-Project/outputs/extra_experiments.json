@@ -1,0 +1,40 @@
+{
+  "runtime": {
+    "python": "3.11.0",
+    "torch": "2.5.1",
+    "accelerator_available": "cpu"
+  },
+  "semantic_contrast": [
+    {
+      "label": "same_topic",
+      "score": 0.9698,
+      "seconds": 0.148
+    },
+    {
+      "label": "related_topic",
+      "score": 0.9149,
+      "seconds": 0.102
+    },
+    {
+      "label": "different_topic",
+      "score": 0.7293,
+      "seconds": 0.099
+    }
+  ],
+  "semantic_expected_order": true,
+  "morphology_coverage": {
+    "tokens": 10,
+    "tokens_with_qabas_id": 9,
+    "coverage": 0.9
+  },
+  "ner_sanity": {
+    "person_detected": true,
+    "place_detected": true,
+    "date_detected": true
+  },
+  "relation_sanity": {
+    "intended_birth_place_found": true,
+    "number_of_hypotheses": 4,
+    "human_review_required": true
+  }
+}

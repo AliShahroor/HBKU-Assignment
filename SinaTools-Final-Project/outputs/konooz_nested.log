@@ -1,0 +1,978 @@
+[
+  {
+    "dialect": "MSA",
+    "domain": "Politics",
+    "text": "اجتمع الرئيس محمود عباس في رام الله.",
+    "entities": [
+      [
+        "محمود عباس",
+        "PERS"
+      ],
+      [
+        "رام الله",
+        "GPE"
+      ]
+    ],
+    "predictions": [
+      {
+        "token": "اجتمع",
+        "tags": "O"
+      },
+      {
+        "token": "الرئيس",
+        "tags": "B-FAC"
+      },
+      {
+        "token": "محمود",
+        "tags": "B-PERS"
+      },
+      {
+        "token": "عباس",
+        "tags": "I-PERS"
+      },
+      {
+        "token": "في",
+        "tags": "O"
+      },
+      {
+        "token": "رام",
+        "tags": "B-GPE"
+      },
+      {
+        "token": "الله",
+        "tags": "I-OCC"
+      },
+      {
+        "token": ".",
+        "tags": "O"
+      }
+    ]
+  },
+  {
+    "dialect": "MSA",
+    "domain": "Economics",
+    "text": "افتتحت شركة الاتصالات الفلسطينية فرعا في نابلس.",
+    "entities": [
+      [
+        "شركة الاتصالات الفلسطينية",
+        "ORG"
+      ],
+      [
+        "نابلس",
+        "GPE"
+      ]
+    ],
+    "predictions": [
+      {
+        "token": "افتتحت",
+        "tags": "O"
+      },
+      {
+        "token": "شركة",
+        "tags": "I-NORP"
+      },
+      {
+        "token": "الاتصالات",
+        "tags": "B-LOC"
+      },
+      {
+        "token": "الفلسطينية",
+        "tags": "B-LOC"
+      },
+      {
+        "token": "فرعا",
+        "tags": "O"
+      },
+      {
+        "token": "في",
+        "tags": "O"
+      },
+      {
+        "token": "نابلس",
+        "tags": "B-GPE"
+      },
+      {
+        "token": ".",
+        "tags": "O"
+      }
+    ]
+  },
+  {
+    "dialect": "MSA",
+    "domain": "Finance",
+    "text": "أعلن بنك فلسطين أرباحه في بورصة فلسطين.",
+    "entities": [
+      [
+        "بنك فلسطين",
+        "ORG"
+      ],
+      [
+        "بورصة فلسطين",
+        "ORG"
+      ]
+    ],
+    "predictions": [
+      {
+        "token": "أعلن",
+        "tags": "O"
+      },
+      {
+        "token": "بنك",
+        "tags": "I-NORP"
+      },
+      {
+        "token": "فلسطين",
+        "tags": "B-LOC"
+      },
+      {
+        "token": "أرباحه",
+        "tags": "O"
+      },
+      {
+        "token": "في",
+        "tags": "O"
+      },
+      {
+        "token": "بورصة",
+        "tags": "I-NORP"
+      },
+      {
+        "token": "فلسطين",
+        "tags": "B-LOC"
+      },
+      {
+        "token": ".",
+        "tags": "O"
+      }
+    ]
+  },
+  {
+    "dialect": "MSA",
+    "domain": "History",
+    "text": "ولد صلاح الدين الأيوبي في تكريت.",
+    "entities": [
+      [
+        "صلاح الدين الأيوبي",
+        "PERS"
+      ],
+      [
+        "تكريت",
+        "GPE"
+      ]
+    ],
+    "predictions": [
+      {
+        "token": "ولد",
+        "tags": "O"
+      },
+      {
+        "token": "صلاح",
+        "tags": "B-PERS"
+      },
+      {
+        "token": "الدين",
+        "tags": "I-PERS"
+      },
+      {
+        "token": "الأيوبي",
+        "tags": "I-PERS"
+      },
+      {
+        "token": "في",
+        "tags": "O"
+      },
+      {
+        "token": "تكريت",
+        "tags": "B-GPE"
+      },
+      {
+        "token": ".",
+        "tags": "O"
+      }
+    ]
+  },
+  {
+    "dialect": "MSA",
+    "domain": "Law",
+    "text": "أقر المجلس التشريعي قانون العمل الفلسطيني.",
+    "entities": [
+      [
+        "المجلس التشريعي",
+        "ORG"
+      ],
+      [
+        "قانون العمل الفلسطيني",
+        "LAW"
+      ]
+    ],
+    "predictions": [
+      {
+        "token": "أقر",
+        "tags": "O"
+      },
+      {
+        "token": "المجلس",
+        "tags": "I-NORP"
+      },
+      {
+        "token": "التشريعي",
+        "tags": "B-LOC"
+      },
+      {
+        "token": "قانون",
+        "tags": "B-LAW"
+      },
+      {
+        "token": "العمل",
+        "tags": "I-LAW"
+      },
+      {
+        "token": "الفلسطيني",
+        "tags": "I-LAW"
+      },
+      {
+        "token": ".",
+        "tags": "O"
+      }
+    ]
+  },
+  {
+    "dialect": "MSA",
+    "domain": "Science",
+    "text": "نشر باحثون من جامعة بيرزيت دراسة عن الفضاء.",
+    "entities": [
+      [
+        "جامعة بيرزيت",
+        "ORG"
+      ]
+    ],
+    "predictions": [
+      {
+        "token": "نشر",
+        "tags": "O"
+      },
+      {
+        "token": "باحثون",
+        "tags": "O"
+      },
+      {
+        "token": "من",
+        "tags": "O"
+      },
+      {
+        "token": "جامعة",
+        "tags": "I-NORP"
+      },
+      {
+        "token": "بيرزيت",
+        "tags": "B-LOC"
+      },
+      {
+        "token": "دراسة",
+        "tags": "O"
+      },
+      {
+        "token": "عن",
+        "tags": "O"
+      },
+      {
+        "token": "الفضاء",
+        "tags": "O"
+      },
+      {
+        "token": ".",
+        "tags": "O"
+      }
+    ]
+  },
+  {
+    "dialect": "MSA",
+    "domain": "Health",
+    "text": "افتتح مستشفى المقاصد قسما جديدا في القدس.",
+    "entities": [
+      [
+        "مستشفى المقاصد",
+        "ORG"
+      ],
+      [
+        "القدس",
+        "GPE"
+      ]
+    ],
+    "predictions": [
+      {
+        "token": "افتتح",
+        "tags": "O"
+      },
+      {
+        "token": "مستشفى",
+        "tags": "I-NORP"
+      },
+      {
+        "token": "المقاصد",
+        "tags": "B-LOC"
+      },
+      {
+        "token": "قسما",
+        "tags": "O"
+      },
+      {
+        "token": "جديدا",
+        "tags": "O"
+      },
+      {
+        "token": "في",
+        "tags": "O"
+      },
+      {
+        "token": "القدس",
+        "tags": "B-GPE"
+      },
+      {
+        "token": ".",
+        "tags": "O"
+      }
+    ]
+  },
+  {
+    "dialect": "MSA",
+    "domain": "Agriculture",
+    "text": "أعلنت وزارة الزراعة الفلسطينية بدء موسم الزيتون.",
+    "entities": [
+      [
+        "وزارة الزراعة الفلسطينية",
+        "ORG"
+      ]
+    ],
+    "predictions": [
+      {
+        "token": "أعلنت",
+        "tags": "O"
+      },
+      {
+        "token": "وزارة",
+        "tags": "I-NORP"
+      },
+      {
+        "token": "الزراعة",
+        "tags": "B-LOC"
+      },
+      {
+        "token": "الفلسطينية",
+        "tags": "B-LOC"
+      },
+      {
+        "token": "بدء",
+        "tags": "O"
+      },
+      {
+        "token": "موسم",
+        "tags": "O"
+      },
+      {
+        "token": "الزيتون",
+        "tags": "O"
+      },
+      {
+        "token": ".",
+        "tags": "O"
+      }
+    ]
+  },
+  {
+    "dialect": "MSA",
+    "domain": "Art",
+    "text": "قرأ الشاعر محمود درويش قصيدته في رام الله.",
+    "entities": [
+      [
+        "محمود درويش",
+        "PERS"
+      ],
+      [
+        "رام الله",
+        "GPE"
+      ]
+    ],
+    "predictions": [
+      {
+        "token": "قرأ",
+        "tags": "O"
+      },
+      {
+        "token": "الشاعر",
+        "tags": "B-FAC"
+      },
+      {
+        "token": "محمود",
+        "tags": "B-PERS"
+      },
+      {
+        "token": "درويش",
+        "tags": "I-PERS"
+      },
+      {
+        "token": "قصيدته",
+        "tags": "O"
+      },
+      {
+        "token": "في",
+        "tags": "O"
+      },
+      {
+        "token": "رام",
+        "tags": "B-GPE"
+      },
+      {
+        "token": "الله",
+        "tags": "I-OCC"
+      },
+      {
+        "token": ".",
+        "tags": "O"
+      }
+    ]
+  },
+  {
+    "dialect": "MSA",
+    "domain": "Sport",
+    "text": "فاز نادي شباب الخليل على نادي هلال القدس.",
+    "entities": [
+      [
+        "نادي شباب الخليل",
+        "ORG"
+      ],
+      [
+        "نادي هلال القدس",
+        "ORG"
+      ]
+    ],
+    "predictions": [
+      {
+        "token": "فاز",
+        "tags": "O"
+      },
+      {
+        "token": "نادي",
+        "tags": "I-NORP"
+      },
+      {
+        "token": "شباب",
+        "tags": "B-LOC"
+      },
+      {
+        "token": "الخليل",
+        "tags": "B-LOC"
+      },
+      {
+        "token": "على",
+        "tags": "O"
+      },
+      {
+        "token": "نادي",
+        "tags": "I-NORP"
+      },
+      {
+        "token": "هلال",
+        "tags": "B-LOC"
+      },
+      {
+        "token": "القدس",
+        "tags": "B-LOC"
+      },
+      {
+        "token": ".",
+        "tags": "O"
+      }
+    ]
+  },
+  {
+    "dialect": "Palestinian",
+    "domain": "Politics",
+    "text": "محمود عباس حكى في رام الله عن الانتخابات.",
+    "entities": [
+      [
+        "محمود عباس",
+        "PERS"
+      ],
+      [
+        "رام الله",
+        "GPE"
+      ]
+    ],
+    "predictions": [
+      {
+        "token": "محمود",
+        "tags": "B-PERS"
+      },
+      {
+        "token": "عباس",
+        "tags": "I-PERS"
+      },
+      {
+        "token": "حكى",
+        "tags": "O"
+      },
+      {
+        "token": "في",
+        "tags": "O"
+      },
+      {
+        "token": "رام",
+        "tags": "B-GPE"
+      },
+      {
+        "token": "الله",
+        "tags": "I-OCC"
+      },
+      {
+        "token": "عن",
+        "tags": "O"
+      },
+      {
+        "token": "الانتخابات",
+        "tags": "B-EVENT"
+      },
+      {
+        "token": ".",
+        "tags": "O"
+      }
+    ]
+  },
+  {
+    "dialect": "Palestinian",
+    "domain": "Economics",
+    "text": "شركة جوال فتحت محل جديد في نابلس.",
+    "entities": [
+      [
+        "شركة جوال",
+        "ORG"
+      ],
+      [
+        "نابلس",
+        "GPE"
+      ]
+    ],
+    "predictions": [
+      {
+        "token": "شركة",
+        "tags": "I-NORP"
+      },
+      {
+        "token": "جوال",
+        "tags": "B-LOC"
+      },
+      {
+        "token": "فتحت",
+        "tags": "O"
+      },
+      {
+        "token": "محل",
+        "tags": "O"
+      },
+      {
+        "token": "جديد",
+        "tags": "O"
+      },
+      {
+        "token": "في",
+        "tags": "O"
+      },
+      {
+        "token": "نابلس",
+        "tags": "B-GPE"
+      },
+      {
+        "token": ".",
+        "tags": "O"
+      }
+    ]
+  },
+  {
+    "dialect": "Palestinian",
+    "domain": "Finance",
+    "text": "بنك فلسطين نزل تطبيق جديد للزبائن.",
+    "entities": [
+      [
+        "بنك فلسطين",
+        "ORG"
+      ]
+    ],
+    "predictions": [
+      {
+        "token": "بنك",
+        "tags": "I-NORP"
+      },
+      {
+        "token": "فلسطين",
+        "tags": "B-LOC"
+      },
+      {
+        "token": "نزل",
+        "tags": "O"
+      },
+      {
+        "token": "تطبيق",
+        "tags": "O"
+      },
+      {
+        "token": "جديد",
+        "tags": "O"
+      },
+      {
+        "token": "للزبائن",
+        "tags": "O"
+      },
+      {
+        "token": ".",
+        "tags": "O"
+      }
+    ]
+  },
+  {
+    "dialect": "Palestinian",
+    "domain": "History",
+    "text": "ستي كانت تحكيلنا عن صلاح الدين الأيوبي.",
+    "entities": [
+      [
+        "صلاح الدين الأيوبي",
+        "PERS"
+      ]
+    ],
+    "predictions": [
+      {
+        "token": "ستي",
+        "tags": "O"
+      },
+      {
+        "token": "كانت",
+        "tags": "O"
+      },
+      {
+        "token": "تحكيلنا",
+        "tags": "O"
+      },
+      {
+        "token": "عن",
+        "tags": "O"
+      },
+      {
+        "token": "صلاح",
+        "tags": "B-PERS"
+      },
+      {
+        "token": "الدين",
+        "tags": "I-PERS"
+      },
+      {
+        "token": "الأيوبي",
+        "tags": "I-PERS"
+      },
+      {
+        "token": ".",
+        "tags": "O"
+      }
+    ]
+  },
+  {
+    "dialect": "Palestinian",
+    "domain": "Law",
+    "text": "المحامي حكى إن قانون العمل الفلسطيني لازم يتطبق.",
+    "entities": [
+      [
+        "قانون العمل الفلسطيني",
+        "LAW"
+      ]
+    ],
+    "predictions": [
+      {
+        "token": "المحامي",
+        "tags": "B-FAC"
+      },
+      {
+        "token": "حكى",
+        "tags": "O"
+      },
+      {
+        "token": "إن",
+        "tags": "O"
+      },
+      {
+        "token": "قانون",
+        "tags": "B-LAW"
+      },
+      {
+        "token": "العمل",
+        "tags": "I-LAW"
+      },
+      {
+        "token": "الفلسطيني",
+        "tags": "I-LAW"
+      },
+      {
+        "token": "لازم",
+        "tags": "O"
+      },
+      {
+        "token": "يتطبق",
+        "tags": "O"
+      },
+      {
+        "token": ".",
+        "tags": "O"
+      }
+    ]
+  },
+  {
+    "dialect": "Palestinian",
+    "domain": "Science",
+    "text": "طلاب جامعة بيرزيت عملوا تجربة عن الطاقة الشمسية.",
+    "entities": [
+      [
+        "جامعة بيرزيت",
+        "ORG"
+      ]
+    ],
+    "predictions": [
+      {
+        "token": "طلاب",
+        "tags": "I-GPE"
+      },
+      {
+        "token": "جامعة",
+        "tags": "I-NORP"
+      },
+      {
+        "token": "بيرزيت",
+        "tags": "B-LOC"
+      },
+      {
+        "token": "عملوا",
+        "tags": "O"
+      },
+      {
+        "token": "تجربة",
+        "tags": "O"
+      },
+      {
+        "token": "عن",
+        "tags": "O"
+      },
+      {
+        "token": "الطاقة",
+        "tags": "O"
+      },
+      {
+        "token": "الشمسية",
+        "tags": "O"
+      },
+      {
+        "token": ".",
+        "tags": "O"
+      }
+    ]
+  },
+  {
+    "dialect": "Palestinian",
+    "domain": "Health",
+    "text": "الدكتور أحمد اشتغل اليوم في مستشفى المقاصد.",
+    "entities": [
+      [
+        "أحمد",
+        "PERS"
+      ],
+      [
+        "مستشفى المقاصد",
+        "ORG"
+      ]
+    ],
+    "predictions": [
+      {
+        "token": "الدكتور",
+        "tags": "B-FAC"
+      },
+      {
+        "token": "أحمد",
+        "tags": "B-PERS"
+      },
+      {
+        "token": "اشتغل",
+        "tags": "O"
+      },
+      {
+        "token": "اليوم",
+        "tags": "B-NORP"
+      },
+      {
+        "token": "في",
+        "tags": "O"
+      },
+      {
+        "token": "مستشفى",
+        "tags": "I-NORP"
+      },
+      {
+        "token": "المقاصد",
+        "tags": "B-LOC"
+      },
+      {
+        "token": ".",
+        "tags": "O"
+      }
+    ]
+  },
+  {
+    "dialect": "Palestinian",
+    "domain": "Agriculture",
+    "text": "وزارة الزراعة حكت للمزارعين عن موسم الزيتون.",
+    "entities": [
+      [
+        "وزارة الزراعة",
+        "ORG"
+      ]
+    ],
+    "predictions": [
+      {
+        "token": "وزارة",
+        "tags": "I-NORP"
+      },
+      {
+        "token": "الزراعة",
+        "tags": "B-LOC"
+      },
+      {
+        "token": "حكت",
+        "tags": "O"
+      },
+      {
+        "token": "للمزارعين",
+        "tags": "I-GPE"
+      },
+      {
+        "token": "عن",
+        "tags": "O"
+      },
+      {
+        "token": "موسم",
+        "tags": "O"
+      },
+      {
+        "token": "الزيتون",
+        "tags": "O"
+      },
+      {
+        "token": ".",
+        "tags": "O"
+      }
+    ]
+  },
+  {
+    "dialect": "Palestinian",
+    "domain": "Art",
+    "text": "سمعنا أغنية لمحمد عساف في مهرجان رام الله.",
+    "entities": [
+      [
+        "محمد عساف",
+        "PERS"
+      ],
+      [
+        "مهرجان رام الله",
+        "EVENT"
+      ]
+    ],
+    "predictions": [
+      {
+        "token": "سمعنا",
+        "tags": "O"
+      },
+      {
+        "token": "أغنية",
+        "tags": "O"
+      },
+      {
+        "token": "لمحمد",
+        "tags": "B-PERS"
+      },
+      {
+        "token": "عساف",
+        "tags": "I-PERS"
+      },
+      {
+        "token": "في",
+        "tags": "O"
+      },
+      {
+        "token": "مهرجان",
+        "tags": "B-EVENT"
+      },
+      {
+        "token": "رام",
+        "tags": "I-EVENT"
+      },
+      {
+        "token": "الله",
+        "tags": "I-EVENT"
+      },
+      {
+        "token": ".",
+        "tags": "O"
+      }
+    ]
+  },
+  {
+    "dialect": "Palestinian",
+    "domain": "Sport",
+    "text": "نادي شباب الخليل فاز بالمباراة على نادي هلال القدس.",
+    "entities": [
+      [
+        "نادي شباب الخليل",
+        "ORG"
+      ],
+      [
+        "نادي هلال القدس",
+        "ORG"
+      ]
+    ],
+    "predictions": [
+      {
+        "token": "نادي",
+        "tags": "I-NORP"
+      },
+      {
+        "token": "شباب",
+        "tags": "B-LOC"
+      },
+      {
+        "token": "الخليل",
+        "tags": "B-LOC"
+      },
+      {
+        "token": "فاز",
+        "tags": "O"
+      },
+      {
+        "token": "بالمباراة",
+        "tags": "O"
+      },
+      {
+        "token": "على",
+        "tags": "O"
+      },
+      {
+        "token": "نادي",
+        "tags": "I-NORP"
+      },
+      {
+        "token": "هلال",
+        "tags": "B-LOC"
+      },
+      {
+        "token": "القدس",
+        "tags": "B-LOC"
+      },
+      {
+        "token": ".",
+        "tags": "O"
+      }
+    ]
+  }
+]

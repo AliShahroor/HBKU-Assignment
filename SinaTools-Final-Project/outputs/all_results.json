@@ -1,0 +1,351 @@
+{
+  "utilities_and_diacritics": {
+    "status": "success",
+    "output": {
+      "sentences": [
+        "زار الباحث محمد الخطيب جامعة بيرزيت في فلسطين يوم الخامس عشر من مايو.",
+        "ناقش مع الطلبة مشروعاً عن معالجة اللغة العربية والذكاء الاصطناعي."
+      ],
+      "tokens": [
+        "ذهب",
+        "محمد",
+        "إلى",
+        "جامعة",
+        "بيرزيت",
+        "."
+      ],
+      "jaccard": 0.6666666666666666,
+      "diacritic_comparison": {
+        "verdict": "Incompatible",
+        "distance": 1000,
+        "conflicts": 4
+      },
+      "annotator_rows": 68
+    }
+  },
+  "morphology": {
+    "status": "success",
+    "output": [
+      {
+        "token": "زار",
+        "lemma": "زَارَ1",
+        "lemma_id": 202001433,
+        "root": "ز و ر",
+        "pos": "فعل",
+        "frequency": 330347
+      },
+      {
+        "token": "الباحث",
+        "lemma": "بَاحِثٌ",
+        "lemma_id": 2021961000,
+        "root": "ب ح ث",
+        "pos": "صفة",
+        "frequency": 187100
+      },
+      {
+        "token": "محمد",
+        "lemma": "مُحَمَّدٌ",
+        "lemma_id": 202001457,
+        "root": "ح م د",
+        "pos": "صفة",
+        "frequency": 1677870
+      },
+      {
+        "token": "جامعة",
+        "lemma": "جَامِعَةٌ1",
+        "lemma_id": 202003829,
+        "root": "ج م ع",
+        "pos": "اسم",
+        "frequency": 929061
+      },
+      {
+        "token": "بيرزيت",
+        "lemma": "بيرزيت",
+        "lemma_id": 0,
+        "root": "بيرزيت",
+        "pos": "",
+        "frequency": 0
+      },
+      {
+        "token": "وكتب",
+        "lemma": "كِتَابٌ",
+        "lemma_id": 202003836,
+        "root": "ك ت ب",
+        "pos": "اسم",
+        "frequency": 725403
+      },
+      {
+        "token": "تقريرا",
+        "lemma": "تَقْرِيرٌ",
+        "lemma_id": 202002082,
+        "root": "ق ر ر",
+        "pos": "اسم",
+        "frequency": 646955
+      },
+      {
+        "token": "عن",
+        "lemma": "عَنْ",
+        "lemma_id": 202001080,
+        "root": "ع ن",
+        "pos": "حرف جر",
+        "frequency": 10955819
+      },
+      {
+        "token": "اللغة",
+        "lemma": "لُغَةٌ",
+        "lemma_id": 202002717,
+        "root": "ل غ و",
+        "pos": "اسم",
+        "frequency": 680756
+      },
+      {
+        "token": "العربية",
+        "lemma": "عَرَبِيٌّ",
+        "lemma_id": 202001024,
+        "root": "ع ر ب",
+        "pos": "صفة",
+        "frequency": 3820076
+      }
+    ]
+  },
+  "named_entity_recognition": {
+    "status": "success",
+    "output": {
+      "sentence": "زار الباحث محمد الخطيب جامعة بيرزيت في فلسطين يوم الخامس عشر من مايو",
+      "nested": [
+        {
+          "token": "زار",
+          "tags": "O"
+        },
+        {
+          "token": "الباحث",
+          "tags": "B-FAC"
+        },
+        {
+          "token": "محمد",
+          "tags": "B-PERS"
+        },
+        {
+          "token": "الخطيب",
+          "tags": "I-PERS"
+        },
+        {
+          "token": "جامعة",
+          "tags": "I-NORP"
+        },
+        {
+          "token": "بيرزيت",
+          "tags": "B-LOC"
+        },
+        {
+          "token": "في",
+          "tags": "O"
+        },
+        {
+          "token": "فلسطين",
+          "tags": "B-GPE"
+        },
+        {
+          "token": "يوم",
+          "tags": "B-NORP"
+        },
+        {
+          "token": "الخامس",
+          "tags": "B-DATE"
+        },
+        {
+          "token": "عشر",
+          "tags": "B-DATE"
+        },
+        {
+          "token": "من",
+          "tags": "B-DATE"
+        },
+        {
+          "token": "مايو",
+          "tags": "B-DATE"
+        }
+      ],
+      "flat": [
+        {
+          "token": "زار",
+          "tags": "O"
+        },
+        {
+          "token": "الباحث",
+          "tags": "B-FAC"
+        },
+        {
+          "token": "محمد",
+          "tags": "B-PERS"
+        },
+        {
+          "token": "الخطيب",
+          "tags": "I-PERS"
+        },
+        {
+          "token": "جامعة",
+          "tags": "I-NORP"
+        },
+        {
+          "token": "بيرزيت",
+          "tags": "B-LOC"
+        },
+        {
+          "token": "في",
+          "tags": "O"
+        },
+        {
+          "token": "فلسطين",
+          "tags": "B-GPE"
+        },
+        {
+          "token": "يوم",
+          "tags": "B-NORP"
+        },
+        {
+          "token": "الخامس",
+          "tags": "B-DATE"
+        },
+        {
+          "token": "عشر",
+          "tags": "B-DATE"
+        },
+        {
+          "token": "من",
+          "tags": "B-DATE"
+        },
+        {
+          "token": "مايو",
+          "tags": "B-DATE"
+        }
+      ]
+    }
+  },
+  "synonyms": {
+    "status": "success",
+    "output": {
+      "input": "سعيد|فرح",
+      "extended_top_10": [
+        [
+          "مفرح",
+          0.6071428571428571
+        ],
+        [
+          "مسرور",
+          0.6071428571428571
+        ],
+        [
+          "مرح",
+          0.6071428571428571
+        ],
+        [
+          "مبهج",
+          0.6071428571428571
+        ],
+        [
+          "مبتهج",
+          0.6071428571428571
+        ],
+        [
+          "جذل",
+          0.6071428571428571
+        ],
+        [
+          "بهيج",
+          0.6071428571428571
+        ],
+        [
+          "joyful",
+          0.6071428571428571
+        ],
+        [
+          "happy",
+          0.6071428571428571
+        ],
+        [
+          "هلل",
+          0.30357142857142855
+        ]
+      ],
+      "evaluation": [
+        [
+          "سعيد",
+          0.6085106382978723
+        ],
+        [
+          "فرح",
+          0.6061538461538462
+        ]
+      ]
+    }
+  },
+  "semantic_relatedness": {
+    "status": "success",
+    "output": {
+      "sentence_1": "تدور الأرض حول الشمس بسرعة كبيرة",
+      "sentence_2": "تتحرك الأرض في مدارها حول الشمس",
+      "score": 0.9381624460220337
+    }
+  },
+  "relation_extraction": {
+    "status": "success",
+    "output": {
+      "sentence": "ولد الشاعر محمود درويش في فلسطين",
+      "relations": [
+        [
+          "الشاعر",
+          "located_in",
+          "فلسطين",
+          0.9848904013633728
+        ],
+        [
+          "محمود درويش",
+          "birth_place",
+          "فلسطين",
+          0.9702557325363159
+        ],
+        [
+          "محمود درويش",
+          "president_of",
+          "فلسطين",
+          0.9750605821609497
+        ],
+        [
+          "محمود درويش",
+          "lives_in",
+          "فلسطين",
+          0.9811528921127319
+        ]
+      ]
+    }
+  },
+  "word_sense_disambiguation": {
+    "status": "success",
+    "output": {
+      "sentence": "تمشيت بين الجداول والأنهار",
+      "senses": [
+        {
+          "concept_id": "303051637",
+          "word": "تمشيت",
+          "lemma": "مَشَى | مَشَى ب"
+        },
+        {
+          "concept_id": "303005473",
+          "word": "بين",
+          "lemma": "بَيْنَ"
+        },
+        {
+          "concept_id": "303007335",
+          "word": "الجداول",
+          "lemma": "جَدْوَلٌ"
+        },
+        {
+          "concept_id": "303056588",
+          "word": "والأنهار",
+          "lemma": "نَهْرٌ"
+        }
+      ]
+    }
+  }
+}

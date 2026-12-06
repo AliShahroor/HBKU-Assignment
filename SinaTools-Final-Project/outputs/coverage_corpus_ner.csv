@@ -1,0 +1,10 @@
+Row_ID,Docs_Sentence_Word_ID,Global Sentence ID,Sentence ID,Sentence,Word Position,Word,Ner tags,Source
+1,/Users/alishahrour/Desktop/University/ArabicNLP/SinaTools_Final_Project/outputs/coverage_ner_input_1_1_1,1,1,زار محمود عباس جامعة بيرزيت في فلسطين يوم الاثنين,1,زار,O,coverage_demo
+2,/Users/alishahrour/Desktop/University/ArabicNLP/SinaTools_Final_Project/outputs/coverage_ner_input_1_1_2,1,1,زار محمود عباس جامعة بيرزيت في فلسطين يوم الاثنين,2,محمود,B-PERS,coverage_demo
+3,/Users/alishahrour/Desktop/University/ArabicNLP/SinaTools_Final_Project/outputs/coverage_ner_input_1_1_3,1,1,زار محمود عباس جامعة بيرزيت في فلسطين يوم الاثنين,3,عباس,I-PERS,coverage_demo
+4,/Users/alishahrour/Desktop/University/ArabicNLP/SinaTools_Final_Project/outputs/coverage_ner_input_1_1_4,1,1,زار محمود عباس جامعة بيرزيت في فلسطين يوم الاثنين,4,جامعة,I-NORP,coverage_demo
+5,/Users/alishahrour/Desktop/University/ArabicNLP/SinaTools_Final_Project/outputs/coverage_ner_input_1_1_5,1,1,زار محمود عباس جامعة بيرزيت في فلسطين يوم الاثنين,5,بيرزيت,B-LOC,coverage_demo
+6,/Users/alishahrour/Desktop/University/ArabicNLP/SinaTools_Final_Project/outputs/coverage_ner_input_1_1_6,1,1,زار محمود عباس جامعة بيرزيت في فلسطين يوم الاثنين,6,في,O,coverage_demo
+7,/Users/alishahrour/Desktop/University/ArabicNLP/SinaTools_Final_Project/outputs/coverage_ner_input_1_1_7,1,1,زار محمود عباس جامعة بيرزيت في فلسطين يوم الاثنين,7,فلسطين,B-GPE,coverage_demo
+8,/Users/alishahrour/Desktop/University/ArabicNLP/SinaTools_Final_Project/outputs/coverage_ner_input_1_1_8,1,1,زار محمود عباس جامعة بيرزيت في فلسطين يوم الاثنين,8,يوم,B-NORP,coverage_demo
+9,/Users/alishahrour/Desktop/University/ArabicNLP/SinaTools_Final_Project/outputs/coverage_ner_input_1_1_9,1,1,زار محمود عباس جامعة بيرزيت في فلسطين يوم الاثنين,9,الاثنين,B-DATE,coverage_demo

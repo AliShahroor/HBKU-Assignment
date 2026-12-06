@@ -1,0 +1,7 @@
+source,relation,target,confidence,reviewed,source_module
+token:زار,has_lemma,qabas:202001433,,True,SinaTools morphology
+token:الباحث,has_lemma,qabas:2021961000,,True,SinaTools morphology
+token:محمد,has_lemma,qabas:202001457,,True,SinaTools morphology
+token:جامعة,has_lemma,qabas:202003829,,True,SinaTools morphology
+token:بيرزيت,has_lemma,qabas:0,,True,SinaTools morphology
+entity:mahmoud_darwish,birth_place,entity:palestine,0.9702557325363159,True,SinaTools relation extraction

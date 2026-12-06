@@ -1,0 +1,126 @@
+{
+  "description": "Small reviewed graph built from actual SinaTools outputs.",
+  "nodes": [
+    {
+      "id": "token:زار",
+      "label": "زار",
+      "type": "token"
+    },
+    {
+      "id": "qabas:202001433",
+      "label": "زَارَ1",
+      "type": "lemma",
+      "qabas_id": 202001433,
+      "pos": "فعل",
+      "root": "ز و ر"
+    },
+    {
+      "id": "token:الباحث",
+      "label": "الباحث",
+      "type": "token"
+    },
+    {
+      "id": "qabas:2021961000",
+      "label": "بَاحِثٌ",
+      "type": "lemma",
+      "qabas_id": 2021961000,
+      "pos": "صفة",
+      "root": "ب ح ث"
+    },
+    {
+      "id": "token:محمد",
+      "label": "محمد",
+      "type": "token"
+    },
+    {
+      "id": "qabas:202001457",
+      "label": "مُحَمَّدٌ",
+      "type": "lemma",
+      "qabas_id": 202001457,
+      "pos": "صفة",
+      "root": "ح م د"
+    },
+    {
+      "id": "token:جامعة",
+      "label": "جامعة",
+      "type": "token"
+    },
+    {
+      "id": "qabas:202003829",
+      "label": "جَامِعَةٌ1",
+      "type": "lemma",
+      "qabas_id": 202003829,
+      "pos": "اسم",
+      "root": "ج م ع"
+    },
+    {
+      "id": "token:بيرزيت",
+      "label": "بيرزيت",
+      "type": "token"
+    },
+    {
+      "id": "qabas:0",
+      "label": "بيرزيت",
+      "type": "lemma",
+      "qabas_id": 0,
+      "pos": "",
+      "root": "بيرزيت"
+    },
+    {
+      "id": "entity:mahmoud_darwish",
+      "label": "محمود درويش",
+      "type": "PERS"
+    },
+    {
+      "id": "entity:palestine",
+      "label": "فلسطين",
+      "type": "GPE"
+    }
+  ],
+  "edges": [
+    {
+      "source": "token:زار",
+      "relation": "has_lemma",
+      "target": "qabas:202001433",
+      "reviewed": true,
+      "source_module": "SinaTools morphology"
+    },
+    {
+      "source": "token:الباحث",
+      "relation": "has_lemma",
+      "target": "qabas:2021961000",
+      "reviewed": true,
+      "source_module": "SinaTools morphology"
+    },
+    {
+      "source": "token:محمد",
+      "relation": "has_lemma",
+      "target": "qabas:202001457",
+      "reviewed": true,
+      "source_module": "SinaTools morphology"
+    },
+    {
+      "source": "token:جامعة",
+      "relation": "has_lemma",
+      "target": "qabas:202003829",
+      "reviewed": true,
+      "source_module": "SinaTools morphology"
+    },
+    {
+      "source": "token:بيرزيت",
+      "relation": "has_lemma",
+      "target": "qabas:0",
+      "reviewed": true,
+      "source_module": "SinaTools morphology"
+    },
+    {
+      "source": "entity:mahmoud_darwish",
+      "relation": "birth_place",
+      "target": "entity:palestine",
+      "confidence": 0.9702557325363159,
+      "reviewed": true,
+      "source_module": "SinaTools relation extraction"
+    }
+  ],
+  "review_note": "Only the contextually supported birth_place prediction was retained; extra model hypotheses were rejected."
+}
