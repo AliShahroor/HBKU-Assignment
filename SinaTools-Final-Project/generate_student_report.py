@@ -16,6 +16,7 @@ ROOT = Path(__file__).resolve().parent
 OUT = ROOT / "outputs"
 SHOTS = ROOT / "screenshots"
 PDF = ROOT / "SinaTools_Final_Project_Report.pdf"
+REPO_URL = "https://github.com/AliShahroor/HBKU-Assignment/tree/main/SinaTools-Final-Project"
 
 main = json.loads((OUT / "all_results.json").read_text(encoding="utf-8"))
 extra = json.loads((OUT / "extra_experiments.json").read_text(encoding="utf-8"))
@@ -64,6 +65,7 @@ story = [
     Paragraph("The main goal was to install SinaTools, download its models, and show that the tools work on Arabic examples. We were asked to try most of the available tasks, especially morphology and POS tagging, named entities, relations, and similar functions. The submission also needs a PDF and the code folder.", body),
     Paragraph("What I did", h1),
     Paragraph("I installed the package in a Python 3.11 environment and downloaded the models into the project folder. I wrote one script that runs the main tasks and saves the results as JSON and CSV. I also kept the input texts and setup commands so the project can be repeated on another computer.", body),
+    Paragraph(f'The complete code, Arabic examples, saved outputs, screenshots, and reproduction instructions are available in the <link href="{REPO_URL}" color="#1A5FB4"><u>GitHub project folder</u></link>. The large model files are not stored in the repository; setup.sh downloads them when the project is reproduced.', body),
     picture("01_installation.png", 8.0 * cm),
     Spacer(1, 0.2 * cm),
     Paragraph("The main run finished all seven task groups. The model files are large, so they are downloaded by setup.sh instead of being placed inside the ZIP.", small),
@@ -136,10 +138,13 @@ story = [
            ["outputs/konooz_inspired_results.json", "Small NER comparison"],
            ["outputs/complete_capability_coverage.json", "Full function checklist"]],
           colWidths=[7.2 * cm, 9.3 * cm], style=table_style),
+    Spacer(1, 0.3 * cm),
+    Paragraph(f'<b>Project repository:</b> <link href="{REPO_URL}" color="#1A5FB4"><u>{REPO_URL}</u></link>', small),
 ]
 
 doc = SimpleDocTemplate(str(PDF), pagesize=A4, leftMargin=1.7 * cm, rightMargin=1.7 * cm,
-                        topMargin=1.4 * cm, bottomMargin=1.5 * cm, title="SinaTools Final Project")
+                        topMargin=1.4 * cm, bottomMargin=1.5 * cm, title="SinaTools Final Project",
+                        author="Ali Shahroor")
 doc.build(story, onFirstPage=footer, onLaterPages=footer)
 print(PDF)
 
