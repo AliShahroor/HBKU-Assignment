@@ -1,0 +1,113 @@
+#!/usr/bin/env python3
+"""Exercise every usable SinaTools task and utility exposed in this project."""
+from __future__ import annotations
+
+import csv
+import json
+import os
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent
+os.environ["SINATOOLS_DATA_DIR"] = str(ROOT / "models")
+os.environ["HF_HOME"] = str(ROOT / "tmp" / "huggingface")
+OUT = ROOT / "outputs"
+OUT.mkdir(exist_ok=True)
+
+coverage = []
+
+
+def record(category, capability, function, output=None, status="tested"):
+    coverage.append({"category": category, "capability": capability, "function": function,
+                     "status": status, "example_output": output})
+
+
+# Lightweight text utilities
+from sinatools.utils.parser import arStrip, remove_latin, remove_punctuation
+from sinatools.utils.text_transliteration import perform_transliteration
+from sinatools.utils.tokenizer import corpus_tokenizer, sentence_tokenizer
+from sinatools.utils.tokenizers_words import simple_word_tokenize
+from sinatools.utils.similarity import get_intersection, get_jaccard_similarity, get_union
+from sinatools.utils.text_dublication_detector import calculateCosineSimilarity, validator
+from sinatools.utils.word_compare import Implication
+
+sample = "إِنَّ ArabicNLP واللُّغَةَ العربيةَ مهمّان في 2026!"
+record("Preprocessing", "Arabic normalization", "arStrip", arStrip(sample))
+record("Preprocessing", "Punctuation removal", "remove_punctuation", remove_punctuation(sample))
+record("Preprocessing", "Latin removal", "remove_latin", remove_latin(sample))
+bw, mapped = perform_transliteration("مُحَمَّد", "ar2bw")
+round_trip, mapped_back = perform_transliteration(bw, "bw2ar")
+record("Preprocessing", "Buckwalter transliteration", "perform_transliteration",
+       {"arabic": "مُحَمَّد", "buckwalter": bw, "round_trip": round_trip,
+        "all_mapped": mapped and mapped_back})
+sentences = sentence_tokenizer("وصل محمد. أين سارة؟ هي في القدس!")
+record("Tokenization", "Sentence tokenization", "sentence_tokenizer", sentences)
+record("Tokenization", "Word tokenization", "simple_word_tokenize", simple_word_tokenize(sentences[0]))
+
+list1, list2 = ["العربية", "اللغة", "بيرزيت"], ["اللُّغة", "العربية", "فلسطين"]
+record("Similarity", "Jaccard similarity", "get_jaccard_similarity",
+       get_jaccard_similarity(list1, list2, True, True))
+record("Similarity", "Set intersection", "get_intersection", get_intersection(list1, list2, True, True))
+record("Similarity", "Set union", "get_union", get_union(list1, list2, True, True))
+imp = Implication("مُحَمَّد", "محمد")
+record("Diacritics", "Diacritic implication", "Implication",
+       {"verdict": imp.verdict, "direction": imp.direction, "distance": imp.distance})
+record("Corpus cleaning", "Duplicate similarity", "calculateCosineSimilarity",
+       calculateCosineSimilarity("زار محمد جامعة بيرزيت", "زار محمد إلى جامعة بيرزيت"))
+record("Corpus cleaning", "Length validation", "validator", validator("نص عربي قصير"))
+
+# Corpus tokenizer
+tokenized_csv = OUT / "coverage_tokenized_corpus.csv"
+corpus_tokenizer(str(ROOT / "input_texts"), str(tokenized_csv))
+with tokenized_csv.open(encoding="utf-8") as handle:
+    token_count = sum(1 for _ in csv.DictReader(handle))
+record("Corpus processing", "Directory corpus tokenization", "corpus_tokenizer",
+       {"rows": token_count, "file": tokenized_csv.name})
+
+# Morphology, including each output field and multiword lookup
+from sinatools.morphology.morph_analyzer import analyze
+from sinatools.morphology.ALMA_multi_word import ALMA_multi_word
+
+text = "ذهب الطالب إلى جامعة بيرزيت"
+for task in ("lemmatization", "pos", "root", "full"):
+    record("Morphology", task, f"analyze(task='{task}')", analyze(text, task=task))
+record("Morphology", "All candidate analyses", "analyze(flag='*')", analyze("كتب", task="full", flag="*")[:5])
+record("Morphology", "Multiword lemma", "ALMA_multi_word", ALMA_multi_word("طول الانعطاف", 2))
+
+# NER single text and corpus-level output
+from sinatools.ner.entity_extractor import extract
+from sinatools.CLI.ner.corpus_entity_extractor import corpus_tokenizer as ner_corpus_tokenizer
+
+ner_text = "زار محمود عباس جامعة بيرزيت في فلسطين يوم الاثنين"
+record("Named entities", "Nested NER", "extract(..., 'nested')", extract(ner_text, "nested"))
+record("Named entities", "Flat NER", "extract(..., 'flat')", extract(ner_text, "flat"))
+ner_input = OUT / "coverage_ner_input.csv"
+with ner_input.open("w", encoding="utf-8", newline="") as handle:
+    writer = csv.DictWriter(handle, fieldnames=["Text", "Source"]); writer.writeheader()
+    writer.writerow({"Text": ner_text, "Source": "coverage_demo"})
+ner_output = OUT / "coverage_corpus_ner.csv"
+ner_corpus_tokenizer(str(ner_input), str(ner_output), "Text", ["Source"], 1, 1)
+record("Named entities", "Corpus NER export", "corpus_entity_extractor",
+       {"file": ner_output.name, "rows": sum(1 for _ in csv.DictReader(ner_output.open(encoding="utf-8")))})
+
+# Results already generated by the expensive semantic models
+main = json.loads((OUT / "all_results.json").read_text(encoding="utf-8"))
+record("Lexical semantics", "Word-sense disambiguation", "disambiguate",
+       main["word_sense_disambiguation"]["output"])
+record("Lexical semantics", "Synonym extension and evaluation", "extend/evaluate_synonyms",
+       main["synonyms"]["output"])
+record("Semantic model", "Sentence relatedness", "get_similarity_score",
+       main["semantic_relatedness"]["output"])
+record("Information extraction", "Current relation extraction", "relation_extraction",
+       main["relation_extraction"]["output"])
+record("Information extraction", "Legacy event-argument relation extraction", "event_argument_relation_extraction",
+       "Upstream relation_model checkpoint is no longer distributed.", status="unavailable_upstream")
+
+summary = {
+    "tested": sum(item["status"] == "tested" for item in coverage),
+    "unavailable_upstream": sum(item["status"] == "unavailable_upstream" for item in coverage),
+    "total_documented": len(coverage),
+    "coverage": coverage,
+}
+(OUT / "complete_capability_coverage.json").write_text(json.dumps(summary, ensure_ascii=False, indent=2), encoding="utf-8")
+print(json.dumps(summary, ensure_ascii=False, indent=2))
+
